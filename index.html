@@ -873,7 +873,7 @@ function renderStations(){
       + (wv>0 ? ' <span class="pill p-'+(warnBad(wv)?'bad':'warn')+'">'+esc(dsc('VAROITUS_1')||'varoitus')+'</span>' : '')+'</div>'
       + '<div class="stc-g">'+kv('Ilma',n1(val('ILMA')))+kv('Kastep.',n1(dew))+kv('Tie–kastep.',n1(diff), diff!=null && diff<=1 && r<=1 ? 'hot' : '')
       + kv('Kuura °C·h', fa==null?'–':n1(fa), fa!=null && fa >= FROST_SLIP ? 'hot' : '')
-      + kv('Kitka',val('KITKA1_LUKU')!=null?n1(val('KITKA1_LUKU')):'–', val('KITKA1_LUKU')!=null && val('KITKA1_LUKU') < 0.45 ? 'hot' : '')
+      + kv('Kitka',val('KITKA1_LUKU')!=null?n1(val('KITKA1_LUKU'))+(s.values.KITKA1_LUKU.other!=null?' (toinen '+n1(s.values.KITKA1_LUKU.other)+')':''):'–', val('KITKA1_LUKU')!=null && val('KITKA1_LUKU') < 0.45 ? 'hot' : '')
       + kv('Sade 12 h', state.rain12 && state.rain12[s.id]!=null ? n1(state.rain12[s.id])+' mm' : '–')+'</div>'
       + (iss.off ? '<p class="muted off-note">Pois käytöstä: '+esc(offTxt(iss.off))+'. Ei lasketa vioiksi.</p>' : iss.crit.length||iss.minor.length ? '<p class="fault">Tarkista: '+esc(iss.crit.concat(iss.minor).join(', '))+'</p>' : '')
       + '</article>';
@@ -1453,6 +1453,7 @@ $('#komento-body').addEventListener('toggle', e=>{ if(e.target.classList && e.ta
 const K2RES = {osui:['p-ok','osui'], oikein:['p-ok','oikein: ei liukasta'], turha:['p-warn','turha'], ohi:['p-bad','ohi']};
 const K2NAME = {nyt:'Varjokomento (nykyiset säännöt)', p1:'Klo 22 rajaus, uusi tarkistus klo 00/02', tm:'Oma tienpintamalli', km:'Kuura opitusta erotuksesta'};
 function k2TosiTxt(T){ if(!T || T.liukas == null) return 'Totuus: <span class="muted">ei kitka-anturia eikä kuittausta</span>';
+  if(T.lahde === 'olosuhde') return 'Totuus (olosuhde'+(T.kitkaMin != null ? ', alin kitka '+T.kitkaMin.toFixed(2).replace('.', ',') : '')+'): <b>'+(T.liukas ? 'toteutui' : 'ei toteutunut')+'</b>'+(T.liukas && T.lajit && T.lajit.length ? ' <small class="muted">('+esc(T.lajit.join(', '))+')</small>' : '');
   return 'Totuus ('+(T.lahde === 'kuittaus' ? 'kuittaus: '+esc(String(T.kuittaus||'').replace('_',' ')) : 'kitka, alin '+(T.kitkaMin != null ? T.kitkaMin.toFixed(2).replace('.', ',') : '–'))+'): <b>'+(T.liukas ? 'liukas' : 'ei liukasta')+'</b>'; }
 function k2ResTxt(R){ return Object.entries(K2NAME).filter(([k])=>R[k] && R[k].res).map(([k, nm])=>(k === 'nyt' ? 'varjokomento' : nm.toLowerCase())+' <span class="pill '+(K2RES[R[k].res]||['p-na'])[0]+'">'+(K2RES[R[k].res]||['',R[k].res])[1]+'</span>').join(', '); }
 function renderKomento(){
@@ -1483,7 +1484,7 @@ function renderKomento(){
     const ws = E.works && E.works.salt && E.works.salt.n ? 'suolasi '+E.works.salt.n+(E.works.salt.n > 1 ? ' kertaa ('+fmtT(E.works.salt.first)+'–'+fmtT(E.works.salt.last)+')' : ' kerran ('+fmtT(E.works.salt.first)+')') : 'ei suolannut';
     x += '<h3 style="margin:14px 0 4px;font-size:17px">Aamuvertailu: yö '+esc(day)+'</h3><p style="margin:0 0 6px">Klo '+esc(E.slot)+' ehdotus: <b>'+esc(E.headline)+'</b><br>Asemat mittasivat liukasta: <b>'+E.slipStations+'</b> · urakka '+ws+' · '
       + (E.agree ? '<span class="pill p-ok">ehdotus ja urakka samaa mieltä</span>' : '<span class="pill p-warn">ehdotus ja urakka eri mieltä</span>')+'</p>'
-      + (E.cntNeed ? '<p style="margin:0 0 6px">Olosuhde toteutui (mitattu liukas, kuurakertymä ≥ 4 °C·h tai märkä tie pakkasella): <b>'+E.needStations+'/'+(E.stations||[]).length+'</b> asemalla'+(E.nearStations ? ' · lähellä rajaa '+E.nearStations : '')
+      + (E.cntNeed ? '<p style="margin:0 0 6px">Olosuhde toteutui (mitattu liukas, kuurakertymä ≥ 4 °C·h, märkä tie pakkasella tai lumi/jää anturilla): <b>'+E.needStations+'/'+(E.stations||[]).length+'</b> asemalla'+(E.nearStations ? ' · lähellä rajaa '+E.nearStations : '')
         + ' · ehdotus: aiheellinen <b>'+E.cntNeed.aiheellinen+'</b>, ei tarvetta <b>'+E.cntNeed.turha+'</b>, ohi <b>'+E.cntNeed.ohi+'</b>, oikein ei '+E.cntNeed.oikein
         + (E.urakkaNeed ? ' · urakan suolaus: <span class="pill '+(E.urakkaNeed==='aiheellinen' ? 'p-ok' : 'p-warn')+'">'+esc(E.urakkaNeed)+'</span>' : '')
         + (E.cntViNeed ? '<br><small class="muted">Varjoindeksi (RoadSurf) olosuhteen mukaan: aiheellinen '+E.cntViNeed.aiheellinen+', ei tarvetta '+E.cntViNeed.turha+', ohi '+E.cntViNeed.ohi+', oikein ei '+E.cntViNeed.oikein+'</small>' : '')+'</p>' : '')
@@ -1497,8 +1498,8 @@ function renderKomento(){
   const H = K.history || [];
   if(H.some(n=>n.k2)){ const tot = {}; for(const n of H) for(const [k, v] of Object.entries(n.k2||{})) if(v.res){ tot[k] = tot[k] || {}; tot[k][v.res] = (tot[k][v.res]||0) + 1; }
     const nT = H.filter(n=>n.tosi && n.tosi.liukas != null).length, nK = H.filter(n=>n.tosi && n.tosi.lahde === 'kuittaus').length, nL = H.filter(n=>n.tosi && n.tosi.liukas).length;
-    x += '<h3 style="margin:14px 0 4px;font-size:17px">Totuus: kitka ja kuittaus (v18)</h3><p class="muted" style="margin:0 0 6px">Liukas yö = optinen kitka alle 0,6 kylmällä tiellä vähintään 1 h jollain asemalla; Päivystyskirjan kuittaus ratkaisee, kun se on viety (viikoittain). '
-      + nT+' yötä, joista kuitattu '+nK+', liukkaita '+nL+'.</p><div class="scroll"><table><thead><tr><th>Urakan päätös</th><th class="num">Osui</th><th class="num">Ohi</th><th class="num">Turha</th><th class="num">Oikein ei</th></tr></thead><tbody>'
+    x += '<h3 style="margin:14px 0 4px;font-size:17px">Totuus: olosuhde ja kuittaus</h3><p class="muted" style="margin:0 0 6px">Tarve-yö = olosuhde toteutui jollain asemalla: mitattu liukas (kitka alle 0,6 kylmällä tiellä vähintään 1 h), kuurakertymä ≥ 4 °C·h, märkä tie pakkasella tai lumi/jää anturilla (D, 1.12.2026; ennen pelkkä kitka). Päivystyskirjan kuittaus ratkaisee, kun se on viety (viikoittain). '
+      + nT+' yötä, joista kuitattu '+nK+', tarve-öitä '+nL+'.</p><div class="scroll"><table><thead><tr><th>Urakan päätös</th><th class="num">Osui</th><th class="num">Ohi</th><th class="num">Turha</th><th class="num">Oikein ei</th></tr></thead><tbody>'
       + Object.entries(K2NAME).filter(([k])=>tot[k]).map(([k, nm])=>'<tr><td>'+nm+'</td>'+['osui','ohi','turha','oikein'].map(r=>'<td class="num">'+(tot[k][r]||0)+'</td>').join('')+'</tr>').join('')
       + '</tbody></table></div>'; }
   if(H.length){ const sum = H.reduce((a, n)=>{ for(const k in n.cnt||{}) a[k] = (a[k]||0) + n.cnt[k]; for(const k in n.cntNeed||{}) a['n_'+k] = (a['n_'+k]||0) + n.cntNeed[k]; a.agree += n.agree ? 1 : 0; return a; }, {agree:0});
@@ -1535,21 +1536,24 @@ function renderNight(){
   const S = N.summary, day = new Date(N.night+'T12:00:00').toLocaleDateString('fi-FI',{weekday:'short', day:'numeric', month:'numeric'});
   const w = (x, nm) => x && x.n ? nm+' '+x.n+(x.n > 1 ? ' kertaa (' : ' kerran (')+(x.n > 1 ? fmtT(x.first)+'–'+fmtT(x.last) : fmtT(x.first))+')' : null;
   const works = [w(N.works.salt,'suolaus'), w(N.works.plow,'auraus'), w(N.works.sand,'hiekoitus')].filter(Boolean);
-  const slip = N.stations.filter(s=>s.slipFirst).sort((a,b)=>a.slipFirst.localeCompare(b.slipFirst));
+  const D = N.tv === 'D', tK = s => D ? s.needT : s.slipFirst;
+  const slip = N.stations.filter(s=>D ? s.need : s.slipFirst).sort((a,b)=>String(tK(a)).localeCompare(String(tK(b))));
   let nb = null; try{ nb = neighborsHtml(N); }catch(e){ console.error(e); }
   let h = '<p class="muted" style="margin:8px 0 6px;font-size:13px"><b>Yö '+day+' klo 18–08</b>'+(N.complete ? '' : ' <span class="pill p-warn">käynnissä</span>')+' · '+S.stations+' asemaa · päivitetty '+fmtT(N.updated)+'</p><ul class="night-l night-sum">'
     + '<li><b>Alin mitattu tienpinta:</b> '+(S.coldest ? n1(S.coldest.tr)+' °C, '+esc(S.coldest.name)+' klo '+fmtT(S.coldest.t) : '–')+'</li>'
-    + '<li><b>Liukkautta:</b> '+(S.slipStations ? S.slipStations+'/'+S.stations+' asemalla · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla')
+    + (D ? '<li><b>Olosuhde toteutui:</b> '+(S.needStations ? S.needStations+'/'+S.stations+' asemalla'+(S.slipStations ? ' (kitka liukas '+S.slipStations+')' : '')+' · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla')
+    : '<li><b>Liukkautta:</b> '+(S.slipStations ? S.slipStations+'/'+S.stations+' asemalla · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla'))
     + (S.falseHours ? ' · turhia hälytyksiä '+S.falseHours+' asematuntia' : '')+'</li>'
     + '<li><b>Työt:</b> '+(works.length ? works.join(', ') : 'ei suolausta, aurausta eikä hiekoitusta Harjassa')+'</li>'
     + (nb ? '<li>'+nb.head+'</li>' : '')
     + '</ul>';
-  if(slip.length) h += '<details class="nb-d" data-k="slip"'+(nightOpen.slip ? ' open' : '')+'><summary>Liukkaat asemat ('+slip.length+')</summary><div class="scroll"><table><thead><tr><th>Asema</th><th>Liukasta alkaen</th><th>Keli</th><th>Alin tie</th><th>Oma ennuste</th></tr></thead><tbody>'
-    + slip.map(s=>'<tr><td class="name">'+esc(s.name)+'</td><td>'+fmtT(s.slipFirst)+'</td><td>'+esc(keliFi(s.keli, s.ksrc) || '–')+'</td><td class="num">'+n1(s.trMin)+' °C</td><td>'
+  if(slip.length) h += '<details class="nb-d" data-k="slip"'+(nightOpen.slip ? ' open' : '')+'><summary>'+(D ? 'Olosuhde toteutui' : 'Liukkaat asemat')+' ('+slip.length+')</summary><div class="scroll"><table><thead><tr><th>Asema</th><th>'+(D ? 'Alkaen' : 'Liukasta alkaen')+'</th><th>'+(D ? 'Olosuhde' : 'Keli')+'</th><th>Alin tie</th><th>Oma ennuste</th></tr></thead><tbody>'
+    + slip.map(s=>'<tr><td class="name">'+esc(s.name)+'</td><td>'+fmtT(tK(s))+'</td><td>'+esc(D ? (s.needAll || [s.need]).join(', ') : keliFi(s.keli, s.ksrc) || '–')+'</td><td class="num">'+n1(s.trMin)+' °C</td><td>'
       + (s.lead != null ? '<span class="pill p-ok">varoitti '+s.lead+' h ennen</span>' : '<span class="pill p-bad">ei varoittanut</span>'+(s.dtWarned ? ' <small class="muted">Digitraffic varoitti</small>' : ''))+'</td></tr>').join('')
     + '</tbody></table></div></details>';
   if(nb) h += nb.html;
-  el.innerHTML = h + '<p class="muted help" style="margin-top:6px">Liukas = keli kuura, lumi, jää tai sohjo, hälyvaroitus, tai kun tie on enintään +1 °C: kitka alle 0,45, jäätä (≥ 0,1 mm) tai lunta tiellä. "Varoitti" = liukkausindeksi oli vähintään 50 jo 2, 6 tai 12 tuntia ennen. Turha hälytys = indeksi ≥ 50, mutta asema ei mitannut liukasta tunnin sisällä. Työt Harjan toteumista.</p>';
+  el.innerHTML = h + (D ? '<p class="muted help" style="margin-top:6px">Olosuhde toteutui = asema mittasi liukasta (kitka alle 0,6 kylmällä tiellä vähintään tunnin; kitka-anturien yli 2 h ristiriita ei kelpaa), kuurakertymä oli vähintään 4 °C·h, tie oli märkä pakkasella tai anturilla oli lunta tai jäätä. Ennakkosuolaus pitää kitkan hyvänä, joten ennustetta arvioidaan olosuhteella eikä pelkällä kitkalla. "Varoitti" = liukkausindeksi oli vähintään 50 jo 2, 6 tai 12 tuntia ennen olosuhteen alkua. Turha hälytys = indeksi ≥ 50, mutta olosuhde ei toteutunut tunnin sisällä. Työt Harjan toteumista.</p>'
+    : '<p class="muted help" style="margin-top:6px">Liukas = keli kuura, lumi, jää tai sohjo, hälyvaroitus, tai kun tie on enintään +1 °C: kitka alle 0,45, jäätä (≥ 0,1 mm) tai lunta tiellä. "Varoitti" = liukkausindeksi oli vähintään 50 jo 2, 6 tai 12 tuntia ennen. Turha hälytys = indeksi ≥ 50, mutta asema ei mitannut liukasta tunnin sisällä. Työt Harjan toteumista.</p>');
 }
 
 function neighborsHtml(N){
@@ -3212,7 +3216,8 @@ function normalizeStation(values){
   else { const t = [values['TIENPINNAN_TILA_'+lane], ...[1,2,3,4].map(n=>values['TIENPINNAN_TILA_'+n])].find(v=>v && fresh(v) && TILA_TO_KELI[v.value] != null);
     if(t){ const k = TILA_TO_KELI[t.value]; values.KELI_1 = {...t, name:'KELI_1', value:k, tila:t.value, ksrc:'tila', sensorValueDescriptionFi:KELI_TILA_FI[k]}; } }
   const kit = ['KITKA1_LUKU','KITKA2_LUKU','KITKA1','KITKA2'].map(k=>values[k]).filter(v=>v && v.value!=null && fresh(v));
-  if(kit.length) values.KITKA1_LUKU = {...kit.reduce((a,v)=>v.value<a.value?v:a), name:'KITKA1_LUKU'};
+  if(kit.length){ const lo = kit.reduce((a,v)=>v.value<a.value?v:a), hi = Math.max(...kit.map(v=>v.value));
+    values.KITKA1_LUKU = {...lo, name:'KITKA1_LUKU', other: lo.value < 0.6 && hi >= 0.75 ? hi : null}; }
   const war = [1,2,3,4].map(n=>values['VAROITUS_'+n]).filter(v=>v && fresh(v));
   if(war.length) values.VAROITUS_1 = {...war.reduce((a,v)=>(WARN_RANK[v.value]??0)>(WARN_RANK[a.value]??0)?v:a), name:'VAROITUS_1'};
   else { const ow = [1,2].map(n=>values['OPTISEN_ANTURIN_VAROITUS'+n]).filter(v=>v && v.value!=null && fresh(v));
