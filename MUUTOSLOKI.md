@@ -2,6 +2,15 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.12.2026: Tiesää-arkiston muutokset suoraan mainiin (työtapa, ei sääntömuutos)
+Samulin päätös 1.12. GitHub säilyttää jokaisen PR:n viitteen ja sen koko historian pysyvästi, ja haara pitää historian tallessa, kunnes se poistetaan. Siksi Tiesää-arkiston kuukausittainen tiivistys (tiivistys.yml, kuun 1. päivä) ei pienentänyt säilöä: 19 PR-viitettä piti noin 410 MiB vanhaa historiaa, ja GitHubin 1 Gt:n suositus olisi täyttynyt noin helmikuun alussa.
+
+- **Tiesää-arkisto:** muutokset tehdään suoraan main-haaraan aina tuoreen mainin päälle. PR:iä ei avata, eikä claude/- tai ccr-haaroja jätetä säilöön.
+- **Jos push hylätään:** ei force-pushia eikä vanhan historian yhdistämistä. Muutos tehdään uudelleen uuden mainin päälle, koska kuun 1. päivän tiivistys korvaa mainin historian.
+- **Jos istunto voi pushata vain omaan haaraansa:** siitä kerrotaan Samulille ennen muutosta, ja Cowork tekee työnkulun, joka vie muutokset mainiin ja poistaa haaran.
+- **Cowork 1.12.:** säilön viisi vanhaa haaraa poistettiin (kaikki 19 PR:ää oli yhdistetty, sisältö on mainissa). Säilössä on nyt vain main.
+- **Muut säilöt ennallaan:** Vantaakeli ja Vantaakeli-laskenta PR:inä kuten ennen. Vantaakeli-kuviin ei PR:iä.
+
 ## 1.12.2026: Aamun kuura-kuvat lopetettu (ku2, ei sääntömuutos)
 Samulin päätös 1.12.: Tiesää-arkiston koko maan kuura-aamujen kamerakuvat (kuura-kuvat.yml) on lopetettu. Ajastus on poistettu, käsiajo jäi. Uusia kuvia ei tule kansioon kuura/kuvat/ eikä rivejä tiedostoihin kuura/data/kuura-YYYY-MM.csv.
 
