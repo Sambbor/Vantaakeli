@@ -2,6 +2,35 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.12.2026: Vanhat yöt kaistalle 1 (D1, ei sääntömuutos)
+Coworkin tarkistus 1.12.: ennen 26.11. tallennettujen rivien kuurakertymä (fr_acc) ja tienpinta olivat kylmimmältä kaistalta, vaikka päätös (ka1) oli kaista 1. Siksi D:n olosuhdetotuus piti vanhoina öinä kuurana asemia, joilla kaistan 1 kertymä oli lähes 0 (esim. Itäsalmi 3.11. ja Suutarila 14.11.).
+
+- **Muutos:** keruu laskee vanhojen rivien tienpinnan kaistalta 1 (data/tr1-vanhat.csv) ja kuurakertymän uudelleen samalla laskentaketjulla kuin keruu.
+  - Tarkistus: vanhalla tienpinnalla ketju toistaa tallennetut kertymät 0,04 °C·h:n tarkkuudella (22 848 riviä).
+  - Pirkkolassa ja Keimolassa ei ole kaistaa 1, joten ne pysyvät ennallaan, samoin yksittäiset aukot.
+  - Aamuvertailu (backfillD) ja valmiiden öiden yhteenvedot (data/nights) lasketaan kerran uudelleen. Samalla vanhat yöt saavat Viime yöhön D:n olosuhdetotuuden, jota niillä ei vielä ollut. Harjan työt ja kamerat jäävät öille ennalleen.
+  - Seuranta (tuloskortti), Osuiko sivu? ja oppimisen osumat käyttävät samoja rivejä.
+- **Kaistan 1 vaikutus, 47 yötä (15.10.–30.11.):**
+  - Tarve-asemayöt 78 → 66, tarve-öitä 16 → 12.
+  - Varoitti ajoissa 58 → 47, ohi 20 → 19, turhat hälytystunnit 773 → 853.
+  - Kuura poistui tarpeesta 14 asemayöstä, esimerkiksi:
+    - Itäsalmi 3.11. (kertymä 4,6 → 0) ja 20.10. (7,4 → 0,6);
+    - Suutarila 14.11. (4,7 → 0);
+    - Kerava Kytömaa 3.11. (6,6 → 1,9), 5.11. (5,3 → 0,5) ja 22.11. (5,3 → 0,4);
+    - Porttipuisto 6.11. (7,3 → 1,8).
+- **Viime yö (data/nights):** yhteenvedot olivat vielä vanhalla (ennen D:tä) määritelmällä. D:n ja kaistan 1 jälkeen tarve-asemayöt 82 → 66, tarve-öitä 16 → 12, turhat hälytystunnit 1 089 → 853.
+- **Aamuvertailu:** totuus muuttui kahtena yönä ilman kuittausta, 17.10. ja 20.10. (liukas → ei). Kuitatuista öistä (3.–22.11.) kuittaus ratkaisee edelleen. Asemakohtaiset tulokset muuttuivat 3., 5., 6., 13., 14. ja 20.11. (esim. 14.11.: aiheellinen 6 → 5, ohi 4 → 3).
+- **Seuranta (Osuiko liukkausennuste?):** liukkaita öitä viikoilla 42, 43, 45 ja 46 yksi vähemmän (vko 45: 4 → 3).
+- **Päivystyskirja:** luvut ennallaan.
+  - Solukartta ja kertymäsolut olivat jo kaistalta 1 (Tiesää-arkisto).
+  - Yön tulos ja tulostaulu tulevat kuittauksesta 3.–26.11.
+  - Kuittaamattomilla öillä ennen 26.11. ei ollut tarvetta kummallakaan kaistalla.
+- **C uudelleen kaistan 1 totuudella (tm-asemat 2.–30.11.):**
+  - Mitattuja kuura-asemayöitä 31 → 21. v24 ennusti 20 (turhia kuurahälytysöitä 106), tm 17 (turhia 21).
+  - Kymmenestä tm:n ohittamasta enää kolme on kuurayöitä: Itäsalmi 28.–29.11., Brobölentie 20.–21.11. (kaistan 1 kertymä 4,4) ja Vantaankoski 28.–29.11.
+- **Testi:** sääntötesti 1512 tapausta ennallaan, tm-testi 7/7. Uudelleenlaskenta on ajettu kopiolla kelisivun datasta.
+- **Perutaan:** collect.mjs `lane1Rows` pois (allN → all) ja `TV_D = 'D'`. data/nights-tiedostot palautetaan säilön historiasta.
+
 ## 1.12.2026: Oma tienpintamalli koko indeksiin (C, säännöt v25) – estoehto ohitettu Samulin päätöksellä
 Samulin päätös 1.12.: C otetaan käyttöön, vaikka sääntötestin estoehto täyttyi (alempi merkintä "EI otettu käyttöön").
 **Peruste:** v24 ennusti Itäsalmen kitkaliukkaat tunnit 28.11. klo 02.47 ja 03.47 väärästä syystä. Se ennusti kuuraa liian kylmällä tienpinnalla (−8…−10 °C, toteutunut −4…−5 °C), mutta kuuraa ei kertynyt ja liukkaus tuli lumesta (anturilla lunta 0,54 mm klo 03.11, molemmat kitka-anturit alhaalla). Kitkaliukkaiden tuntien osumat +2 h ja +6 h ennakolla olivat testissä samat.
