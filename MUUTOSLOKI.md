@@ -2,6 +2,22 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.12.2026: Päivystyskirjan yöpaketti pienemmäksi (pk4, ei sääntömuutos)
+Samulin päätös 1.12. Yöpaketti (data/kirja/yo-YO.json) oli 29.–30.11. 232–236 kt. Sivun tietokannan dokumenttiraja on 256 kt, ja yli menevä yö ei pääsisi sivulle. Suurin yksittäinen osa oli solujen tilat (s, 69 kt).
+
+- **Solujen tilat tiivistetään aina:** tilat ovat yksi merkkijono, jossa sama tila peräkkäin kirjoitetaan kerran ja perään tulee määrä. Sivu purkaa sekä vanhat että uudet yöt, ja purettuna tilat ovat täsmälleen samat (tarkistettu kolmelta yöltä).
+- **Koko samoilla tiedoilla ennen → jälkeen:**
+
+| Yö | Ennen | Jälkeen |
+|---|---|---|
+| 28.11. | 220,7 kt | 172,4 kt |
+| 29.11. | 234,3 kt | 180,1 kt |
+| 30.11. | 232,5 kt | 163,5 kt |
+
+- **Vahti:** jos paketti on silti yli 240 kt, rakenna.py karsii vähiten tärkeät osat tässä järjestyksessä: ajoviivat, ajokirjaukset ajokerroiksi, toimenpiteet tiiviiksi, seurannan koko maan jälkitarkistus ja tienpintaosuma, koko seuranta ja lopuksi koko Suomen kausi. Karsitut osat näkyvät yhteenvedossa (yht-YO.json, kenttä karsittu), joten yö menee aina perille. Ennen karsinta pysähtyi Suomen kauteen, eikä koko seurantaa voitu pudottaa.
+- **Ennallaan:** sivun näkymät ja luvut sekä aamuajon vaiheet. Kehote ei muuttunut, eikä Coworkin ajastettua tehtävää tarvitse päivittää. Seuranta ja Suomen kausi pysyvät yöpaketissa. Erillistä kausi-dokumenttia ei tarvittu, koska tiivistys riitti tavoitteeseen (noin 190 kt).
+- **Perutaan:** rakenna.py:ssä `pkg['s'] = out_s` ilman sPack-merkintää, ja vahti edelliseen versioon. Sivu lukee molemmat muodot.
+
 ## 1.12.2026: Tiesää-arkiston muutokset suoraan mainiin (työtapa, ei sääntömuutos)
 Samulin päätös 1.12. GitHub säilyttää jokaisen PR:n viitteen ja sen koko historian pysyvästi, ja haara pitää historian tallessa, kunnes se poistetaan. Siksi Tiesää-arkiston kuukausittainen tiivistys (tiivistys.yml, kuun 1. päivä) ei pienentänyt säilöä: 19 PR-viitettä piti noin 410 MiB vanhaa historiaa, ja GitHubin 1 Gt:n suositus olisi täyttynyt noin helmikuun alussa.
 
