@@ -2,6 +2,39 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.12.2026: Oma tienpintamalli koko indeksiin (C, säännöt v25) – estoehto ohitettu Samulin päätöksellä
+Samulin päätös 1.12.: C otetaan käyttöön, vaikka sääntötestin estoehto täyttyi (alempi merkintä "EI otettu käyttöön").
+**Peruste:** v24 ennusti Itäsalmen kitkaliukkaat tunnit 28.11. klo 02.47 ja 03.47 väärästä syystä. Se ennusti kuuraa liian kylmällä tienpinnalla (−8…−10 °C, toteutunut −4…−5 °C), mutta kuuraa ei kertynyt ja liukkaus tuli lumesta (anturilla lunta 0,54 mm klo 03.11, molemmat kitka-anturit alhaalla). Kitkaliukkaiden tuntien osumat +2 h ja +6 h ennakolla olivat testissä samat.
+
+- **Mitä muuttui:**
+  - Indeksin tienpinta tulee koko indeksiin Tiesää-arkiston omasta tienpintamallista (tm/latest.json). Kuurarajat 4 / 8 °C·h pysyvät.
+  - Märkä tie -termi käyttää tm − 0,5 °C, joten marginaali alkaa +1,5 °C:sta.
+  - tm-tunneilla ei käytetä v17:n opittua korjausta.
+  - Varaketju (kaista 1 + opittu korjaus + v17) on käytössä, kun tm puuttuu, on yli 75 min vanha tai asemaa ei ole mallissa (esim. Pirkkola, Keimola).
+- **Sivu:**
+  - Päätöslaatikon Miksi? kertoo lähteen, esim. "tienpinta: oma malli; varaketju: Tie 3 Pirkkola, Tie 3 Keimola".
+  - sivupaatos.json saa kentän `tienpinta` (asema → oma malli / varaketju).
+  - Sivu hakee tm:n 5 min välein.
+- **Ennallaan:** puhelin, varjokomento ja koko Suomen jälkitarkistus. Jälkitarkistus laskee varaketjulla, koska sillä ei ole tm:ää jokaiselle ajolle. tm:ää (Coworkin) ei muutettu.
+- **+12 h ennakon ero (kitkaosumat 14 → 8):** kaikki kuusi menetettyä ovat Itäsalmessa.
+  - 28.11. klo 03.47–07.47 (ajot 27.11. klo 16–20): tm nousi ≥ 50:een vasta 28.11. klo 03.04–04.04 märkänä tienä, eli 0,7–3,7 h ennen tuntia ja vasta liukkauden alettua (klo 02.47).
+  - Kuurana tm ennusti samat tunnit ≥ 50 jo 27.11. klo 07–10 (21–23 h ennen), mutta illan ajoissa indeksi laski alle 50:n.
+  - 29.11. klo 09.47: tm ennusti tunnin jo 28.11. klo 14.05 (kuura 74) ja uudelleen 29.11. klo 03.05. Vain klo 22.05:n ajo jäi alle 50:n.
+- **Kuura-asemayöt, joita tm ei ennustanut (10 / 31):**
+  - Kerava Kytömaa 3.–4.11. (mitattu 6,6 °C·h, tm kuura enint. 39), 20.–21.11. (4,7; ei kuuraa syynä) ja 22.–23.11. (5,3; 9).
+  - Porttipuisto 6.–7.11. (7,3; 36).
+  - Suutarila 14.–15.11. (4,7; 39).
+  - Itäsalmi 3.–4.11. (4,6; ei kuuraa syynä), 22.–23.11. (9,1; ei kuuraa syynä) ja 28.–29.11. (4,9; 31).
+  - Brobölentie 20.–21.11. (4,6; 14).
+  - Vantaankoski 28.–29.11. (4,2; 44).
+  - Yhteistä: tm ennusti tienpinnan lämpimämmäksi (useimmiten −1…0 °C), ja ennustettu kertymä jäi 0,7–3,1 °C·h:iin. Neljänä yönä se oli 4,5–5,3 °C·h, mutta kuura-osa jäi alle 50:n.
+- **Testi:**
+  - Laskennan sääntötesti: 1512 tapausta ennallaan (ilman tm:ää säännöt ovat samat kuin v24).
+  - Uusi testit/tm.test.mjs: 7/7 ok.
+  - Sivu ladattu selaimessa ilman virheitä.
+  - Erittely: Vantaakeli-laskenta testit/ehdotukset/C-tm-saantotesti.md.
+- **Perutaan:** collect.mjs ja laskenta.html `tm: tmArg(...)` pois (tai `tmMode: 'pois'`), `RULES_VERSION = 'v24'`, testit/odotettu.json edellisestä versiosta.
+
 ## 1.12.2026: Ennusteen totuus = olosuhde (D, ei sääntömuutos)
 Samulin päätös säätökierroksella 3a (1.12.). Ennuste osui, jos yöllä toteutui jokin olosuhde: mitattu liukas (kitka, B:n rajauksella), kuurakertymä vähintään 4 °C·h (kaista 1, 6 h), märkä tie pakkasella tai lumi/jää anturilla. Pelkkä kitka on edelleen havaitun liukkauden ("liukas nyt") määritelmä.
 
