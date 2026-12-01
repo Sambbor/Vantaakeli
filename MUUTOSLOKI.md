@@ -2,6 +2,55 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.12.2026: Ennusteen totuus = olosuhde (D, ei sääntömuutos)
+Samulin päätös säätökierroksella 3a (1.12.). Ennuste osui, jos yöllä toteutui jokin olosuhde: mitattu liukas (kitka, B:n rajauksella), kuurakertymä vähintään 4 °C·h (kaista 1, 6 h), märkä tie pakkasella tai lumi/jää anturilla. Pelkkä kitka on edelleen havaitun liukkauden ("liukas nyt") määritelmä.
+
+- **Missä:** aamuvertailu, Viime yö, Päivystyskirjan yön tulos ja tulostaulu, Seuranta "Osuiko liukkausennuste?" sekä jälkitarkistuksen ennustearvio (Tiesää-arkisto retro.mjs rt9). Kuittaus ratkaisee edelleen, kun se on tehty.
+- **Keruu:** yön yhteenvetoon (data/nights) asemakohtainen tarve, sen laji ja aika. Vanhat yöt lasketaan kerran uudelleen (backfillD). Varjokomennon yön tulos (komento.json → tosi) on nyt lähteeltään "olosuhde", kun kuittausta ei ole.
+- **Jälkitarkistus:** raportin pääosa on olosuhdetotuus. Kitkatotuus ja vanha määritelmä jäävät vertailuksi. Esimerkki: 26.11. olosuhde osui 3 942, ohi 299, turhia 3 125; kitkatotuudella vastaavasti 1 413 / 67 / 2 412. 29.11. ohi oli 1 542 (paljon lunta/jäätä anturilla ja kuurakertymää koko maassa), mikä kannattaa katsoa seuraavalla kierroksella.
+- **Testi:** laskennan sääntötesti 1512 tapausta ennallaan (säännöt eivät muuttuneet).
+- **Perutaan:** collect.mjs `TOSI_V = 'D'` takaisin edelliseen ja nightSummaryn tarve pelkästä kitkasta; laskenta.html ja kirja.html D-haarat (tunnus D); retro.mjs rt8.
+
+## 1.12.2026: Oma tienpintamalli koko indeksiin (C) – EI otettu käyttöön
+Samulin päätös säätökierroksella 3a (1.12.): tm (Tiesää-arkisto tm/latest.json) koko indeksiin, märkä tie -termi tm − 0,5 °C, varaketju, kun tm puuttuu, on yli 75 min vanha tai asemaa ei ole mallissa. Ehto: jos uusi sääntö jättää ennustamatta mitatun kitkaliukkaan tunnin, jonka v24 ennusti, ei käyttöön.
+
+- **Sääntötesti 2.–30.11.** (jälkitarkistus, 10 Vantaan tm-asemaa, 7 534 laskentaa; muualla maassa tm:ää ei ole, joten indeksi olisi ollut sama kuin v24):
+  - Hälytystunnit (≥ 50) +6 h: 660 → 404, +12 h: 959 → 576. Lasku tulee lähes kokonaan kuurasta.
+  - Kuurahälytysöitä 126 → 38, turhia 96 → 18. Mitatuista 31 kuurayöstä ennustettu 30 → 20.
+  - Märät plusyöt (118 asemayötä), +2 h: seurantatunnit 25 → 19, hälytystunnit 15 → 12.
+  - Kitkaliukkaat tunnit: +2 h 16 osumaa molemmilla, +6 h 6 molemmilla, +12 h 13 → 7. Mitatuista 19 tunnista ennustettu jollakin ennakolla 18 → 16.
+- **Estoehto täyttyi:** Itäsalmi 28.11. klo 02.47 ja 03.47 (kitka 0,38, tie −4…−5 °C). v24 ennusti ne kuurana liian kylmällä tienpinnalla (−8…−10 °C), tm ennusti −6…−7 °C, eikä kuuraa kertynyt. Tämän vuoksi C jäi pois, ja säännöt pysyvät v24:ssä.
+- **Talteen:** toteutus Vantaakeli-laskennassa testit/ehdotukset/C-tm-koko-indeksiin.patch ja tulokset C-tm-saantotesti.md. tm:ää (Coworkin tm_varjo.py) ei muutettu.
+- **Perutaan:** ei mitään peruttavaa.
+
+## 1.12.2026: Jumiutuva kitka-anturi (B, ei sääntömuutos)
+Samulin päätös säätökierroksella 3a (1.12.). Kahden kitka-anturin asemalla toinen anturi voi jäädä näyttämään liukasta, vaikka toinen näyttää hyvää kitkaa.
+
+- **Ristiriita:** toinen anturi alle 0,6 ja toinen vähintään 0,75 yhtäjaksoisesti yli 2 h (alle 60 min katko ei katkaise, pelkkä toisen anturin puuttuminen ei katkaise).
+  - Puhelin: ei "Asema mittaa liukasta" -viestiä, kun ristiriita on kestänyt 2 h.
+  - Totuus (komento.json, jälkitarkistus, suomi.py:n havaittu, Päivystyskirja): koko yli 2 h kestänyt jakso poistetaan jälkikäteen.
+  - Kortti näyttää molemmat: "kitka 0,38 (toinen anturi 0,82)".
+- **Päivystyskirja:** yön kuittaukseen asemakohtainen "Anturi väärässä?" -valinta. Valittu asemayö jää totuuden ja tulostaulun ulkopuolelle. Kenttä viedään om/kuittaukset.json:iin omana kenttänään (anturiVaarassa). Aamuajon vaiheet eivät muuttuneet.
+- **Aineisto 12.10.–1.12.:**
+  - Koko maa: 87 kahden anturin asemaa, 98 ristiriitajaksoa 31 asemalla, yhteensä 841,8 h. Totuuden kitkaliukkaat asematunnit 21 781 → 21 299 (−482), asemayöt 1 975 → 1 949 (−26).
+  - Vantaa: 4 kahden anturin asemaa, 2 jaksoa, molemmat Itäsalmessa (1115): 22.11. klo 08.35–11.05 (2,5 h) ja 28.11. klo 12.05–20.05 (8,0 h), yhteensä 10,5 h. Kitkaliukkaat tunnit 35 → 22 (−13), asemayöt 7 → 7.
+  - Puhelin 1.11.–1.12.: yksi viesti pois (28.11. klo 18.17 Itäsalmi, kitka 0,42, toinen anturi 0,82). Sen tilalle tuli 29.11. klo 06.47 Itäsalmi (kitka 0,57, toinen anturi 0,82), koska vuorokauden viestikiintiö vapautui.
+- **Tiesää-arkisto:** retro.mjs rt9 ja suomi.py su10 suoraan mainiin (b2b1cdc6).
+- **Testi:** sääntötesti 1512 tapausta ennallaan.
+- **Perutaan:** collect.mjs fricConflict/stuckSpans-rajaus pois (kitkaTruth, notifyPlan, kitkaSlip), yonTotuus ilman anturiVaarassa-ehtoa; laskenta.html ja kirja.html tunnus B; retro.mjs rt8 ja suomi.py su9.
+
+## 1.12.2026: Puhelin 18–18 ja mitattu liukas kahdesta lukemasta (np3, ei sääntömuutos)
+Samulin päätös säätökierroksella 3a (1.12.).
+
+- **Vuorokausi 18–18** (ennen 08–08): enintään yksi toimenpideviesti ja yksi "Asema mittaa liukasta" -viesti illasta seuraavaan iltaan. Illan klo 18 päätös pääsee näin aina puhelimeen.
+- **Mitattu liukas vasta kahdesta peräkkäisestä lukemasta** (enintään 35 min välein), sama ehto kuin totuudessa.
+- **Uudelleenajo 1.11.–1.12. nykysäännöillä (v24):** ennen 21 viestiä, jälkeen 23 (A ja B yhdessä). Erot:
+  - Uusia illan klo 18.17 viestejä: 5.11., 13.11., 20.11., 21.11., 22.11., 23.11., 28.11. (Liukkaudentorjunta heti, Tie 7), 29.11. ja 30.11. (ennen samat päivät tulivat usein vasta aamulla klo 08.17 tai iltapäivällä).
+  - Aamun klo 08.17 toimenpideviestit 14.11., 21.11., 22.11., 23.11., 27.11., 28.11. ja 29.11. jäivät pois, koska illan viesti oli jo lähtenyt samana vuorokautena.
+  - Mitattu liukas: 21.11. Brobölentie 00.47 → 01.17; 22.11. Itäsalmi 08.47 → 09.17; 23.11. klo 03.47 Ilola (uusi, ennen kiintiö oli jo käytetty); 28.11. Itäsalmi 02.47 → 03.17; 28.11. klo 08.17 Itäsalmi pois (sama vuorokausi); 29.11. Itäsalmi 08.47 → 06.47.
+- **Testi:** sääntötesti 1512 tapausta ennallaan.
+- **Perutaan:** collect.mjs notifyPlan: `helDate(now - 8 * 36e5)` ja slipPrev-vahvistus pois (tunnus np3).
+
 ## 1.12.2026: Päivystyskirjan yöpaketti pienemmäksi (pk4, ei sääntömuutos)
 Samulin päätös 1.12. Yöpaketti (data/kirja/yo-YO.json) oli 29.–30.11. 232–236 kt. Sivun tietokannan dokumenttiraja on 256 kt, ja yli menevä yö ei pääsisi sivulle. Suurin yksittäinen osa oli solujen tilat (s, 69 kt).
 
