@@ -27,7 +27,7 @@ Samulin päätös 1.12.: C otetaan käyttöön, vaikka sääntötestin estoehto 
   - Itäsalmi 3.–4.11. (4,6; ei kuuraa syynä), 22.–23.11. (9,1; ei kuuraa syynä) ja 28.–29.11. (4,9; 31).
   - Brobölentie 20.–21.11. (4,6; 14).
   - Vantaankoski 28.–29.11. (4,2; 44).
-  - Yhteistä: tm ennusti tienpinnan lämpimämmäksi (useimmiten −1…0 °C), ja ennustettu kertymä jäi 0,7–3,1 °C·h:iin. Neljänä yönä se oli 4,5–5,3 °C·h, mutta kuura-osa jäi alle 50:n.
+  - Yhteistä: tm ennusti tienpinnan lämpimämmäksi kuin v24 (kuuratunneilla −2,4…+0,2 °C, v24 −5,6…+0,2 °C), ja ennustettu kertymä jäi seitsemänä yönä 0,7–3,1 °C·h:iin. Kolmena yönä se oli 4,5–5,3 °C·h, mutta kuura-osa jäi alle 50:n.
 - **Testi:**
   - Laskennan sääntötesti: 1512 tapausta ennallaan (ilman tm:ää säännöt ovat samat kuin v24).
   - Uusi testit/tm.test.mjs: 7/7 ok.
