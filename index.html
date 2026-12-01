@@ -1256,7 +1256,17 @@ $('#slip-grid').addEventListener('click', e=>{ const o = e.target.closest('.mg-o
   slip.sel = slip.sel && slip.sel.st === k.st && slip.sel.i === k.i ? null : k; renderSlip();
   const nb = document.querySelector('#slip-grid .sc[data-st="'+k.st+'"][data-i="'+k.i+'"]'); if(nb){ nb.classList.add('sel'); nb.focus({preventScroll:true}); } });
 
+const TM_LATEST_URL = 'https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/tm/latest.json';
+async function loadTm(){
+  if(!U.roadsurf){ slip.tm = null; return; }
+  if(slip.tmT && Date.now() - slip.tmT < 5*60e3) return; slip.tmT = Date.now();
+  const old = slip.tm && slip.tm.updated;
+  slip.tm = await fetch(TM_LATEST_URL+'?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
+  return !!slip.tm && slip.tm.updated !== old;
+}
+const tmSource = st => { let r = null; try{ r = stationSlipSeries(st); }catch(e){ r = null; } return r && r.rows && r.rows.some(c=>c.tm) ? 'oma malli' : 'varaketju'; };
 async function loadObsData(){
+  await loadTm().catch(()=>null);
   if(slip.dataT && Date.now() - slip.dataT < 30*60e3) return;
   slip.dataT = Date.now();
   try{
@@ -1768,7 +1778,8 @@ function pageDecision(acts){
   const sl = (acts||[]).filter(a=>a.slip), act = sl.filter(a=>a.sev === 'bad' || a.sev === 'warn'), watch = sl.filter(a=>a.sev === 'info');
   const by = act.map(a=>a.by).filter(v=>v != null).sort((x,y)=>x-y)[0];
   const na = !sl.length && (acts||[]).some(a=>a.sev === 'na');
-  return {level: act.length ? 'toimenpide' : watch.length ? 'seuranta' : na ? 'na' : 'ei', by: by != null ? new Date(by).toISOString() : null, titles: (act.length ? act : watch).map(a=>a.title), win: typeof TL_WIN !== 'undefined' ? TL_WIN : 10};
+  return {level: act.length ? 'toimenpide' : watch.length ? 'seuranta' : na ? 'na' : 'ei', by: by != null ? new Date(by).toISOString() : null, titles: (act.length ? act : watch).map(a=>a.title), win: typeof TL_WIN !== 'undefined' ? TL_WIN : 10,
+    tienpinta: (()=>{ try{ const o = {}; for(const s of okStations()) o[s.id] = tmSource(s); return o; }catch(e){ return null; } })()};
 }
 const DT_ERO_WHY = 'tiesääennuste (Digitraffic)', DT_ERO_RAJA = 1.0;
 function dtEroRivi(C){
@@ -3296,6 +3307,7 @@ function applyData(meta, d, errs, snapshot){
   }
   if((curTab === 'liukkaus' || curTab === 'selvitys') && !snapshot) loadObsData();
   if(snapshot) return;
+  loadTm().then(n=>{ if(n) for(const f of [renderActions, renderBrief, renderSlip]){ try{ f(); }catch(e){ console.error(f.name, e); } } }).catch(()=>null);
   loadKeruu(); loadNight();
   loadRadar(); loadWarnings(); loadTraffic(); analyzeRadarType();
   if(curTab === 'asemat') ensureMg();
