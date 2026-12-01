@@ -2,6 +2,16 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.12.2026: Aamun kuura-kuvat lopetettu (ku2, ei sääntömuutos)
+Samulin päätös 1.12.: Tiesää-arkiston koko maan kuura-aamujen kamerakuvat (kuura-kuvat.yml) on lopetettu. Ajastus on poistettu, käsiajo jäi. Uusia kuvia ei tule kansioon kuura/kuvat/ eikä rivejä tiedostoihin kuura/data/kuura-YYYY-MM.csv.
+
+- **Päivystyskirja:** yön kuvapaketti (kuvat-YO.json) ei jää tyhjäksi, koska siihen tulee edelleen kuvapankin (Vantaakeli-kuvat) kuvat hetkiltä, jolloin asema hälytti tai antoi kuuravaroituksen. Marraskuussa niitä oli useimpina öinä 2–4. Vain aamun kuura-kuvat (q-kuvat) loppuvat.
+  - rakenna.py ei enää hae kuura-kuvia. Kuvapankin kuville ei enää varata kahta paikkaa kuura-kuvia varten (enintään 6 kuvaa kuten ennenkin).
+  - Aamuajon kohta 3b (kuvien luokitus) jää, koska kuvapankin kuvat jatkuvat. Siitä poistettiin "aamun ensimmäiset valoisat kuvat". Sama muutos on tehty Päivystyskirjan Ohje-välilehteen ja kuvaosion selitteeseen.
+  - kirja.yml: Tiesää-arkiston sparse-checkoutista poistettiin polut /kuura/meta/cams.json, /kuura/data/kuura-….csv ja /kuura/kuvat/….
+- **Ennallaan:** yön kelaus (Vantaakeli-kuvat, 21 yötä). Jos kelausta pidennetään yli 21 yön, siitä kerrotaan Coworkille.
+- **Perutaan:** rakenna.py `pick_images` ja kirja.yml edellisestä versiosta. Kuura-kuvien ajastus palautetaan Tiesää-arkistossa (kuura-kuvat.yml).
+
 ## 27.11.2026: Toimenpidekartassa urakat nimellä (ts2)
 Samulin päätös 27.11. Koko Suomen toimenpidekartassa urakat näkyvät nyt nimellä (esim. "Heinola 22-27") koodin sijaan: valintalistassa, urakkalistassa, kartan korostuksessa ja urakan otsikossa. Nimet tulevat Väyläviraston hoitourakoiden aineistosta (Tiesää-arkisto `data/urakat/`, tieverkko.py tv3). Urakoitsijoita ei näytetä. Osoite toimii edelleen urakkakoodilla (`suomi/?u=149`). Koko Suomen yökooste pysyy ennallaan ilman nimiä.
 
