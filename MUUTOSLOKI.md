@@ -2,6 +2,14 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 2.12.2026: Pistemäinen suolaus: täysi yö mediaanina (sp2, ei sääntömuutos)
+Samulin päätös 2.12. Urakan täysi suolausyö lasketaan nyt kauden suolausöiden mediaanina (ennen kolmen suurimman yön keskiarvo). Lumisadeyönä suolataan ja aurataan koko yö, ja muutama sellainen yö olisi nostanut rajaa niin, että tavalliset suolauskierrokset olisivat näyttäneet pistemäisiltä. 15 %:n raja on ennallaan.
+
+- **Vantaa:** täysi yö 2 033 → 1 402 min, raja 305 → 211 min. Pistemäiset yöt samat: 19.10. (201 min), 3.11., 29.11. ja 30.11.
+- **Koko Suomi (suomi.py su12, suoraan mainiin):** pistemäisiä urakkayöitä 308 → 74, suolausurakkayöt 1 163 → 1 089 (ennen sääntöä 1 163). Ennakoivien suolausten mediaani 17 % → 20 % ja ennen liukkautta ehtineiden 27 % → 36 %.
+- **Testi:** testit/suola.test.mjs ok (myös lumiyötapaus: kolme 6 000 min yötä ei vie rajaa). Sääntötesti ennallaan.
+- **Perutaan:** collect.mjs saltRef kolmen suurimman keskiarvoksi (sp1); suomi.py su11.
+
 ## 2.12.2026: Lähteet-luetteloon oma tienpintamalli (ls2, ei sääntömuutos)
 Coworkin pyyntö 2.12. Kelisivun Lähteet-luettelossa (ja data/lahteet.json:ssa) on uusi rivi **Oma tienpintamalli** (avain `tm`).
 
@@ -62,7 +70,7 @@ Kuura-osa = kertymä/8 × suolakerroin. Suolakerroin on 1, kun tienpinta on enin
   - Brobölentie johtui oman mallin tienpinnasta ja yöllä tehdystä suolauksesta.
   - Laskenta toimi kaikissa kolmessa niin kuin säännöt sanovat.
 - **Ehdotus Samulille (ei tehty):** jos suolatun tien kuura halutaan näkyviin, suolakertoimessa voisi käyttää anturin todellista jäätymispistettä −6 °C:n sijaan. Toinen vaihtoehto on jättää suolattu tie olosuhdetotuuden kuurasta pois. Kumpikin on sääntömuutos ja vaatii päätöksen.
-- **Coworkin 9–11 °C·h:** en saanut lukua toistettua. Laskin oman mallin toteutuneella tienpinnalla (ennusteet 2, 4 ja 6 h etukäteen) ja mitatulla kastepisteellä illasta klo 15 aamuun klo 08. Itäsalmen kertymä oli 3,6–7,3 °C·h ja Vantaankosken 5,7–8,5 °C·h. Jos puolen tunnin rivit lasketaan tunteina, luvut kaksinkertaistuvat (7–17). Pyydän Coworkia kertomaan laskutapansa. Johtopäätös ei kuitenkaan muutu: Itäsalmessa mitatulla kastepisteellä kertymä ylittää 4 °C·h, Vantaankoskella suolakerroin pitää kuura-osan alle 50:n joka tapauksessa.
+- **Coworkin 9–11 °C·h:** en saanut lukua toistettua. Laskin oman mallin toteutuneella tienpinnalla (ennusteet 2, 4 ja 6 h etukäteen) ja mitatulla kastepisteellä illasta klo 15 aamuun klo 08. Itäsalmen kertymä oli 3,6–7,3 °C·h ja Vantaankosken 5,7–8,5 °C·h. Jos puolen tunnin rivit lasketaan tunteina, luvut kaksinkertaistuvat (7–17). Cowork vahvisti 2.12.: sen skripti oli muuntanut kastepisteen jääpisteeksi (pakkasella 0,2–0,6 °C lämpimämpi), säännöt käyttävät kastepistettä sellaisenaan; luvut yllä ovat oikein. Johtopäätös ei kuitenkaan muutu: Itäsalmessa mitatulla kastepisteellä kertymä ylittää 4 °C·h, Vantaankoskella suolakerroin pitää kuura-osan alle 50:n joka tapauksessa.
 - **Testi:** sääntöihin ei koskettu. Sääntötesti 1512 tapausta ennallaan.
 - **Perutaan:** ei perutavaa (pelkkä selvitys).
 
