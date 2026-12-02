@@ -2,6 +2,24 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 2.12.2026: Pistemäinen suolaus ei ole urakan suolaus (sp1, ei sääntömuutos)
+Samulin päätös 2.12. Ennen yksikin Harjan suolauskirjaus urakan tiellä kirjautui Päivystyskirjaan ja aamuvertailuun "urakka suolasi". Nyt urakka suolasi vasta, kun yön suolausminuutit ovat vähintään 15 % urakan täydestä suolausyöstä.
+
+- **Täysi suolausyö:** kauden kolmen suurimman yön suolausminuuttien keskiarvo, urakan omista tiedoista. Raja kasvaa kauden mukana, ja vanhat yöt arvioidaan aina uudelleen samalla rajalla.
+- **Vantaa nyt:** täysi yö 2 033 min, raja 305 min. Täydet suolausyöt olivat 947–2 815 min.
+- **Pistemäinen suolaus:** näkyy aamuvertailussa, Viime yössä ja Päivystyskirjassa minuutteineen ("pistemäinen suolaus (150 min, raja 305 min)"), mutta ei ole urakan suolaus eikä laske ehdotuksen ja urakan yhtäpitävyyteen.
+- **Muuttuneet yöt (Vantaa):**
+  - 19.10. (201 min): yhtäpitävyys kyllä → ei.
+  - 3.11. (60 min): yhtäpitävyys ei → kyllä. Urakan tulos "turha" → "oikein".
+  - 29.11. (150 min): yhtäpitävyys kyllä → ei. Urakan tulos "osui" → "ohi": yöllä oli olosuhde, mutta urakka suolasi vain pistemäisesti.
+  - 30.11. (64 min): yhtäpitävyys ei → kyllä. Urakan tulos "turha" → "oikein".
+- **Koko Suomi (Tiesää-arkisto suomi.py su11, suoraan mainiin):**
+  - Sama 15 %:n sääntö jokaiselle urakalle sen omasta täydestä yöstä. Arkistossa minuutit lasketaan vain asemien 1 km säteeltä, joten luvut ovat pienempiä kuin keruussa; suhde toimii silti.
+  - Kausi 12.10.–1.12. laskettiin uudelleen. Suolausurakkayöt 1 163 → 855 (308 pistemäistä). Ennakoivien suolausten mediaani 22 % → 17 % ja liukkautta ennen ehtineiden mediaani 40 % → 27 %.
+  - Samassa uudelleenlaskennassa B:n jumiutuvan kitka-anturin sääntö tuli vanhoille öille: 15 urakkayötä ei enää ole havaittua liukasta.
+- **Testi:** testit/suola.test.mjs ok (rajat, merkintä oikealla datalla, toinen ajo ei muuta mitään). Sääntötesti 1512 tapausta ennallaan.
+- **Perutaan:** collect.mjs sp1 pois (remarkNights, backfillSalt, evalCommandin urakkaTila → `ws = N.works.salt.n`), laskenta.html pistTxt, rakenna.py runsU/suolaPist ja kirja.html pistemäinen-tekstit; suomi.py su10 ja `python3 suomi.py --alku 2026-10-12`.
+
 ## 2.12.2026: Miksi kuura-osa jäi alle 50:n kolmena kuurayönä (selvitys, ei muutosta)
 Coworkin pyyntö 1.12. ja 2.12. Kolme kaistan 1 kuurayötä, joita oma tienpintamalli (v25) ei ennustanut kuurana: Itäsalmi (1115) ja Vantaankoski (1193) 28.–29.11. sekä Brobölentie (1117) 20.–21.11. Tutkin ajot uudelleen nykysäännöillä (v25) tunti kerrallaan: ennustettu kertymä, ennustettu ja mitattu kastepiste, jäätymispiste ja kuura-osa. Lisäksi laskin, mitä olisi tullut, jos kastepiste olisi ollut mitattu.
 
