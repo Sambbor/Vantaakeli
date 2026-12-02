@@ -1491,7 +1491,7 @@ function renderKomento(){
   let jkRow = ''; try{ jkRow = joukkoRivi(C); }catch(e){ console.error(e); }
   const E = K.eval;
   if(E){ const day = new Date(E.night+'T12:00:00').toLocaleDateString('fi-FI',{weekday:'short', day:'numeric', month:'numeric'}), c = E.cnt || {};
-    const ws = E.works && E.works.salt && E.works.salt.n ? 'suolasi '+E.works.salt.n+(E.works.salt.n > 1 ? ' kertaa ('+fmtT(E.works.salt.first)+'–'+fmtT(E.works.salt.last)+')' : ' kerran ('+fmtT(E.works.salt.first)+')') : 'ei suolannut';
+    const ws = E.urakka === 'pistemäinen suolaus' ? pistTxt(E.works.salt) : E.works && E.works.salt && E.works.salt.n ? 'suolasi '+E.works.salt.n+(E.works.salt.n > 1 ? ' kertaa ('+fmtT(E.works.salt.first)+'–'+fmtT(E.works.salt.last)+')' : ' kerran ('+fmtT(E.works.salt.first)+')') : 'ei suolannut';
     x += '<h3 style="margin:14px 0 4px;font-size:17px">Aamuvertailu: yö '+esc(day)+'</h3><p style="margin:0 0 6px">Klo '+esc(E.slot)+' ehdotus: <b>'+esc(E.headline)+'</b><br>Asemat mittasivat liukasta: <b>'+E.slipStations+'</b> · urakka '+ws+' · '
       + (E.agree ? '<span class="pill p-ok">ehdotus ja urakka samaa mieltä</span>' : '<span class="pill p-warn">ehdotus ja urakka eri mieltä</span>')+'</p>'
       + (E.cntNeed ? '<p style="margin:0 0 6px">Olosuhde toteutui (mitattu liukas, kuurakertymä ≥ 4 °C·h, märkä tie pakkasella tai lumi/jää anturilla): <b>'+E.needStations+'/'+(E.stations||[]).length+'</b> asemalla'+(E.nearStations ? ' · lähellä rajaa '+E.nearStations : '')
@@ -1539,13 +1539,14 @@ function renderKomento(){
 }
 const nightOpen = {slip:false, nb:false};
 $('#night-body').addEventListener('toggle', e=>{ const k = e.target.dataset && e.target.dataset.k; if(k && k in nightOpen) nightOpen[k] = e.target.open; }, true);
+function pistTxt(x){ return 'pistemäinen suolaus ('+(x.rec||0)+' min, raja '+(x.raja ?? '–')+' min'+(x.first ? ', klo '+fmtT(x.first)+(x.n > 1 ? '–'+fmtT(x.last) : '') : '')+')'; }
 function renderNight(){
   const sec = $('#night'), el = $('#night-body'), N = nightS.d; if(!sec || !el) return;
   if(!N || !N.stations || !N.stations.length){ setSec(sec, false); return; }
   setSec(sec, true);
   const S = N.summary, day = new Date(N.night+'T12:00:00').toLocaleDateString('fi-FI',{weekday:'short', day:'numeric', month:'numeric'});
   const w = (x, nm) => x && x.n ? nm+' '+x.n+(x.n > 1 ? ' kertaa (' : ' kerran (')+(x.n > 1 ? fmtT(x.first)+'–'+fmtT(x.last) : fmtT(x.first))+')' : null;
-  const works = [w(N.works.salt,'suolaus'), w(N.works.plow,'auraus'), w(N.works.sand,'hiekoitus')].filter(Boolean);
+  const works = [N.works.salt && N.works.salt.n && N.works.salt.laaja === false ? pistTxt(N.works.salt) : w(N.works.salt,'suolaus'), w(N.works.plow,'auraus'), w(N.works.sand,'hiekoitus')].filter(Boolean);
   const D = N.tv === 'D', tK = s => D ? s.needT : s.slipFirst;
   const slip = N.stations.filter(s=>D ? s.need : s.slipFirst).sort((a,b)=>String(tK(a)).localeCompare(String(tK(b))));
   let nb = null; try{ nb = neighborsHtml(N); }catch(e){ console.error(e); }
