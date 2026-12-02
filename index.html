@@ -3133,8 +3133,8 @@ function radarTypeText(rt){
 }
 
 state.src = {};
-const SRC_ORDER = ['stations','roadfc','finefc','cams','fmi','models','works','radar','traffic','keruu'];
-const SRC_TARGET = {stations:'#stations', roadfc:'#map', finefc:'#map', cams:'#cams', fmi:'#stmg', models:'#stmg', works:'#works', radar:'#map', traffic:'#tm-body', keruu:'#komento'}
+const SRC_ORDER = ['stations','roadfc','tm','finefc','cams','fmi','models','works','radar','traffic','keruu'];
+const SRC_TARGET = {stations:'#stations', roadfc:'#map', tm:'#slip', finefc:'#map', cams:'#cams', fmi:'#stmg', models:'#stmg', works:'#works', radar:'#map', traffic:'#tm-body', keruu:'#komento'}
 function setSrc(key, name, status, detail, title){ state.src[key] = {name, status, detail, title}; }
 let srcOpen = false;
 function renderSrc(){
@@ -3178,6 +3178,15 @@ function stationOff(s){
 }
 const offTxt = o => o.manual ? 'otettu pois käytöstä '+o.manual : o.known ? 'viimeisin mittaus '+new Date(o.t).toLocaleDateString('fi-FI',{timeZone:TZ}) : 'ei mittauksia keruun alun ('+new Date(o.t).toLocaleDateString('fi-FI',{timeZone:TZ})+') jälkeen';
 const okStations = () => state.stations.filter(s=>stationIssues(s).ok);
+function srcTm(){
+  if(!U.roadsurf) return;
+  const T = slip.tm, age = T && T.updated ? ageMin(T.updated) : null;
+  let n = 0, om = 0; try{ for(const s of okStations()){ n++; if(tmSource(s) === 'oma malli') om++; } }catch(e){}
+  const ok = age != null && age <= 75;
+  setSrc('tm', 'Oma tienpintamalli', ok ? 'ok' : 'warn',
+    ok ? 'päivitetty '+ageTxt(age)+' sitten · '+om+'/'+n+' asemaa' : (age == null ? 'puuttuu' : 'vanha '+ageTxt(age))+' · varaketju '+(n - om)+'/'+n+' asemaa',
+    'Tiesää-arkiston oma tienpintamalli (tm/latest.json), päivittyy 30 min välein; yli 75 min vanhana sivu käyttää varaketjua');
+}
 function updateSources(ctx){
   const {fcRes, fcFine, wsData, camData, fmi, works, models, errs} = ctx;
   const offSt = state.stations.filter(s=>stationIssues(s).off);
@@ -3204,6 +3213,7 @@ function updateSources(ctx){
   setSrc('models','Mallivertailu', nm === 3 ? 'ok' : nm ? 'warn' : 'bad', (nm+ (fmi && fmi.length ? 1 : 0))+'/4 mallia', 'FMI, MEPS, ECMWF, MET Norja'+(nm < 3 ? ' – puuttuu: '+['meps','ecmwf','met'].filter(k=>!(models||[]).some(m=>m.id===k)).join(', ') : ''));
   const wl = works && works.routes.reduce((a,r)=>!a||r.end>a?r.end:a, null);
   setSrc('works','Toteumat', works ? 'ok' : 'bad', works ? works.routes.length+' kpl'+(wl ? ' · viim. '+fmtT(wl) : '') : 'ei saatu', 'Harja-toteumat, talvihoidon tehtävät');
+  srcTm();
   if(!state.src.radar) setSrc('radar','Sadetutka','warn','ladataan…','');
   renderSrc();
 }
@@ -3308,7 +3318,7 @@ function applyData(meta, d, errs, snapshot){
   }
   if((curTab === 'liukkaus' || curTab === 'selvitys') && !snapshot) loadObsData();
   if(snapshot) return;
-  loadTm().then(n=>{ if(n) for(const f of [renderActions, renderBrief, renderSlip]){ try{ f(); }catch(e){ console.error(f.name, e); } } }).catch(()=>null);
+  loadTm().then(n=>{ if(n) for(const f of [renderActions, renderBrief, renderSlip]){ try{ f(); }catch(e){ console.error(f.name, e); } } try{ srcTm(); renderSrc(); }catch(e){} }).catch(()=>null);
   loadKeruu(); loadNight();
   loadRadar(); loadWarnings(); loadTraffic(); analyzeRadarType();
   if(curTab === 'asemat') ensureMg();
