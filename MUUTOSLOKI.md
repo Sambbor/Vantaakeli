@@ -2,6 +2,18 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 2.12.2026: Lähteet-luetteloon oma tienpintamalli (ls2, ei sääntömuutos)
+Coworkin pyyntö 2.12. Kelisivun Lähteet-luettelossa (ja data/lahteet.json:ssa) on uusi rivi **Oma tienpintamalli** (avain `tm`).
+
+- **Vihreä (ok):** Tiesää-arkiston tm/latest.json on enintään 75 min vanha. Esimerkki: "päivitetty 23 min sitten · 10/12 asemaa".
+- **Keltainen:** tm on yli 75 min vanha tai puuttuu. Silloin indeksi käyttää kaikilla asemilla varaketjua. Esimerkit: "vanha 2 h · varaketju 12/12 asemaa" ja "puuttuu · varaketju 12/12 asemaa".
+- **Asemien määrä** lasketaan samasta laskennasta kuin sivupaatos.json:n now.tienpinta. Pirkkola (1034) ja Keimola (1041) eivät ole mallissa, joten 10/12 on normaali tila eikä tee rivistä keltaista.
+- **Kuukausiloki:** data/lahteet-KK.csv sai sarakkeen `tm`. Joulukuun vanhoille riveille sarake on tyhjä.
+- Ei puhelimeen. Indeksin laskenta ei muuttunut.
+- **Coworkille (vikatilanneohje):** keltainen "Oma tienpintamalli" tarkoittaa, että tm_varjo.py:n ajo (arkisto.yml :11/:41 UTC) ei ole päivittänyt tm/latest.json:ia yli 75 minuuttiin. Sivu toimii silti varaketjulla (kaista 1 + opittu korjaus), joten liukkausindeksi ei katkea, mutta tarkkuus on v24-tasoa. Korjaus: katso Tiesää-arkiston arkisto.yml:n viimeisin ajo ja tm_varjo.py:n virhe.
+- **Testi:** sivun vientiajo (pohdinta) kolmessa tilassa: tuore → ok 10/12, 2 h vanha → keltainen 12/12 varaketju, puuttuu → keltainen. Sääntötesti 1512 tapausta ennallaan.
+- **Perutaan:** laskenta.html `srcTm()` ja `tm` SRC_ORDERista; keli-data.yml KEYS ilman `tm`.
+
 ## 2.12.2026: Pistemäinen suolaus ei ole urakan suolaus (sp1, ei sääntömuutos)
 Samulin päätös 2.12. Ennen yksikin Harjan suolauskirjaus urakan tiellä kirjautui Päivystyskirjaan ja aamuvertailuun "urakka suolasi". Nyt urakka suolasi vasta, kun yön suolausminuutit ovat vähintään 15 % urakan täydestä suolausyöstä.
 

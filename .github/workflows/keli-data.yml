@@ -116,7 +116,7 @@ jobs:
         run: |
           node --input-type=module <<'EOF'
           import fs from 'node:fs';
-          const KEYS = ['stations','roadfc','finefc','cams','fmi','models','works','radar','traffic'];
+          const KEYS = ['stations','roadfc','finefc','cams','fmi','models','works','radar','traffic','tm'];   // ls2 (2.12.2026): tm = oma tienpintamalli
           for (const d of ['data', 'salo/data']) {
             try {
               const p = JSON.parse(fs.readFileSync(d + '/pohdinta.json', 'utf8'));
@@ -124,6 +124,10 @@ jobs:
               fs.writeFileSync(d + '/lahteet.json', JSON.stringify({t: p.t, src: p.src}, null, 1));
               const f = d + '/lahteet-' + p.t.slice(0, 7) + '.csv';
               if (!fs.existsSync(f)) fs.writeFileSync(f, 't,' + KEYS.join(',') + '\n');
+              else {   // ls2: uusi sarake kesken kuukauden → otsikko ja vanhat rivit täydennetään tyhjällä
+                const L = fs.readFileSync(f, 'utf8').split('\n'), n = L[0].split(',').length - 1;
+                if (n < KEYS.length) fs.writeFileSync(f, ['t,' + KEYS.join(',')].concat(L.slice(1).map(l => l ? l + ','.repeat(KEYS.length - n) : l)).join('\n'));
+              }
               const cell = v => v ? (v.status + ' ' + (v.detail || '')).replace(/[",\r\n]/g, ' ').trim() : '';
               fs.appendFileSync(f, p.t + ',' + KEYS.map(k => cell(p.src[k])).join(',') + '\n');
             } catch (e) { console.log(d + ': ' + e.message); }
