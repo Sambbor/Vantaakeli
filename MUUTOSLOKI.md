@@ -2,6 +2,40 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 2.12.2026: Miksi kuura-osa jäi alle 50:n kolmena kuurayönä (selvitys, ei muutosta)
+Coworkin pyyntö 1.12. ja 2.12. Kolme kaistan 1 kuurayötä, joita oma tienpintamalli (v25) ei ennustanut kuurana: Itäsalmi (1115) ja Vantaankoski (1193) 28.–29.11. sekä Brobölentie (1117) 20.–21.11. Tutkin ajot uudelleen nykysäännöillä (v25) tunti kerrallaan: ennustettu kertymä, ennustettu ja mitattu kastepiste, jäätymispiste ja kuura-osa. Lisäksi laskin, mitä olisi tullut, jos kastepiste olisi ollut mitattu.
+
+Kuura-osa = kertymä/8 × suolakerroin. Suolakerroin on 1, kun tienpinta on enintään 0,3 °C jäätymispistettä lämpimämpi. Muuten se on 0,3. Kun jäätymispisteanturi näyttää −1 °C tai kylmempää, jäätymispisteenä käytetään −6 °C (päätös ts2).
+
+- **Itäsalmi 28.–29.11.: syy oli ennustettu kastepiste.**
+  - Illan ajoissa klo 16–20 ennustettu kastepiste oli −3,0…−3,4 °C, mitattu noin −1,9 °C. Ennustettu kertymä jäi 0,2–2,0 °C·h:iin ja kuura-osa 3–25:een.
+  - Suolakerroin oli 1, eli suola ei pienentänyt lukua.
+  - Mitatulla kastepisteellä ja oman mallin tienpinnalla kertymä olisi ollut 5,6–7,9 °C·h ja kuura-osa 70–99.
+  - Klo 15.05 ajossa kuura-osa oli 58 (kertymä 4,6). Indeksin syyksi näkyi kuitenkin Digitraffic (89), koska syyksi näytetään vain suurin osa.
+  - Indeksi oli koko yön vähintään 50: Digitraffic 73–90 ja märkä tie jäätyy 81–92. Varoitus annettiin, mutta ei kuurana.
+- **Vantaankoski 28.–29.11.: syy oli suolakerroin (päätetty sääntö).**
+  - Jäätymispisteanturi näytti −5…−6 °C, joten jäätymispisteenä käytettiin −6 °C. Oma malli piti tien noin −2…−4 asteessa, eli yli 0,3 °C jäätymispistettä lämpimämpänä. Siksi suolakerroin oli 0,3.
+  - Ennustettu kertymä oli 4,1–4,5 °C·h, kuura-osa 15–17. Mitatullakin kastepisteellä (6,5–8,8 °C·h) kuura-osa olisi jäänyt enintään 30:een.
+  - Indeksi ei noussut yöllä yhdessäkään ajossa 50:een (suurin 44). Tämä oli todellinen ohitus.
+  - Vanhoilla säännöillä (v24) tie oli kylmempi (−5,6 °C), eli 0,3 °C:n sisällä jäätymispisteestä. Siksi kerroin oli 1 ja kuura-osa 100.
+  - Ristiriita on kahden päätetyn säännön välillä. Olosuhdetotuus (D) laskee kuurakertymän suolasta riippumatta. Indeksi pitää suolattua tietä paljon pienempänä kuurariskinä.
+- **Brobölentie 20.–21.11.: syy oli tienpinnan ennuste ja myöhäinen suolaus.**
+  - Illan ajoissa klo 15–22 oma malli piti tien +3,7…+4,9 °C:ssa. Kuuraa ei ennustettu, ei myöskään mitatulla kastepisteellä (kertymä 0). Kastepiste ei siis ollut syy.
+  - Yöllä oman mallin tie oli liian lämmin, esimerkiksi klo 04 +0,2 °C, kun mitattu oli −1,5 °C.
+  - Klo 03.05 ajossa kuura-osa oli 66 (kertymä 5,3 klo 07). Indeksin syyksi näkyi märkä tie jäätyy (85).
+  - Klo 04 jälkeen jäätymispisteanturi laski −5…−6 °C:een (suolaus). Siitä alkaen suolakerroin 0,3 piti kuura-osan alle 20:n.
+  - Indeksi oli klo 01.05 ajosta alkaen vähintään 50 (märkä tie jäätyy 85–93).
+- **Arvioinnin vinouma (ei sääntö eikä tuotannon virhe):** C:n arvioinnissa yö laskettiin kuurahälytykseksi vain, jos indeksin syy oli kuura. Itäsalmessa ja Brobölentiellä kuura-osa ylitti 50, mutta syyksi näkyi toinen osa. Kuura-öiden luvut (tm ennusti 17/21) ovat siksi varovaisia.
+- **Toteutusvirhettä ei löytynyt.**
+  - Itäsalmi johtui sääennusteen kastepisteestä.
+  - Vantaankoski johtui päätetystä suolasäännöstä.
+  - Brobölentie johtui oman mallin tienpinnasta ja yöllä tehdystä suolauksesta.
+  - Laskenta toimi kaikissa kolmessa niin kuin säännöt sanovat.
+- **Ehdotus Samulille (ei tehty):** jos suolatun tien kuura halutaan näkyviin, suolakertoimessa voisi käyttää anturin todellista jäätymispistettä −6 °C:n sijaan. Toinen vaihtoehto on jättää suolattu tie olosuhdetotuuden kuurasta pois. Kumpikin on sääntömuutos ja vaatii päätöksen.
+- **Coworkin 9–11 °C·h:** en saanut lukua toistettua. Laskin oman mallin toteutuneella tienpinnalla (ennusteet 2, 4 ja 6 h etukäteen) ja mitatulla kastepisteellä illasta klo 15 aamuun klo 08. Itäsalmen kertymä oli 3,6–7,3 °C·h ja Vantaankosken 5,7–8,5 °C·h. Jos puolen tunnin rivit lasketaan tunteina, luvut kaksinkertaistuvat (7–17). Pyydän Coworkia kertomaan laskutapansa. Johtopäätös ei kuitenkaan muutu: Itäsalmessa mitatulla kastepisteellä kertymä ylittää 4 °C·h, Vantaankoskella suolakerroin pitää kuura-osan alle 50:n joka tapauksessa.
+- **Testi:** sääntöihin ei koskettu. Sääntötesti 1512 tapausta ennallaan.
+- **Perutaan:** ei perutavaa (pelkkä selvitys).
+
 ## 1.12.2026: Vanhat yöt kaistalle 1 (D1, ei sääntömuutos)
 Coworkin tarkistus 1.12.: ennen 26.11. tallennettujen rivien kuurakertymä (fr_acc) ja tienpinta olivat kylmimmältä kaistalta, vaikka päätös (ka1) oli kaista 1. Siksi D:n olosuhdetotuus piti vanhoina öinä kuurana asemia, joilla kaistan 1 kertymä oli lähes 0 (esim. Itäsalmi 3.11. ja Suutarila 14.11.).
 
