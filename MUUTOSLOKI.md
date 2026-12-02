@@ -2,6 +2,155 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 2.12.2026: Sääntötesti st3b: kuura-vara ja todellinen jäätymispiste (ei sääntömuutosta)
+Kierroksen 3b koe Samulin pyynnöstä 2.12. Säännöt pysyvät versiona v25. Muunnelmat on tallennettu laskentasäilöön (testit/ehdotukset/st3b-K1-A.patch, raportti st3b-saantotesti.md), mutta niitä ei ole otettu käyttöön.
+
+**Asetelma**
+
+- **Jakso:** yöt 2.–3.11. … 1.–2.12. (7 957 laskentaa).
+- **Asemat:** tm-asemat (10) ja varaketju erikseen.
+  - Varaketjussa on vain Keimola 1041, koska Pirkkola 1034 puuttuu arkiston jälkiajosta.
+- **Totuus:** D (olosuhde, kaista 1).
+- **Indeksi:**
+  - v25 = nykyinen.
+  - K1 = kuura-osa ja kuurakertymä tm − 0,5 °C:n tienpinnalla, vain tm-tunneilla. Muu indeksi ja varaketju pysyvät ennallaan.
+  - A = suolakerroin anturin todellisella jäätymispisteellä (−6 °C:n korvaus pois).
+  - K1A = molemmat.
+- **Kuuratotuus:**
+  - D0 = nykyinen.
+  - DB = mitattu kuurakertymä kasvaa vain tunteina, joina tie ei ole suolattu. Suolattu = anturi ≤ −1 °C (−6-sääntö) ja tie > −5,7 °C, eli sama ehto kuin indeksissä.
+  - DB2 = kuten DB, mutta vain jos tie oli suolattu jo klo 18.
+  - Kuura-asemayöitä on D0:lla 28, DB:llä 24 ja DB2:lla 26.
+- **Hälytys:**
+  - Kuurahälytys = kuura-osa ≥ 50, vaikka syyksi näkyisi toinen osa.
+  - Erikseen indeksi ≥ 50 mistä tahansa syystä, verrattuna koko olosuhteeseen.
+  - Yö = jokin ennustetunti klo 18–08, ennakko 0–12 h.
+  - Ennakko 6 h / 12 h: jokin ajo vähintään 6 / 12 h ennen totuuden alkua hälytti ±2 h:n sisällä siitä.
+
+**Kuurahälytys (kuura-osa ≥ 50)**
+
+Sarakkeet:
+
+- yöt (jokin asema) osui / turha / ohi;
+- ennakko 6 h / 12 h;
+- tm-asemayöt osui / turha / ohi;
+- hälytystunnit +6 h tm / varaketju.
+
+Keimolassa kaikissa yhdistelmissä 2 / 10 / 2.
+
+| Indeksi | D0 | DB | DB2 |
+|---|---|---|---|
+| v25 | 8/7/0 · 7/5 (8:sta) · 20/26/1 · 60/44 | 7/8/0 · 6/4 (7:stä) · 17/29/0 | 8/7/0 · 7/5 · 19/27/0 |
+| K1 | 8/8/0 · 7/6 · 20/58/1 · 168/44 | 7/9/0 · 6/5 · 17/61/0 | 8/8/0 · 7/6 · 19/59/0 |
+| A | 8/7/0 · 7/5 · 21/27/0 · 67/44 | 7/8/0 · 6/4 · 17/31/0 | 8/7/0 · 7/5 · 19/29/0 |
+| K1A | 8/8/0 · 7/6 · 21/58/0 · 189/44 | 7/9/0 · 6/5 · 17/62/0 | 8/8/0 · 7/6 · 19/60/0 |
+
+**Indeksi ≥ 50 (mikä tahansa syy) vs. koko olosuhde**
+
+Yöt ovat 12 / 6–7 / 0 kaikilla yhdistelmillä. Keimolassa 8 / 4 / 2, varaketjun hälytystunnit +6 h 74.
+
+| Indeksi | Yöt | Ennakko 6 / 12 h (12:sta) | tm-asemayöt D0 / DB / DB2 | +6 h tm |
+|---|---|---|---|---|
+| v25 | 12/6/0 | 7 / 5 | 46/59/4 · 45/60/3 · 46/59/3 | 404 |
+| K1 | 12/7/0 | 8 / 7 | 46/72/4 · 45/73/3 · 46/72/3 | 485 |
+| A | 12/6/0 | 7 / 5 | 47/59/3 · 45/61/3 · 46/60/3 | 416 |
+| K1A | 12/7/0 | 8 / 7 | 47/72/3 · 45/74/3 · 46/73/3 | 507 |
+
+**Puhelinviestit (np3-toisto)**
+
+- **v25:** 18 viestiä.
+- **K1:** 19 viestiä. Muutokset v25:een:
+  - uusi viesti 4.11. klo 02.17 (Tie 148, 4, 50);
+  - 7.11. klo 00.17 → 6.11. klo 22.17;
+  - 9.11. klo 01.17 → 00.17;
+  - 15.11. lisää teitä 7 ja 4;
+  - 27.11. lisää Tie 50.
+- **A:** 18 viestiä. Muutos: 15.11. klo 00.17 (Tie 3, 50) → 14.11. klo 23.17 (Tie 148).
+- **K1A:** 19 viestiä (molempien muutokset).
+
+**Muuttuneet yöt (jokin asema), vertailu v25 × D0**
+
+- K1 ja K1A: 7.11. oikein → turha, kaikilla totuuksilla ja kummallakin hälytysmäärittelyllä.
+- DB: kuurahälytyksessä lisäksi 20.11. osui → turha.
+
+**Muuttuneet asemayöt, kuurahälytys, vertailu v25 × D0**
+
+Sulkeissa: mitattu kertymä °C·h, pienin kitka ja suolaus. "klo 18" = suolattu jo klo 18; Brobölentiellä ei ole kitkatietoa.
+
+- **v25 × DB (4):**
+  - Brobölentie 1117:
+    - 14.11. osui → turha (11,4 → 1,5; suolattu yöllä);
+    - 20.11. osui → turha (4,4 → 2,5; yöllä);
+    - 8.11. ohi → oikein (5,6 → 0; klo 18).
+  - Vantaankoski 1193 28.11. osui → turha (4,2 → 2,9; kitka 0,81; klo 18).
+- **v25 × DB2 (2):** 1117 8.11. ja 1193 28.11. kuten yllä. Urakan yöllä suolaamat 14.11. ja 20.11. pysyvät osumina.
+- **A × D0 (2):**
+  - 1117 8.11. ohi → osui (5,6; klo 18).
+  - 1117 22.11. oikein → turha (1,7; klo 18).
+- **A × DB (5):**
+  - v25 × DB:n kolme osui → turha -yötä;
+  - 1117 22.11. oikein → turha;
+  - 1117 8.11. ohi → turha.
+- **A × DB2 (3):** 1117 22.11. oikein → turha, 1117 8.11. ohi → turha ja 1193 28.11. osui → turha.
+- **K1 × D0 (32), kaikki oikein → turha.** Mitattu kertymä 0–3,2, pienin kitka 0,18–0,82:
+  - Jakomäki 1004: 22.11., 29.11.
+  - Kytömaa 1005: 3.11., 20.11. (3,2), 21.11., 22.11., 26.11., 29.11.
+  - Sipoonlahti 1011: 3.11., 8.11., 21.11., 22.11., 29.11.
+  - Ilola 1036: 21.11., 22.11., 26.11.
+  - Porttipuisto 1049: 21.11., 26.11. (2,4)
+  - Suutarila 1084: 8.11., 22.11.
+  - Suutarila 1085: 14.11., 29.11.
+  - Itäsalmi 1115: 3.11., 8.11.
+  - Brobölentie 1117: 5.11., 7.11., 13.11., 21.11., 22.11.
+  - Vantaankoski 1193: 5.11., 20.11. (2,7), 25.11.
+  - Ilola 22.11. (kitka 0,18) ja Sipoonlahti 22.11. (0,30) olivat liukkaita muusta syystä. Indeksin ≥ 50 vertailussa ne ovat osumia jo v25:llä.
+- **K1 muilla totuuksilla:**
+  - K1 × DB (36) = K1 × D0 + v25 × DB.
+  - K1 × DB2 (34) = K1 × D0 + v25 × DB2.
+- **K1A:**
+  - K1A × D0 (33) = K1 × D0 + 1117 8.11. ohi → osui.
+  - K1A × DB (36) ja K1A × DB2 (34): kuten K1, mutta 1117 8.11. ohi → turha.
+
+**Muuttuneet asemayöt, indeksi ≥ 50**
+
+- **K1 × D0 (13), kaikki oikein → turha:**
+  - 1036 26.11.;
+  - 1115 3.11. ja 8.11.;
+  - 1005 3.11., 26.11. ja 29.11.;
+  - 1049 26.11.;
+  - 1011 3.11. ja 8.11.;
+  - 1084 8.11.;
+  - 1085 14.11.;
+  - 1117 7.11.;
+  - 1193 25.11.
+- **v25 × DB:** 1117 20.11. osui → turha; 1117 8.11. ohi → oikein.
+- **v25 × DB2:** 1117 8.11. ohi → oikein.
+- **A × D0:** 1117 8.11. ohi → osui.
+- **A × DB:** 1117 20.11. osui → turha ja 8.11. ohi → turha.
+- **A × DB2:** 1117 8.11. ohi → turha.
+
+**Sääntötestin 1 512 tapausta**
+
+- K1 ei muuta mitään, koska tapauksissa ei ole tm:ää.
+- A ja K1A antavat samat tulokset:
+  - perus: 13 laskentaa muuttuu ja hälytystunteja tulee 64 lisää, 0 pois. Asemat Brobölentie 11, Keimola 1 ja Suutarila 1084 1; päivät 8.11. (9), 15.11. (3) ja 13.11. (1);
+  - korjaus: 13 laskentaa, +55;
+  - suola (synteettinen anturi −3 °C): 293 laskentaa, +345, 0 pois.
+
+**Havaintoja (päätös Samulilla)**
+
+- K1 ei tuonut tm-asemille yhtään uutta osumaa. Ainoa ohi (1117 8.11.) jää ennalleen, ja turhia kuura-asemayöitä tulee 32 lisää.
+- A vaikuttaa vain Brobölentiehen. Sen anturi näytti marraskuussa enimmäkseen −1…−3 °C.
+- DB2 poistaa totuudesta vain klo 18 jo suolatut yöt.
+
+**Testit:** laskentasäilön sääntötesti on v25:llä ennallaan; muunnelmat ajettiin vain lipuilla.
+
+**Perutaan:** ei mitään peruttavaa, koska käytössä oleviin sääntöihin ja sivuun ei tehty muutoksia.
+
+**Coworkille:** tulokset asialistaa varten (määräaika to 10.12.).
+- Muunnelmat ovat laskentasäilössä lippujen takana: `o.kuuraVara` ja `o.tfTosi`.
+- Samassa yhteydessä korjattiin 2.12. selvityksen jäätymispisteet, ks. alla (Vantaankoski ja Brobölentie: anturin lukema vs. korvausarvo −6).
+
 ## 2.12.2026: Pistemäinen suolaus: täysi yö mediaanina (sp2, ei sääntömuutos)
 Samulin päätös 2.12. Urakan täysi suolausyö lasketaan nyt kauden suolausöiden mediaanina (ennen kolmen suurimman yön keskiarvo). Lumisadeyönä suolataan ja aurataan koko yö, ja muutama sellainen yö olisi nostanut rajaa niin, että tavalliset suolauskierrokset olisivat näyttäneet pistemäisiltä. 15 %:n raja on ennallaan.
 
