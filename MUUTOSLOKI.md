@@ -52,7 +52,7 @@ Kuura-osa = kertymä/8 × suolakerroin. Suolakerroin on 1, kun tienpinta on enin
   - Klo 15.05 ajossa kuura-osa oli 58 (kertymä 4,6). Indeksin syyksi näkyi kuitenkin Digitraffic (89), koska syyksi näytetään vain suurin osa.
   - Indeksi oli koko yön vähintään 50: Digitraffic 73–90 ja märkä tie jäätyy 81–92. Varoitus annettiin, mutta ei kuurana.
 - **Vantaankoski 28.–29.11.: syy oli suolakerroin (päätetty sääntö).**
-  - Jäätymispisteanturi näytti −5…−6 °C, joten jäätymispisteenä käytettiin −6 °C. Oma malli piti tien noin −2…−4 asteessa, eli yli 0,3 °C jäätymispistettä lämpimämpänä. Siksi suolakerroin oli 0,3.
+  - Jäätymispisteanturi näytti −0,8…−1,7 °C (kaista 1, klo 15–08). Koska lukema oli enimmäkseen −1 °C tai kylmempi, sääntö käytti jäätymispisteenä korvausarvoa −6 °C (korjattu 2.12.: aiemmin tässä luki virheellisesti, että anturi näytti −5…−6 °C; se oli korvausarvo). Oma malli piti tien noin −2…−4 asteessa, eli yli 0,3 °C korvausarvoa lämpimämpänä. Siksi suolakerroin oli 0,3.
   - Ennustettu kertymä oli 4,1–4,5 °C·h, kuura-osa 15–17. Mitatullakin kastepisteellä (6,5–8,8 °C·h) kuura-osa olisi jäänyt enintään 30:een.
   - Indeksi ei noussut yöllä yhdessäkään ajossa 50:een (suurin 44). Tämä oli todellinen ohitus.
   - Vanhoilla säännöillä (v24) tie oli kylmempi (−5,6 °C), eli 0,3 °C:n sisällä jäätymispisteestä. Siksi kerroin oli 1 ja kuura-osa 100.
@@ -61,7 +61,7 @@ Kuura-osa = kertymä/8 × suolakerroin. Suolakerroin on 1, kun tienpinta on enin
   - Illan ajoissa klo 15–22 oma malli piti tien +3,7…+4,9 °C:ssa. Kuuraa ei ennustettu, ei myöskään mitatulla kastepisteellä (kertymä 0). Kastepiste ei siis ollut syy.
   - Yöllä oman mallin tie oli liian lämmin, esimerkiksi klo 04 +0,2 °C, kun mitattu oli −1,5 °C.
   - Klo 03.05 ajossa kuura-osa oli 66 (kertymä 5,3 klo 07). Indeksin syyksi näkyi märkä tie jäätyy (85).
-  - Klo 04 jälkeen jäätymispisteanturi laski −5…−6 °C:een (suolaus). Siitä alkaen suolakerroin 0,3 piti kuura-osan alle 20:n.
+  - Klo 04 jälkeen jäätymispisteanturi laski −4…−12 °C:een (suolaus; korjattu 2.12.: aiemmin tässä luki −5…−6 °C, joka oli laskennan korvausarvo). Siitä alkaen suolakerroin 0,3 piti kuura-osan alle 20:n.
   - Indeksi oli klo 01.05 ajosta alkaen vähintään 50 (märkä tie jäätyy 85–93).
 - **Arvioinnin vinouma (ei sääntö eikä tuotannon virhe):** C:n arvioinnissa yö laskettiin kuurahälytykseksi vain, jos indeksin syy oli kuura. Itäsalmessa ja Brobölentiellä kuura-osa ylitti 50, mutta syyksi näkyi toinen osa. Kuura-öiden luvut (tm ennusti 17/21) ovat siksi varovaisia.
 - **Toteutusvirhettä ei löytynyt.**
