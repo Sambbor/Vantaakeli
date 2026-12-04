@@ -2,6 +2,21 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 4.12.2026: Uusi urakka Herttoniemi (ht1, ei sääntömuutos)
+Samulin pyyntö 4.12. Kelisivulla on Helsingin kaupungin katu-urakka Herttoniemi samalla tavalla kuin Salo (ur1): sama koodi, asetus `URAKAT.herttoniemi` (laskenta.html ja collect.mjs), osoite **https://sambbor.github.io/Vantaakeli/?u=herttoniemi** (myös .../herttoniemi/), data `herttoniemi/data/`.
+
+- **Asemat kiinteällä listalla** (Digitrafficissa ei urakkakoodia): 1004 Tie 4 Jakomäki (6,5 km), 1034 Tie 3 Pirkkola (8,1 km), 1115 Tie 7 Itäsalmi (10,4 km). Asemat käsitellään kuten Vantaalla: tienpinta kaistalta 1 (Pirkkola kaistalta 3), sama lähin tiekohta Digitrafficin ennusteelle, Pirkkolan tila rajattu (v18) ja opittu tienpintakorjaus Vantaan `data/learn.json`:sta (samat asemat, samat rivit).
+- **Oma tienpintamalli** (tm/latest.json) kuten Vantaalla: Jakomäki ja Itäsalmi mallista, Pirkkola varaketjulla. Lähteet-rivillä "Oma tienpintamalli 2/3 asemaa" on normaali tila.
+- **Suola:** asemien suola-anturi kertoo maantien suolauksesta, ei kaduista. Herttoniemellä tie lasketaan aina suolaamattomaksi (jäätymispiste ei suojaa, ei Harjaa, ei merkintää): ei suolan kestoa, suolanauhaa eikä "Suolaa tiellä" -riviä. Säännöt v25 ennallaan; Vantaan ja Salon laskenta ei muuttunut.
+- **Ilmatieteen laitos:** ennustepiste 60,195 N 25,035 E, havaintoasema Helsinki Kumpula (101004).
+- **Kelikamerat:** Digitrafficin kamerat 8 km säteellä ennustepisteestä ja lähiasemien omat kamerat, lähimmät ensin, enintään 8.
+- **Sivulla:** Tilanne (rivi "Ei mittauksia urakan kaduilta…", päätöslaatikko 10 h ja ruudut), Liukkausennuste, Lähiasemat (ent. Tiesääasemat), Kelikamerat, Tilannekartta (asemat, kamerat, sadetutka, varoitukset ja linkit; paikannimet, ei tieverkkoa).
+- **Ei Herttoniemellä:** toteumat ja työt, reittiosuudet ja tieverkko, Jälkiselvitys, Viime yö, Naapuriurakat, Toimenpidetarve-kortit ja Kelikatsaus (päätöslaatikko kertoo saman), Tuleva yö -nauha, Seuranta, suolamerkintä, puhelinilmoitukset, varjokomento ja aamuvertailu, Päivystyskirja, RoadSurf, liikennetiedotteet ja kuvapankki. Lähteet-luettelossa ei Tieennuste-, Toteumat- eikä Tiedotteet-riviä; "Tieennuste asemille" = asemien oma tiekohta (3/3).
+- **Keruu (keli-data.yml):** Herttoniemen keruu ja pohdinta Salon jälkeen, `continue-on-error`; pohdinta myös kevyessä ajossa. Lähteiden tila myös `herttoniemi/data/lahteet.json` ja `lahteet-KK.csv`.
+- **Testi:** keruu ja sivu samoilla tallennetuilla vastauksilla ja jäädytetyllä kellolla ennen ja jälkeen: Vantaan ja Salon keruun tiedostot (data/, salo/data/) tavu tavulta samat, pohdinta (pohdinta.json) sama ja sivun kaikkien välilehtien näkyvä teksti ja Lähteet sama. Sääntötesti 1512 tapausta, suola- ja tm-testit ennallaan. Herttoniemi tallenteella ja livenä: 3 asemaa, samat tiekohdat kuin Vantaalla, tm 2/3, suola 0, 8 kameraa, ei sivun virheitä.
+- **Coworkille (vikatilanneohje):** Herttoniemen vika ei estä Vantaan eikä Salon keruuta. Jos `?u=herttoniemi` näyttää vanhaa tai "Keruu" on keltainen/punainen, katso keli-data.yml:n askeleet "Herttoniemi – keruu" ja "Herttoniemi – pohdinta" (`herttoniemi/data/lahteet-KK.csv` kertoo lähteiden tilan joka täydestä ajosta). "Oma tienpintamalli 2/3" on normaali (Pirkkola ei ole mallissa); 0/3 = tm/latest.json vanha (sama vika kuin Vantaan ls2-ohjeessa). Opittu korjaus tulee Vantaan learn.json:sta, joten Vantaan keruun vika näkyy myös Herttoniemellä. Kelikamerat ja asemat ovat sivun 24 h välimuistissa.
+- **Perutaan:** `URAKAT.herttoniemi` pois laskenta.html:stä ja collect.mjs:stä (liput `noSalt`, `noWorks`, `noRoads`, `lite`, `stSegs`, `tm`, `cam`, `off` ovat vain Herttoniemellä), keli-data.yml:stä Herttoniemen askeleet ja polut, kansio `herttoniemi/`.
+
 ## 2.12.2026: Pistemäinen suolaus: täysi yö mediaanina (sp2, ei sääntömuutos)
 Samulin päätös 2.12. Urakan täysi suolausyö lasketaan nyt kauden suolausöiden mediaanina (ennen kolmen suurimman yön keskiarvo). Lumisadeyönä suolataan ja aurataan koko yö, ja muutama sellainen yö olisi nostanut rajaa niin, että tavalliset suolauskierrokset olisivat näyttäneet pistemäisiltä. 15 %:n raja on ennallaan.
 
