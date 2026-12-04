@@ -202,6 +202,7 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .map-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);padding:8px 12px}
 .map-legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid;vertical-align:-2px;margin-right:4px}
 .map-legend i.ln{width:18px;height:5px;border:0;border-radius:2px;vertical-align:middle}
+.u-note{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--warn);background:var(--panel);border-radius:6px;font-size:14px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .list{list-style:none;margin:0;padding:0}
 .list li{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
@@ -701,7 +702,21 @@ const URAKAT = {
     places:[['Salo',23.128,60.385],['Perniö',23.136,60.204],['Halikko',23.07,60.407],['Muurla',23.287,60.36],['Kisko',23.48,60.236],['Suomusjärvi',23.64,60.36],['Kiikala',23.53,60.46]],
     locs:[],
     areaRe:/varsinais-suomi|egentliga finland|salo|perniö|halikko|muurla|kisko|suomusjärvi|kiikala/i,
-    saltForm:null, data:'salo/data/', key:'salo-keli'}
+    saltForm:null, data:'salo/data/', key:'salo-keli'},
+  herttoniemi: {id:'herttoniemi', name:'Herttoniemi', gen:'Herttoniemen', ade:'Herttoniemellä', code:null, plate:'HELSINKI', extraSt:{1004:4, 1034:3, 1115:7},
+    bbox:{xMin:24.88, yMin:60.14, xMax:25.20, yMax:60.28}, fcBbox:'xMin=24.88&yMin=60.14&xMax=25.2&yMax=60.28',
+    fcSections:[], fineRoads:[3,4,7], stSegs:true,
+    fmi:'60.195,25.035', fmiLbl:'60,195 N 25,035 E', obs:{fmisid:101004, name:'Helsinki Kumpula', gen:'Helsinki Kumpulan'},
+    map:{w:24.88, e:25.20, s:60.14, n:60.28}, center:[25.035, 60.195],
+    places:[['Kulosaari',25.00,60.187],['Herttoniemi',25.03,60.195],['Herttoniemenranta',25.045,60.187],['Roihuvuori',25.055,60.200],['Tammisalo',25.07,60.185],['Laajasalo',25.05,60.165],['Itäkeskus',25.08,60.21]],
+    locs:[],
+    areaRe:/uusimaa|helsinki|helsingfors|pääkaupunkiseu|nyland/i,
+    saltForm:null, data:'herttoniemi/data/', key:'herttoniemi-keli',
+    tm:true, noSalt:true, noWorks:true, noRoads:true, lite:true, learnData:'data/', cam:{r:8000, max:8},
+    tabNames:{asemat:'Lähiasemat'}, noSrc:['roadfc','works','traffic'], srcName:{finefc:'Tieennuste asemille'},
+    note:'Ei mittauksia urakan kaduilta: arvio lähimmiltä maanteiden asemilta 6–10 km päästä. Kadut ja kevyen liikenteen väylät voivat liukastua aiemmin.',
+    rep:[['<span class="lg">hoito</span>urakka', 'katu-urakka'], ['Tiesääasemat nyt', 'Lähiasemat nyt'], [' · tiet: tarkka tiesääennuste lyhyinä pätkinä (sillat paksummalla)', ''], [/Urakka-alue rajataan Digitrafficin tiedolla <span class="mono">[^<]*<\/span>\./, 'Asemat: Digitrafficin lähimmät maanteiden tiesääasemat Jakomäki (tie 4), Pirkkola (tie 3) ja Itäsalmi (tie 7).'], [' Liikennetiedotteet: Fintraffic.', '']],
+    off:['#tab-selvitys', '#replay', '#night-line', '#actions', '#night', '#komento', '#works', '.two > div:has(#tm-body)', 'label[for="road-mode"]', '#road-mode', 'label:has(#works-map)', '#works-hours', '.lg-g:has(#lg-road)', '.lg-g:has(.ln[style*="--salt"])']}
 };
 const U = URAKAT[new URLSearchParams(location.search).get('u')] || URAKAT.vantaa;
 const CONTRACT_CODE = U.code;
@@ -711,11 +726,15 @@ const FC_SECTIONS = U.fcSections;
 const FMI_POINT = U.fmi;
 const DT = 'https://tie.digitraffic.fi';
 if(U.id !== 'vantaa'){
-  const rep = h => h.replace('URAKKA 301', 'URAKKA '+U.code).replace('Vantaan <span class="lg">', U.gen+' <span class="lg">').replace('Sääennuste 72 h – Vantaa', 'Sääennuste 72 h – '+U.name)
+  const rep = h => (U.rep||[]).reduce((x, [a, b]) => x.replace(a, b), h.replace('URAKKA 301', U.plate || 'URAKKA '+U.code).replace('Vantaan <span class="lg">', U.gen+' <span class="lg">').replace('Sääennuste 72 h – Vantaa', 'Sääennuste 72 h – '+U.name)
     .replace('(60,30 N 24,97 E)', '('+U.fmiLbl+')').replace('Vantaan pisteessä', U.gen+' pisteessä').replace('Helsinki-Vantaan säähavainnon', U.obs.gen+' säähavainnon')
-    .replace('contractArea = Vantaa (301)', 'contractArea = '+U.name+' ('+U.code+')');
+    .replace('contractArea = Vantaa (301)', 'contractArea = '+U.name+' ('+U.code+')'));
   document.title = U.gen+' urakan keli';
   document.querySelectorAll('.brand, .sec-h, footer').forEach(el => { el.innerHTML = rep(el.innerHTML); });
+  for(const [t, n] of Object.entries(U.tabNames||{})){ const l = document.querySelector('#tab-'+t+' .l'), sm = document.querySelector('#tab-'+t+' .s'); if(l) l.textContent = n; if(sm) sm.textContent = n; }
+  if(U.off){ const box = document.createElement('div'); box.hidden = true; box.id = 'u-off'; document.querySelector('.wrap').appendChild(box);
+    for(const q of U.off) document.querySelectorAll(q).forEach(el => box.appendChild(el)); }
+  if(U.note){ const n = document.createElement('div'); n.className = 'u-note'; n.dataset.tab = 'tilanne'; n.textContent = U.note; document.querySelector('#status-line').before(n); }
 }
 const HDR = {headers:{'Digitraffic-User':'Vantaa-urakka-keliennuste'}};
 const TZ = 'Europe/Helsinki';
@@ -773,13 +792,16 @@ async function loadMeta(){
   const wsCand  = wsList.features.filter(f => inBox(f.geometry.coordinates) && f.properties.collectionStatus==='GATHERING');
   const detail = (path, list) => Promise.all(list.map(f => getJSON(DT+path+f.id).catch(()=>null)));
   const [camDet, wsDet] = await Promise.all([detail('/api/weathercam/v1/stations/', camCand), detail('/api/weather/v1/stations/', wsCand)]);
-  const inContract = d => d && d.properties.roadAddress && d.properties.roadAddress.contractAreaCode===CONTRACT_CODE;
-  const cams = camDet.filter(d => inContract(d) && !(U.offSt||{})[d.properties.nearestWeatherStationId]).map(d => ({
-    id:d.id, name:(d.properties.names&&d.properties.names.fi)||d.properties.name, road:d.properties.roadAddress.roadNumber,
+  const inContract = d => d && d.properties.roadAddress && CONTRACT_CODE != null && d.properties.roadAddress.contractAreaCode===CONTRACT_CODE;
+  const camD = (lon, lat) => lon == null ? Infinity : Math.hypot((lon-U.center[0])*M_LON, (lat-U.center[1])*M_LAT);
+  const camOk = !U.cam ? inContract : d => d && ((d.geometry && camD(...d.geometry.coordinates)) <= U.cam.r || (U.extraSt||{})[d.properties.nearestWeatherStationId] != null);
+  const cams = camDet.filter(d => camOk(d) && !(U.offSt||{})[d.properties.nearestWeatherStationId]).map(d => ({
+    id:d.id, name:(d.properties.names&&d.properties.names.fi)||d.properties.name, road:(d.properties.roadAddress||{}).roadNumber ?? null,
     municipality:d.properties.municipality, nearestWs:d.properties.nearestWeatherStationId,
     lon:d.geometry&&d.geometry.coordinates[0], lat:d.geometry&&d.geometry.coordinates[1],
     presets:d.properties.presets.filter(p=>p.inCollection).map(p=>({id:p.id, name:p.presentationName||'', url:p.imageUrl||('https://weathercam.digitraffic.fi/'+p.id+'.jpg')}))
-  })).filter(c=>c.presets.length).sort((a,b)=>a.road-b.road || a.name.localeCompare(b.name,'fi'));
+  })).filter(c=>c.presets.length).sort(U.cam ? (a,b)=>camD(a.lon, a.lat)-camD(b.lon, b.lat) : (a,b)=>a.road-b.road || a.name.localeCompare(b.name,'fi'))
+    .slice(0, U.cam ? U.cam.max : undefined);
   const stations = wsDet.filter(d => d && !(U.offSt||{})[d.id] && (inContract(d) || (U.extraSt||{})[d.id] != null)).map(d => ({
     id:d.id, name:(d.properties.names&&d.properties.names.fi)||d.properties.name, road:(U.extraSt||{})[d.id] || d.properties.roadAddress.roadNumber, municipality:d.properties.municipality,
     lon:d.geometry&&d.geometry.coordinates[0], lat:d.geometry&&d.geometry.coordinates[1]
@@ -792,6 +814,8 @@ async function loadMeta(){
     fine = (d.features||[]).filter(f=>f.geometry && roads.has(f.properties.roadNumber)).map(f=>({id:f.id, road:f.properties.roadNumber, desc:f.properties.description, len:f.properties.length,
       lines:(f.geometry.type==='MultiLineString'?f.geometry.coordinates:[f.geometry.coordinates]).map(l=>l.map(c=>[Math.round(c[0]*1e5)/1e5, Math.round(c[1]*1e5)/1e5]))}));
   }catch(e){ fine = []; }
+  if(U.stSegs) fine = [...new Set(stations.filter(st=>st.lon != null).map(st=>{ let b = null, bd = 3000.01;
+    for(const f of fine){ const d = distToLines([st.lon, st.lat], f.lines); if(d < bd){ bd = d; b = f; } } return b; }).filter(Boolean))];
   const m = {t:Date.now(), cams, stations, fine}; if(stations.length && cams.length) saveMetaCache(m); return m;
 }
 
@@ -1199,7 +1223,7 @@ $('#mg-tbl').addEventListener('click', e=>{ if(e.target.closest('.mgt-tg')){ mgt
 
 const slip = {data:null, dataT:0, dataErr:null, learn:null, sel:null};
 const SALT_FORM = U.saltForm;
-const saltInfo = id => { const T = typeof keruu !== 'undefined' && keruu.salt; const x = T && T.stations && T.stations[id]; return x || null; };
+const saltInfo = id => { if(U.noSalt) return null; const T = typeof keruu !== 'undefined' && keruu.salt; const x = T && T.stations && T.stations[id]; return x || null; };
 const saltActive = id => { const x = saltInfo(id); return x && x.active && Date.now() <= new Date(x.end).getTime() ? x : null; };
 const saltSrcT = x => (x.src === 'harja' ? 'Harja' : 'merkintä'+(x.by ? ' '+x.by : ''))+' '+fmtT(x.t), saltSrc = x => esc(saltSrcT(x));
 const saltEnd = s => { if(!saltActive(s.id)) return null; const r = stationSlipSeries(s); const c = r && r.rows.find(c=>c.salt === 0); return c ? c.t : null; };
@@ -1244,10 +1268,10 @@ function renderSlip(){
   el.innerHTML = h;
   state.slipList = list;
   const firsts = list.map(r=>{ const i = r.rows.findIndex(c=>(c.idx||0) >= 50); return i < 0 ? null : {r, c:r.rows[i], ag:agreeAt(r, i)}; }).filter(Boolean).sort((a,b)=>a.c.t-b.c.t);
-  const segRisk = slipSegRisk(list);
+  const segRisk = U.stSegs ? [] : slipSegRisk(list);
   $('#slip-first').innerHTML = '<h3>Ensimmäiset riskit</h3>' + (firsts.length ? '<ul>'+firsts.slice(0,8).map(o=>'<li><b>'+(o.c.lead<1?'nyt':'klo '+String(hourOf(o.c.t)).padStart(2,'0'))+'</b> '+esc(o.r.st.name)+' – '+esc(o.c.why)+' ('+o.c.idx+')'+(o.ag.n >= 2 ? ' · <span'+(o.ag.k*2 <= o.ag.n ? ' class="muted"' : '')+'>mallit '+o.ag.k+'/'+o.ag.n+'</span>' : '')+(o.c.ext?' <span class="muted">suuntaa-antava</span>':'')+'</li>').join('')+'</ul>' : '<p class="muted">Yhdelläkään asemalla indeksi ei nouse 50:een seuraavan vuorokauden aikana.</p>')
     + (segRisk.length ? '<h3 style="margin-top:10px">Tiekohdat 12 h (tiesääennuste + lähimmän aseman kosteus ja suola)</h3><ul>'+segRisk.slice(0,8).map(o=>'<li><b>klo '+String(hourOf(o.t)).padStart(2,'0')+'</b> '+esc(segLabel(o.g))+' – '+esc(o.why)+' ('+Math.round(o.p*100)+')</li>').join('')+'</ul>' : '');
-  const nb = slip.learn ? Object.values(slip.learn.bias).filter(b=>(b.night&&b.night.n>=12)||(b.day&&b.day.n>=12)).length : 0;
+  const nb = slip.learn ? Object.entries(slip.learn.bias).filter(([id])=>!U.learnData || state.stations.some(s=>String(s.id) === id)).map(([, b])=>b).filter(b=>(b.night&&b.night.n>=12)||(b.day&&b.day.n>=12)).length : 0;
   $('#slip-learn-note').textContent = nb ? 'Opittu tienpintakorjaus käytössä '+nb+' asemalla' : 'Opittua korjausta ei vielä käytössä';
   const top = Math.max(-1, ...list.map(maxOf)); tabDot('liukkaus', top >= 80 ? 'bad' : top >= 50 ? 'warn' : null);
   if(mg.id){ const s0 = state.stations.find(s=>String(s.id)===String(mg.id)); if(s0) try{ renderMgTable(s0); }catch(e){ console.warn('mt1', e); } }
@@ -1258,7 +1282,7 @@ $('#slip-grid').addEventListener('click', e=>{ const o = e.target.closest('.mg-o
 
 const TM_LATEST_URL = 'https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/tm/latest.json';
 async function loadTm(){
-  if(!U.roadsurf){ slip.tm = null; return; }
+  if(!U.roadsurf && !U.tm){ slip.tm = null; return; }
   if(slip.tmT && Date.now() - slip.tmT < 5*60e3) return; slip.tmT = Date.now();
   const old = slip.tm && slip.tm.updated;
   slip.tm = await fetch(TM_LATEST_URL+'?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
@@ -1270,7 +1294,7 @@ async function loadObsData(){
   if(slip.dataT && Date.now() - slip.dataT < 30*60e3) return;
   slip.dataT = Date.now();
   try{
-    const L = await fetch(U.data+'learn.json?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+    const L = await fetch((U.learnData || U.data)+'learn.json?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
     slip.learn = L; slip.data = true; slip.dataErr = null;
   }catch(e){ slip.learn = null; slip.data = null; slip.dataErr = e.message; }
   slip.sc = await fetch(U.data+'scorecard.json?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
@@ -1408,6 +1432,7 @@ function renderSlipModel(){
 
 const nightS = {t:0, d:null};
 async function loadNight(){
+  if(U.lite) return;
   if(nightS.t && Date.now() - nightS.t < 10*60e3){ renderNight(); renderKomento(); return; }
   nightS.t = Date.now();
   nightS.d = await fetch(U.data+'night.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
@@ -1605,7 +1630,7 @@ function renderKeruu(){
 }
 function renderRoadFilter(){
   const sel = $('#roadfilter'); const cur = sel.value;
-  const roads = [...new Set(state.cams.map(c=>c.road))].sort((a,b)=>a-b);
+  const roads = [...new Set(state.cams.map(c=>c.road))].filter(r=>r != null).sort((a,b)=>a-b);
   sel.innerHTML = '<option value="">Kaikki ('+state.cams.length+' kameraa)</option>' + roads.map(r=>'<option value="'+r+'">Tie '+r+' ('+state.cams.filter(c=>c.road===r).length+')</option>').join('');
   sel.value = roads.includes(Number(cur)) ? cur : '';
 }
@@ -1994,10 +2019,10 @@ function renderMap(){
   const {u, phone} = mapScreen();
   const R = (phone ? 14 : 19) * u, FS = R * 0.76, PF = (phone ? 12 : 15) * u;
   let s = '';
-  s += netSvg();
+  if(!U.noRoads) s += netSvg();
   const fcById = {}; (state.fc||[]).forEach(x=>fcById[x.id]=x);
   const lineD = coords => coords.map((c,i)=>(i?'L':'M')+px(c[0]).toFixed(1)+' '+py(c[1]).toFixed(1)).join(' ');
-  for(const f of (state.secGeo||[])){
+  for(const f of (U.noRoads ? [] : state.secGeo||[])){
     const g = f.geometry; if(!g) continue;
     const parts = g.type==='MultiLineString' ? g.coordinates : [g.coordinates];
     const sec = fcById[f.id];
@@ -2143,6 +2168,7 @@ async function loadWarnings(){
 
 function flatCoords(g){ const out = []; const walk = a => { if(!Array.isArray(a)) return; if(typeof a[0]==='number') out.push(a); else a.forEach(walk); }; if(g) walk(g.coordinates); return out; }
 async function loadTraffic(){
+  if(U.lite) return;
   const el = $('#tm-body');
   try{
     const data = await getJSON(DT+'/api/traffic-message/v1/messages?inactiveHours=0&includeAreaGeometry=false&situationType=TRAFFIC_ANNOUNCEMENT');
@@ -2390,6 +2416,7 @@ async function fetchRoutes(from, to, box){
   }).filter(r=>r.lines.length && r.end);
 }
 async function loadWorks(){
+  if(U.noWorks) return {routes:[], hrs:settings.worksHours || 12, t:Date.now()};
   await loadTaskNames();
   const hrs = settings.worksHours || 12;
   const routes = await fetchRoutes(Date.now()-hrs*36e5, Date.now(), [MAP.w, MAP.s, MAP.e, MAP.n]);
@@ -2397,6 +2424,7 @@ async function loadWorks(){
 }
 function assignFine(){
   const out = {}, segs = [];
+  if(U.stSegs){ state.segs = (state.fine||[]).map(fz=>({...fz, secId:null, place:segPlace(fz.lines), bridge:/^Bridges? on/i.test(fz.desc||'')})); return out; }
   const simple = (state.secGeo||[]).filter(f=>FC_SECTIONS.includes(f.id)).map(f=>({id:f.id, road:Number(f.id.slice(0,5)), lines:geoLines(f.geometry)}));
   for(const fz of (state.fine||[])){
     const cands = simple.filter(s=>s.road===fz.road); if(!cands.length) continue;
@@ -2470,6 +2498,7 @@ $('#works-map').checked = settings.worksMap !== false;
 $('#works-map').addEventListener('change', e=>{ settings.worksMap = e.target.checked; saveSettings(); renderMap(); });
 const netS = {d:null, t:0, err:null, key:null, parts:null};
 async function loadNet(){
+  if(U.noRoads) return;
   if(netS.d || (netS.t && Date.now() - netS.t < 10*60e3)) return; netS.t = Date.now();
   const key = Object.keys(URAKAT).find(k=>URAKAT[k] === U) || 'vantaa';
   try{ const r = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/tieverkko-'+key+'.json', {cache:'no-cache'}); if(!r.ok) throw new Error('HTTP '+r.status);
@@ -3135,7 +3164,7 @@ function radarTypeText(rt){
 state.src = {};
 const SRC_ORDER = ['stations','roadfc','tm','finefc','cams','fmi','models','works','radar','traffic','keruu'];
 const SRC_TARGET = {stations:'#stations', roadfc:'#map', tm:'#slip', finefc:'#map', cams:'#cams', fmi:'#stmg', models:'#stmg', works:'#works', radar:'#map', traffic:'#tm-body', keruu:'#komento'}
-function setSrc(key, name, status, detail, title){ state.src[key] = {name, status, detail, title}; }
+function setSrc(key, name, status, detail, title){ if((U.noSrc||[]).includes(key)) return; state.src[key] = {name: (U.srcName||{})[key] || name, status, detail, title}; }
 let srcOpen = false;
 function renderSrc(){
   const el = $('#srcbar'); if(!el) return;
@@ -3179,7 +3208,7 @@ function stationOff(s){
 const offTxt = o => o.manual ? 'otettu pois käytöstä '+o.manual : o.known ? 'viimeisin mittaus '+new Date(o.t).toLocaleDateString('fi-FI',{timeZone:TZ}) : 'ei mittauksia keruun alun ('+new Date(o.t).toLocaleDateString('fi-FI',{timeZone:TZ})+') jälkeen';
 const okStations = () => state.stations.filter(s=>stationIssues(s).ok);
 function srcTm(){
-  if(!U.roadsurf) return;
+  if(!U.roadsurf && !U.tm) return;
   const T = slip.tm, age = T && T.updated ? ageMin(T.updated) : null;
   let n = 0, om = 0; try{ for(const s of okStations()){ n++; if(tmSource(s) === 'oma malli') om++; } }catch(e){}
   const ok = age != null && age <= 75;
