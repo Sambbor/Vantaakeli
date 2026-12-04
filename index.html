@@ -121,6 +121,7 @@ svg.chart text{fill:var(--muted);font:11px var(--f-mono)}
 footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
 footer a{color:var(--accent)}
 .act-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start}
+.act-top:not(:has(.brief)){grid-template-columns:1fr}
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
 .act{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;border-top:5px solid var(--na)}
 .act.a-bad{border-top-color:var(--bad);background:linear-gradient(var(--bad-bg),var(--panel) 70px)}
@@ -186,6 +187,8 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .map-box{position:relative;background:var(--mapbg);overflow:hidden;border-radius:0 0 8px 8px}
 .map-box svg,.map-box img{position:absolute;inset:0;width:100%;height:100%}
 .map-box img{opacity:.75;object-fit:fill;max-width:none}
+#map-bg{pointer-events:none;opacity:.85} .map-attr{position:absolute;right:6px;bottom:3px;font-size:10.5px;color:var(--muted);background:var(--panel);opacity:.8;padding:0 4px;border-radius:3px;pointer-events:none}
+@media (prefers-color-scheme: dark){ #map-bg{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9);opacity:.7} }
 .map-box::before{content:"";display:block;padding-top:var(--map-ratio,75%)}
 #map-svg .rd{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:7}
 #map-svg .rd-other{stroke:var(--line);stroke-width:4}
@@ -713,10 +716,11 @@ const URAKAT = {
     areaRe:/uusimaa|helsinki|helsingfors|pääkaupunkiseu|nyland/i,
     saltForm:null, data:'herttoniemi/data/', key:'herttoniemi-keli',
     tm:true, noSalt:true, noWorks:true, noRoads:true, lite:true, learnData:'data/', cam:{r:8000, max:8},
+    bg:{url:'https://kartta.hel.fi/ws/geoserver/avoindata/wms', layer:'avoindata:Karttasarja_harmaa', attr:'Taustakartta © Helsingin kaupunki'},
     tabNames:{asemat:'Lähiasemat'}, noSrc:['roadfc','works','traffic'], srcName:{finefc:'Tieennuste asemille'},
     note:'Ei mittauksia urakan kaduilta: arvio lähimmiltä maanteiden asemilta 6–10 km päästä. Kadut ja kevyen liikenteen väylät voivat liukastua aiemmin.',
-    rep:[['<span class="lg">hoito</span>urakka', 'katu-urakka'], ['Tiesääasemat nyt', 'Lähiasemat nyt'], [' · tiet: tarkka tiesääennuste lyhyinä pätkinä (sillat paksummalla)', ''], [/Urakka-alue rajataan Digitrafficin tiedolla <span class="mono">[^<]*<\/span>\./, 'Asemat: Digitrafficin lähimmät maanteiden tiesääasemat Jakomäki (tie 4), Pirkkola (tie 3) ja Itäsalmi (tie 7).'], [' Liikennetiedotteet: Fintraffic.', '']],
-    off:['#tab-selvitys', '#replay', '#night-line', '#actions', '#night', '#komento', '#works', '.two > div:has(#tm-body)', 'label[for="road-mode"]', '#road-mode', 'label:has(#works-map)', '#works-hours', '.lg-g:has(#lg-road)', '.lg-g:has(.ln[style*="--salt"])']}
+    rep:[['<span class="lg">hoito</span>urakka', 'katu-urakka'], ['Tiesääasemat nyt', 'Lähiasemat nyt'], [' · tiet: tarkka tiesääennuste lyhyinä pätkinä (sillat paksummalla)', ''], ['varoittiko oma ennuste ajoissa ja mitä tehtiin', 'ja varoittiko oma ennuste ajoissa'], [/Urakka-alue rajataan Digitrafficin tiedolla <span class="mono">[^<]*<\/span>\./, 'Asemat: Digitrafficin lähimmät maanteiden tiesääasemat Jakomäki (tie 4), Pirkkola (tie 3) ja Itäsalmi (tie 7).'], [' Liikennetiedotteet: Fintraffic.', '']],
+    off:['#tab-selvitys', '#replay', '.act-top > .brief', '#komento', '#works', '.two > div:has(#tm-body)', 'label[for="road-mode"]', '#road-mode', 'label:has(#works-map)', '#works-hours', '.lg-g:has(#lg-road)', '.lg-g:has(.ln[style*="--salt"])']}
 };
 const U = URAKAT[new URLSearchParams(location.search).get('u')] || URAKAT.vantaa;
 const CONTRACT_CODE = U.code;
@@ -1432,12 +1436,12 @@ function renderSlipModel(){
 
 const nightS = {t:0, d:null};
 async function loadNight(){
-  if(U.lite) return;
   if(nightS.t && Date.now() - nightS.t < 10*60e3){ renderNight(); renderKomento(); return; }
   nightS.t = Date.now();
   nightS.d = await fetch(U.data+'night.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  nightS.k = await fetch(U.data+'komento.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
+  nightS.k = U.lite ? null : await fetch(U.data+'komento.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
   nightS.p = !U.sivupaatos ? null : await fetch(U.data+'sivupaatos.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
+  if(U.lite){ nightS.nb = nightS.jk = nightS.jki = null; renderNight(); renderKomento(); try{ renderNightLine(); }catch(e){ console.error(e); } return; }
   nightS.nb = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/naapurit.json?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
   nightS.jk = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/joukko.json?'+Math.floor(Date.now()/36e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
   nightS.jki = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/joukko-ilta.json?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
@@ -1580,7 +1584,7 @@ function renderNight(){
     + (D ? '<li><b>Olosuhde toteutui:</b> '+(S.needStations ? S.needStations+'/'+S.stations+' asemalla'+(S.slipStations ? ' (kitka liukas '+S.slipStations+')' : '')+' · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla')
     : '<li><b>Liukkautta:</b> '+(S.slipStations ? S.slipStations+'/'+S.stations+' asemalla · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla'))
     + (S.falseHours ? ' · turhia hälytyksiä '+S.falseHours+' asematuntia' : '')+'</li>'
-    + '<li><b>Työt:</b> '+(works.length ? works.join(', ') : 'ei suolausta, aurausta eikä hiekoitusta Harjassa')+'</li>'
+    + (U.noWorks ? '' : '<li><b>Työt:</b> '+(works.length ? works.join(', ') : 'ei suolausta, aurausta eikä hiekoitusta Harjassa')+'</li>')
     + (nb ? '<li>'+nb.head+'</li>' : '')
     + '</ul>';
   if(slip.length) h += '<details class="nb-d" data-k="slip"'+(nightOpen.slip ? ' open' : '')+'><summary>'+(D ? 'Olosuhde toteutui' : 'Liukkaat asemat')+' ('+slip.length+')</summary><div class="scroll"><table><thead><tr><th>Asema</th><th>'+(D ? 'Alkaen' : 'Liukasta alkaen')+'</th><th>'+(D ? 'Olosuhde' : 'Keli')+'</th><th>Alin tie</th><th>Oma ennuste</th></tr></thead><tbody>'
@@ -1590,6 +1594,7 @@ function renderNight(){
   if(nb) h += nb.html;
   el.innerHTML = h + (D ? '<p class="muted help" style="margin-top:6px">Olosuhde toteutui = asema mittasi liukasta (kitka alle 0,6 kylmällä tiellä vähintään tunnin; kitka-anturien yli 2 h ristiriita ei kelpaa), kuurakertymä oli vähintään 4 °C·h, tie oli märkä pakkasella tai anturilla oli lunta tai jäätä. Ennakkosuolaus pitää kitkan hyvänä, joten ennustetta arvioidaan olosuhteella eikä pelkällä kitkalla. "Varoitti" = liukkausindeksi oli vähintään 50 jo 2, 6 tai 12 tuntia ennen olosuhteen alkua. Turha hälytys = indeksi ≥ 50, mutta olosuhde ei toteutunut tunnin sisällä. Työt Harjan toteumista.</p>'
     : '<p class="muted help" style="margin-top:6px">Liukas = keli kuura, lumi, jää tai sohjo, hälyvaroitus, tai kun tie on enintään +1 °C: kitka alle 0,45, jäätä (≥ 0,1 mm) tai lunta tiellä. "Varoitti" = liukkausindeksi oli vähintään 50 jo 2, 6 tai 12 tuntia ennen. Turha hälytys = indeksi ≥ 50, mutta asema ei mitannut liukasta tunnin sisällä. Työt Harjan toteumista.</p>');
+  if(U.noWorks) el.innerHTML = el.innerHTML.replace(' Työt Harjan toteumista.', '');
 }
 
 function neighborsHtml(N){
@@ -1902,7 +1907,7 @@ function renderNightLine(){
   el.innerHTML = '<div class="nl-h"><span><b>'+head+'</b></span><span>'+sum+'</span></div>'
     + '<div class="nl-row"'+gc+'>'+cells.join('')+'</div><div class="nl-w"'+gc+'>'+wk.join('')+'</div><div class="nl-t"'+gc+'>'+tl.join('')+'</div>'
     + (nlSel.t != null ? '<div class="nl-x">'+esc(nlSel.tips[nlSel.t])+'</div>' : '')
-    + '<div class="nl-lg">Väri = liukkausindeksi (mennyt: 2 h ennuste) · punainen piste = mitattu liukas · S suolaus, A auraus, H hiekoitus</div>';
+    + '<div class="nl-lg">Väri = liukkausindeksi (mennyt: 2 h ennuste) · punainen piste = mitattu liukas'+(U.noWorks ? '' : ' · S suolaus, A auraus, H hiekoitus')+'</div>';
 }
 
 { const nl = $('#night-line'); if(nl){ const pick = e => { const c = e.target.closest('.nl-c[data-t]'); if(!c) return; const t = Number(c.dataset.t); nlSel.t = nlSel.t === t ? null : t; renderNightLine(); };
@@ -1997,9 +2002,33 @@ function clampView(){
   view.y = view.h >= MAP_H ? (MAP_H - view.h)/2 : Math.max(0, Math.min(MAP_H - view.h, view.y));
 }
 let viewInit = false;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const bgS = U.bg ? (()=>{ const g = document.createElementNS(SVGNS, 'svg'); g.id = 'map-bg'; g.setAttribute('aria-hidden', 'true');
+  $('#radar-img').before(g); const a = document.createElement('span'); a.className = 'map-attr'; a.textContent = U.bg.attr; $('#map-box').append(a);
+  return {svg:g, k:null, cur:null, have:new Map()}; })() : null;
+function renderBg(){
+  if(!bgS) return;
+  const {u} = mapScreen(), dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const k = Math.max(0, Math.min(6, Math.round(Math.log2(250*dpr/(512*u))))), S = 250 / 2**k;
+  if(k !== bgS.k){ const old = bgS.cur, g = document.createElementNS(SVGNS, 'g'); bgS.svg.append(g); bgS.cur = g; bgS.k = k; bgS.have = new Map();
+    for(const o of [...bgS.svg.children]) if(o !== g && o !== old) o.remove();
+    if(old){ let left = 0; const done = () => { if(--left <= 0 && old.isConnected && bgS.cur === g) old.remove(); }; g._done = () => { left++; return done; }; setTimeout(()=>{ if(bgS.cur === g) old.remove(); }, 4000); } }
+  const g = bgS.cur, x1 = Math.min(MAP_W, view.x + view.w), y0 = Math.max(0, view.y), y1 = Math.min(MAP_H, view.y + view.h);
+  const lon = x => MAP.w + x/MAP_W*(MAP.e-MAP.w), lat = y => MAP.n - y/MAP_H*(MAP.n-MAP.s);
+  for(let i = Math.floor(view.x/S); i*S < x1; i++) for(let j = Math.floor(y0/S); j*S < y1; j++){
+    const id = i+':'+j; if(bgS.have.has(id)) continue;
+    const im = document.createElementNS(SVGNS, 'image'), x = i*S, y = j*S;
+    im.setAttribute('x', x); im.setAttribute('y', y); im.setAttribute('width', S); im.setAttribute('height', S); im.setAttribute('preserveAspectRatio', 'none');
+    if(g._done){ const d = g._done(); im.addEventListener('load', d); im.addEventListener('error', d); }
+    im.setAttribute('href', U.bg.url+'?service=WMS&version=1.3.0&request=GetMap&layers='+U.bg.layer+'&styles=&crs=EPSG:4326&format=image/png&width=512&height=512&bbox='
+      + [lat(y+S), lon(x), lat(y), lon(x+S)].map(v=>v.toFixed(6)).join(','));
+    g.append(im); bgS.have.set(id, im);
+  }
+}
 function mapScreen(){ const bw = $('#map-box').clientWidth || 1000; return {bw, u: view.w / bw, phone: bw < 700}; }
 function applyView(){
   $('#map-svg').setAttribute('viewBox', view.x.toFixed(2)+' '+view.y.toFixed(2)+' '+view.w.toFixed(2)+' '+view.h.toFixed(2));
+  if(bgS) bgS.svg.setAttribute('viewBox', $('#map-svg').getAttribute('viewBox'));
   const img = $('#radar-img');
   img.style.left = (-view.x/view.w*100)+'%'; img.style.top = (-view.y/view.h*100)+'%'; img.style.width = (MAP_W/view.w*100)+'%'; img.style.height = (MAP_H/view.h*100)+'%';
   $('#map-box').classList.toggle('zoomed', view.w < MAP_W - 0.5);
@@ -2015,7 +2044,7 @@ function renderMap(){
   const svg = $('#map-svg');
   if(!viewInit && $('#map-box').clientWidth){ viewInit = true;
     if($('#map-box').clientWidth < 700){ view.w = Math.min(MAP_W*0.62, MAP_H*0.95/boxRatio()); view.x = px(U.center[0]) - view.w/2; view.y = py(U.center[1]) - view.w*boxRatio()/2; } }
-  clampView(); applyView();
+  clampView(); applyView(); renderBg();
   const {u, phone} = mapScreen();
   const R = (phone ? 14 : 19) * u, FS = R * 0.76, PF = (phone ? 12 : 15) * u;
   let s = '';
