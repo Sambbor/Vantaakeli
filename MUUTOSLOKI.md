@@ -2,6 +2,12 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 4.12.2026: Herttoniemen kartalle taustakartta (kt1, ei sääntömuutos)
+Samulin pyyntö 4.12. ("taitaa olla tyhjää"). Herttoniemen Tilannekartan taustalla on Helsingin kaupungin avoin Karttasarja (harmaa, WMS, kartta.hel.fi): kadut nimineen, kevyen liikenteen väylät ja rantaviiva. Lähennettäessä haetaan tarkempi kartta. Tummassa teemassa kartta näytetään käänteisvärein. Asemat, kamerat ja paikannimet piirtyvät kartan päälle kuten ennen. Vantaan ja Salon kartta ennallaan.
+
+- **Testi:** Herttoniemi koko alue, lähennetty ja tumma teema ilman virheitä; Vantaalla ei taustakarttahakuja. Sääntö-, suola- ja tm-testit läpi.
+- **Perutaan:** laskenta.html `URAKAT.herttoniemi.bg` pois.
+
 ## 4.12.2026: Herttoniemelle Toimenpidetarve, Viime yö ja Tuleva yö (ht2, ei sääntömuutos)
 Samulin pyyntö 4.12. Herttoniemen Tilanne-välilehdellä ovat taas Toimenpidetarve-kortit, Tuleva yö -nauha ja Viime yö. Niistä puuttuvat Herttoniemelle kuulumattomat osat: töiden merkit (S/A/H) ja Työt-rivi, naapuriurakat ja varjokomento. Kelikatsaus jää pois. Viime yö näkyy ensimmäisen kerran 5.12. aamulla, kun Herttoniemen ensimmäinen yö (4.–5.12.) on kerätty.
 
