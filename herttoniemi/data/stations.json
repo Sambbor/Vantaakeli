@@ -1,0 +1,27 @@
+{
+ "t": 1796384988007,
+ "v": "st2",
+ "stations": [
+  {
+   "id": 1004,
+   "name": "Tie 4 Helsinki, Jakomäki",
+   "road": 4,
+   "lon": 25.065093,
+   "lat": 60.251833
+  },
+  {
+   "id": 1034,
+   "name": "Tie 3 Helsinki, Pirkkola",
+   "road": 3,
+   "lon": 24.905725,
+   "lat": 60.228845
+  },
+  {
+   "id": 1115,
+   "name": "Tie 7 Helsinki, Itäsalmi",
+   "road": 7,
+   "lon": 25.166158,
+   "lat": 60.261944
+  }
+ ]
+}
