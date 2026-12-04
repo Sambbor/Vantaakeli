@@ -2,6 +2,12 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 4.12.2026: Herttoniemelle Toimenpidetarve, Viime yö ja Tuleva yö (ht2, ei sääntömuutos)
+Samulin pyyntö 4.12. Herttoniemen Tilanne-välilehdellä ovat taas Toimenpidetarve-kortit, Tuleva yö -nauha ja Viime yö. Niistä puuttuvat Herttoniemelle kuulumattomat osat: töiden merkit (S/A/H) ja Työt-rivi, naapuriurakat ja varjokomento. Kelikatsaus jää pois. Viime yö näkyy ensimmäisen kerran 5.12. aamulla, kun Herttoniemen ensimmäinen yö (4.–5.12.) on kerätty.
+
+- **Testi:** Vantaan ja Salon pohdinta ja sivun kaikkien välilehtien teksti samat kuin ennen ht1:tä (samat tallenteet). Herttoniemi: Viime yö piirtyy ilman virheitä.
+- **Perutaan:** laskenta.html `URAKAT.herttoniemi.off` takaisin listaan `#night-line`, `#actions`, `#night` ja `loadNight`-funktion alkuun `if(U.lite) return;`.
+
 ## 4.12.2026: Uusi urakka Herttoniemi (ht1, ei sääntömuutos)
 Samulin pyyntö 4.12. Kelisivulla on Helsingin kaupungin katu-urakka Herttoniemi samalla tavalla kuin Salo (ur1): sama koodi, asetus `URAKAT.herttoniemi` (laskenta.html ja collect.mjs), osoite **https://sambbor.github.io/Vantaakeli/?u=herttoniemi** (myös .../herttoniemi/), data `herttoniemi/data/`.
 
