@@ -1,7 +1,7 @@
 name: Keliaineiston keruu
 # Laskentakoodi haetaan yksityisestä säilöstä (Sambbor/Vantaakeli-laskenta) lukuavaimella CODE_TOKEN; tähän säilöön tallennetaan vain data/.
 # pg1 (21.10.2026): sivu julkaistaan tästä ajosta (GitHub Pages: lähde GitHub Actions). Pohdintatiedostot (data/pohdinta.json,
-# salo/data/pohdinta.json) menevät vain julkaisuun, eivät säilön historiaan – ne lasketaan joka ajo kokonaan uudelleen (~0,9 Mt).
+# salo/data/pohdinta.json, herttoniemi/data/pohdinta.json) menevät vain julkaisuun, eivät säilön historiaan – ne lasketaan joka ajo kokonaan uudelleen (~0,9 Mt).
 on:
   schedule:
     - cron: '17,47 * * * *'   # varalla; varsinainen tahti Keruun ajastimesta (ajastin.yml), ks. vahti-työ
@@ -68,9 +68,10 @@ jobs:
       - name: Edellinen pohdinta varalle (jos laskenta epäonnistuu, sivu näyttää vanhan ja varoittaa)
         continue-on-error: true
         run: |
-          mkdir -p data salo/data
+          mkdir -p data salo/data herttoniemi/data
           curl -fsS -m 30 -o data/pohdinta.json https://sambbor.github.io/Vantaakeli/data/pohdinta.json || true
           curl -fsS -m 30 -o salo/data/pohdinta.json https://sambbor.github.io/Vantaakeli/salo/data/pohdinta.json || true
+          curl -fsS -m 30 -o herttoniemi/data/pohdinta.json https://sambbor.github.io/Vantaakeli/herttoniemi/data/pohdinta.json || true
           # os1: osuvuus (osuma.json) lasketaan vain täydessä ajossa eikä tallennu säilöön; kevyt ajo julkaisee edellisen
           curl -fsS -m 30 -o data/osuma.json https://sambbor.github.io/Vantaakeli/data/osuma.json || true
           curl -fsS -m 30 -o salo/data/osuma.json https://sambbor.github.io/Vantaakeli/salo/data/osuma.json || true
@@ -100,6 +101,21 @@ jobs:
         env:
           URAKKA: salo
           CHROME_CHANNEL: chrome
+      # ht1 (4.12.2026): Herttoniemi (Helsingin katu-urakka) – sama koodi, data kansioon herttoniemi/data, sivu ?u=herttoniemi. Asemat kiinteällä
+      # listalla (1004, 1034, 1115), opittu korjaus Vantaan data/learn.json:sta (siksi Vantaan keruun jälkeen). Virhe ei estä Vantaan tallennusta.
+      - name: Herttoniemi – keruu
+        if: inputs.tila != 'kevyt'
+        continue-on-error: true
+        working-directory: herttoniemi
+        run: mkdir -p data && node ../.laskenta/collector/collect.mjs
+        env:
+          URAKKA: herttoniemi
+      - name: Herttoniemi – pohdinta
+        continue-on-error: true
+        run: node .laskenta/collector/pohdinta.mjs .laskenta/laskenta.html . herttoniemi/data/pohdinta.json
+        env:
+          URAKKA: herttoniemi
+          CHROME_CHANNEL: chrome
       # sj1 (16.11.2026): julkinen sivu (index.html) tehdään laskentasivusta. Sivua ylläpidetään vain yksityisen säilön tiedostossa
       # laskenta.html; koonti poistaa laskennan ja kommentit ja pysähtyy, jos tulokseen jäisi sääntöjä. Jos koonti epäonnistuu,
       # säilön edellinen index.html julkaistaan sellaisenaan. Tiedostoa index.html ei muokata käsin.
@@ -117,7 +133,7 @@ jobs:
           node --input-type=module <<'EOF'
           import fs from 'node:fs';
           const KEYS = ['stations','roadfc','finefc','cams','fmi','models','works','radar','traffic','tm'];   // ls2 (2.12.2026): tm = oma tienpintamalli
-          for (const d of ['data', 'salo/data']) {
+          for (const d of ['data', 'salo/data', 'herttoniemi/data']) {   // ht1
             try {
               const p = JSON.parse(fs.readFileSync(d + '/pohdinta.json', 'utf8'));
               if (!p.src || !p.t || Date.now() - Date.parse(p.t) > 20 * 60e3) { console.log(d + ': ei tuoretta pohdintaa, lähteitä ei tallennettu'); continue; }
@@ -181,10 +197,11 @@ jobs:
         run: |
           git config user.name "keli-bot"
           git config user.email "keli-bot@users.noreply.github.com"
-          git rm -q --cached --ignore-unmatch data/pohdinta.json salo/data/pohdinta.json data/osuma.json salo/data/osuma.json
+          git rm -q --cached --ignore-unmatch data/pohdinta.json salo/data/pohdinta.json herttoniemi/data/pohdinta.json data/osuma.json salo/data/osuma.json
           git diff --quiet -- index.html || git commit -q -m "Kelisivu laskentasivusta $(date -u +%Y-%m-%dT%H:%MZ)" -- index.html
           git add data
           git add salo/data 2>/dev/null || true
+          git add herttoniemi/data 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Keliaineisto $(date -u +%Y-%m-%dT%H:%MZ)"
           [ "$(git rev-list --count @{u}..HEAD)" = "0" ] && exit 0
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep $((i*5)); done
@@ -193,7 +210,7 @@ jobs:
         run: |
           rm -rf _site && mkdir _site
           git ls-files -z | grep -zv '^\.github/' | xargs -0 cp --parents -t _site
-          for f in data/pohdinta.json salo/data/pohdinta.json data/osuma.json salo/data/osuma.json; do [ -s "$f" ] && cp --parents "$f" _site/ || echo "puuttuu: $f"; done
+          for f in data/pohdinta.json salo/data/pohdinta.json herttoniemi/data/pohdinta.json data/osuma.json salo/data/osuma.json; do [ -s "$f" ] && cp --parents "$f" _site/ || echo "puuttuu: $f"; done
           test ! -e _site/.laskenta && test -s _site/index.html
           touch _site/.nojekyll
           du -sh _site
