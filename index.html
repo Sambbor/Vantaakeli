@@ -530,7 +530,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
   <div class="summary" id="summary" data-tab="tilanne"></div>
 
   <section id="actions" data-tab="tilanne">
-    <div class="sec-h"><h2>Toimenpidetarve</h2><span class="note">Seuraavat 10 h – tarkista asemilta ja kameroista</span></div>
+    <div class="sec-h"><h2>Toimenpidetarve</h2><span class="note" id="actions-note">Seuraavat 10 h – tarkista asemilta ja kameroista</span></div>
     <div class="salt-strip" id="salt-strip"></div>
     <div class="act-top">
       <div class="actions" id="actions-body"><div class="status">Lasketaan…</div></div>
@@ -1234,7 +1234,7 @@ const saltEnd = s => { if(!saltActive(s.id)) return null; const r = stationSlipS
 function renderSaltStrip(){
   const el = $('#salt-strip'); if(!el) return;
   const link = SALT_FORM ? ' <a class="salt-btn" href="'+SALT_FORM+'" target="_blank" rel="noopener" title="GitHub: Actions → Suolamerkintä → Run workflow">Merkitse suola</a>' : '';
-  const T = keruu.salt, now = Date.now(), win = now + (typeof TL_WIN !== "undefined" ? TL_WIN : (POH && POH.win) || 10)*36e5;
+  const T = keruu.salt, now = Date.now(), win = now + tlWin().h*36e5;
   const risk = s => { const r = stationSlipSeries(s); return !!(r && r.rows.some(c=>c.t >= now - 30*60e3 && c.t <= win && c.idx != null && c.idx >= 30)); };
   const byRoad = {};
   if(T && T.stations) for(const s of state.stations){ const x = saltInfo(s.id); if(!x || !x.t) continue; const rd = x.road ?? s.road; (byRoad[rd] = byRoad[rd] || []).push({s, x}); }
@@ -1700,9 +1700,20 @@ function slipByHour(){
   const sl = (state.slipList && state.slipList.length) ? state.slipList : (state.stations||[]).filter(x=>x.lon).map(x=>{ try{ return stationSlipSeries(x); }catch(e){ return null; } }).filter(Boolean);
   const m = new Map();
   for(const r of sl) for(const c of (r.rows||[])){ const t = new Date(c.t).getTime(), h = Math.floor(t/36e5)*36e5, o = m.get(h);
-    if(!o || (c.idx||0) > o.idx) m.set(h, {t, idx:c.idx||0, why:c.why||'', st:r.st, lead:c.lead}); }
+    if(!o || (c.idx||0) > o.idx) m.set(h, {t, idx:c.idx||0, why:c.why||'', st:r.st, lead:c.lead, ext: !!c.ext && !c.tm}); }
   _slipH = {src: state.slipList, at: Date.now(), m, n: sl.length}; return m;
 }
+function tlWinCalc(now){
+  const h = hourHel(now);
+  if(h < 14 || h >= 22) return {h: 10, lbl: '10 h', to08: false};
+  let t = Math.floor(now/36e5)*36e5 + 36e5; while(hourHel(t) !== 8) t += 36e5;
+  return {h: Math.round((t - now)/36e5*100)/100, lbl: 'klo 08 asti', to08: true, end: t};
+}
+function tlWin(){
+  if(typeof POH !== 'undefined'){ const h = (POH && POH.win) || 10; return {h, lbl: (POH && POH.winLbl) || h+' h', to08: !!(POH && POH.winLbl && POH.winLbl !== '10 h')}; }
+  return (typeof state !== 'undefined' && state.tlw) || tlWinCalc(Date.now());
+}
+const TL_EXT_H = 12;
 function coldRoad12(H = 12){
   const t1 = Date.now() + H*36e5; let best = null;
   for(const st of (state.stations||[])){
@@ -1720,26 +1731,28 @@ function coldRoad12(H = 12){
 }
 const stShort = st => st ? (st.road ? 'Tie '+st.road+' ' : '')+String(st.name||'').split(',').pop().trim() : '';
 function renderSummary(){
-  const tiles = [], W = typeof TL_WIN !== 'undefined' ? TL_WIN : 10, tEnd = Date.now() + W*36e5;
-  const om = coldRoad12(W);
-  const meas = okStations().map(s=>({s, v: svv(s,'TIE_1')})).filter(o=>o.v != null && !slipExcl(o.s.id, 'tr')).sort((a,b)=>a.v-b.v)[0];
-  const fcM = om ? {v: om.road, where: (om.roadSec ? String(om.roadSec).split(':')[0]+' ' : '')+'klo '+fmtT(om.t), d: 'ennuste klo '+fmtT(om.t)+(om.corr ? ', asemiin kiinnitetty, opittu korjaus mukana' : '')} : null;
-  const msM = meas ? {v: meas.v, where: stShort(meas.s)+' nyt', d: 'mitattu nyt'} : null;
-  const lo = [fcM, msM].filter(Boolean).sort((a,b)=>a.v-b.v)[0];
-  tiles.push(lo ? {cls: lo.v<=0?'bad':lo.v<=2?'warn':'ok', k:'Tienpinta, alin '+W+' h', f:'Tie alin '+W+' h', s: esc(lo.where), v: n1(lo.v)+' °C', d: esc(lo.where+' · '+lo.d)}
-    : {cls:'', k:'Tienpinta, alin '+W+' h', f:'Tie alin '+W+' h', s:'ei tietoa', v:'–', d:'ei tienpinnan mittausta eikä ennustetta'});
+  const tiles = [], TW = tlWin(), W = TW.lbl, tEnd = Date.now() + TW.h*36e5;
+  const trCls = v => v<=0?'bad':v<=2?'warn':'ok';
+  const meas = okStations().map(s=>({s, v: svv(s,'TIE_1'), m: (sv(s,'TIE_1')||{}).measuredTime})).filter(o=>o.v != null && !slipExcl(o.s.id, 'tr')).sort((a,b)=>a.v-b.v)[0];
+  tiles.push(meas ? {cls: trCls(meas.v), k:'Tienpinta, alin nyt', f:'Tie alin nyt', s: esc(stShort(meas.s))+(meas.m ? ' '+fmtT(meas.m) : ''), v: n1(meas.v)+' °C', d: esc(stShort(meas.s))+' · mitattu'+(meas.m ? ' klo '+fmtT(meas.m) : '')}
+    : {cls:'', k:'Tienpinta, alin nyt', f:'Tie alin nyt', s:'ei tietoa', v:'–', d:'ei tuoretta tienpinnan mittausta'});
+  const om = coldRoad12(TW.h);
+  tiles.push(om ? {cls: trCls(om.road), k:'Tienpinta, alin '+W, f:'Tie alin '+W, s: esc((om.roadSec ? String(om.roadSec).split(':')[0]+' ' : '')+'klo '+fmtT(om.t)), v: n1(om.road)+' °C',
+      d: esc((om.roadSec ? String(om.roadSec).split(':')[0]+' · ' : '')+'ennuste klo '+fmtT(om.t)+(om.corr ? ', asemiin kiinnitetty, opittu korjaus mukana' : ''))}
+    : {cls:'', k:'Tienpinta, alin '+W, f:'Tie alin '+W, s:'ei tietoa', v:'–', d:'ei tienpinnan ennustetta'});
   const dW = state.fmi.filter(d=>new Date(d.t).getTime() <= tEnd);
   const sl = (state.slipList && state.slipList.length) ? state.slipList : state.stations.filter(x=>x.lon).map(x=>{ try{ return stationSlipSeries(x); }catch(e){ return null; } }).filter(Boolean);
   if(sl.length){ const hit = [], hrs = new Set(); let mx = 0;
     for(const r of sl) for(const c of (r.rows||[])){ const t = new Date(c.t).getTime(); if(t > tEnd) continue; mx = Math.max(mx, c.idx||0);
       if((c.idx||0) >= 50){ hrs.add(t); hit.push({r, c, t}); } }
     hit.sort((a,b)=>a.t-b.t || (b.c.idx||0)-(a.c.idx||0));
-    const h0 = hit[0], at0 = h0 ? (h0.c.lead != null && h0.c.lead < 1 ? 'nyt' : 'klo '+fmtT(h0.t)) : '';
-    tiles.push(h0 ? {cls:'bad', k:'Liukkausriski '+W+' h', f:'Liukkausriski '+W+' h', s: stShort(h0.r.st)+' · '+hrs.size+' h', v: at0, d: stShort(h0.r.st)+(h0.c.why ? ' ('+esc(h0.c.why)+')' : '')+' · '+hrs.size+' h, '+new Set(hit.map(o=>o.r.st.id)).size+' asemaa'}
-      : {cls: mx >= 30 ? 'warn' : 'ok', k:'Liukkausriski '+W+' h', f:'Liukkausriski '+W+' h', s: 'indeksi enintään '+mx, v: mx >= 30 ? 'Seuraa' : 'Ei', d: 'liukkausindeksi enintään '+mx}); }
+    const isExt = o => o.c.ext && !o.c.tm && o.t > Date.now() + TL_EXT_H*36e5, hitN = hit.filter(o=>!isExt(o)), extOnly = !hitN.length;
+    const h0 = hitN[0] || hit[0], at0 = h0 ? (h0.c.lead != null && h0.c.lead < 1 ? 'nyt' : 'klo '+fmtT(h0.t)) : '';
+    tiles.push(h0 ? {cls: extOnly ? 'warn' : 'bad', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: stShort(h0.r.st)+' · '+hrs.size+' h'+(extOnly ? ' · suuntaa-antava' : ''), v: at0, d: stShort(h0.r.st)+(h0.c.why ? ' ('+esc(h0.c.why)+')' : '')+' · '+hrs.size+' h, '+new Set(hit.map(o=>o.r.st.id)).size+' asemaa'+(extOnly ? ' · suuntaa-antava (yli 12 h)' : '')}
+      : {cls: mx >= 30 ? 'warn' : 'ok', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: 'indeksi enintään '+mx, v: mx >= 30 ? 'Seuraa' : 'Ei', d: 'liukkausindeksi enintään '+mx}); }
   if(dW.length){ const sumP = dW.reduce((a,d)=>a+(d.Precipitation1h||0),0), snowCm = dW.reduce((a,d)=>a+snowOf(d),0);
-    tiles.push(snowCm >= 0.1 ? {cls: snowCm>=SNOW_LIMIT?'bad':snowCm>=0.5?'warn':'', k:'Sade '+W+' h', f:'Sade '+W+' h', s: 'lunta', v: '~'+n1(snowCm)+' cm', d: 'lunta ~'+n1(snowCm)+' cm (sade '+n1(sumP)+' mm)'}
-      : {cls:'', k:'Sade '+W+' h', f:'Sade '+W+' h', s: sumP >= 0.1 ? 'vettä' : 'poutaa', v: n1(sumP)+' mm', d: 'sade '+n1(sumP)+' mm'}); }
+    tiles.push(snowCm >= 0.1 ? {cls: snowCm>=SNOW_LIMIT?'bad':snowCm>=0.5?'warn':'', k:'Sade '+W, f:'Sade '+W, s: 'lunta', v: '~'+n1(snowCm)+' cm', d: 'lunta ~'+n1(snowCm)+' cm (sade '+n1(sumP)+' mm)'}
+      : {cls:'', k:'Sade '+W, f:'Sade '+W, s: sumP >= 0.1 ? 'vettä' : 'poutaa', v: n1(sumP)+' mm', d: 'sade '+n1(sumP)+' mm'}); }
   $('#summary').innerHTML = tiles.map(t=>'<div class="tile '+(t.cls||'')+'"><span class="k">'+t.k+'</span><span class="v">'+t.v+'</span><span class="d">'+t.d+'</span></div>').join('');
   const sf = $('#sl-facts'); if(sf) sf.innerHTML = tiles.map(t=>'<div class="fact '+(t.cls||'')+'" title="'+esc(String(t.d).replace(/<[^>]+>/g,''))+'"><span class="k">'+(t.f||t.k)+'</span><span class="v">'+t.v+'</span>'+(t.s ? '<span class="d">'+t.s+'</span>' : '')+'</div>').join('');
 }
@@ -1780,11 +1793,12 @@ const whyHtml = (a, cls) => a.lines && a.lines.length ? '<details class="act-why
 document.addEventListener('toggle', e=>{ const d = e.target; if(!d.classList || !d.classList.contains('act-why-d') || document.body.classList.contains('wall')) return; whyOpen.set(d.dataset.t, d.open); }, true);
 function topCard(acts){
   const a = (acts||[]).find(x=>x.slip || x.sev === 'na');
-  return a || {sev:'ok', title:'Ei toimenpidetarvetta', when:'seuraavat '+(typeof TL_WIN !== 'undefined' ? TL_WIN : 10)+' h', lines:[]};
+  const W = tlWin(); return a || {sev:'ok', title:'Ei toimenpidetarvetta', when: W.to08 ? W.lbl : 'seuraavat '+W.h+' h', lines:[]};
 }
 function renderActions(){
   const acts = state.actions = dtEroKorttiin(computeActions());
   try{ renderSaltStrip(); }catch(e){ console.error(e); }
+  { const W = tlWin(), n = $('#actions-note'); if(n) n.textContent = (W.to08 ? 'Klo 08 asti' : 'Seuraavat '+W.h+' h')+' – tarkista asemilta ja kameroista'; }
   const T = topCard(acts);
   const extra = (state.actNotes||[]).concat(phoneLine(acts) || []);
   const top = extra.length ? {...T, lines: (T.lines||[]).concat(extra)} : T;
@@ -1805,11 +1819,11 @@ function phoneLine(acts){
 }
 
 const PD_SLIP = /^(Liukkaudentorjunta|Kitkantorjunta|Kuura|Mahdollinen liukkaus|Suolaa tiellä|Jäätävä sade|Jäätä|Vesisadetta jäiselle|Asemat hälyttävät|Auraus|Lumisade)/;
-function pageDecision(acts){
+function pageDecision(acts, win = 10){
   const sl = (acts||[]).filter(a=>a.slip), act = sl.filter(a=>a.sev === 'bad' || a.sev === 'warn'), watch = sl.filter(a=>a.sev === 'info');
   const by = act.map(a=>a.by).filter(v=>v != null).sort((x,y)=>x-y)[0];
   const na = !sl.length && (acts||[]).some(a=>a.sev === 'na');
-  return {level: act.length ? 'toimenpide' : watch.length ? 'seuranta' : na ? 'na' : 'ei', by: by != null ? new Date(by).toISOString() : null, titles: (act.length ? act : watch).map(a=>a.title), win: typeof TL_WIN !== 'undefined' ? TL_WIN : 10,
+  return {level: act.length ? 'toimenpide' : watch.length ? 'seuranta' : na ? 'na' : 'ei', by: by != null ? new Date(by).toISOString() : null, titles: (act.length ? act : watch).map(a=>a.title), win,
     tienpinta: (()=>{ try{ const o = {}; for(const s of okStations()) o[s.id] = tmSource(s); return o; }catch(e){ return null; } })()};
 }
 const DT_ERO_WHY = 'tiesääennuste (Digitraffic)', DT_ERO_RAJA = 1.0;
@@ -1854,13 +1868,14 @@ function renderStatusLine(acts, top){
   const plain = x => String(x||'').replace(/<[^>]+>/g, '');
   const rest = a.sev === 'ok' ? [] : (acts||[]).filter(x=>(x.slip || x.sev === 'na') && x.title !== a.title && x.sev !== 'ok'), nxt = rest[0];
   const calcT = typeof POH === 'undefined' ? Date.now() : (POH && POH.t) || null;
+  const W = tlWin();
   el.className = 'status-line s-'+a.sev; setSec(el, true);
   const sub = a.sev === 'ok' ? plain(a.when) : [a.where, plain(a.when)].filter(Boolean).join(' · ');
   el.querySelector('.sl-main').innerHTML = '<button type="button" data-t="'+esc(a.title)+'"><span class="sl-top">'+(String(SEV[a.sev][0]).toLowerCase() === String(a.title).toLowerCase() ? '' : '<span class="badge b-'+a.sev+'">'+SEV[a.sev][0]+'</span>')+'<span class="sl-title">'+esc(a.title)+'</span></span>'
     + (sub ? '<span class="sl-sub">'+esc(sub)+'</span>' : '')+'</button>'
     + (nxt ? '<div class="sl-next">Lisäksi: '+esc(nxt.title)+(nxt.where ? ' – '+esc(nxt.where) : '')+(rest.length > 1 ? ' ja '+(rest.length-1)+' muuta' : '')+'</div>' : '')
     + (state.later ? '<div class="sl-next sl-later">'+esc(state.later)+'</div>' : '')
-    + (calcT ? '<div class="sl-next sl-calc">Laskettu klo '+fmtT(calcT)+'</div>' : '')
+    + (calcT ? '<div class="sl-next sl-calc">Laskettu klo '+fmtT(calcT)+' · ikkuna '+(W.to08 ? W.lbl : W.h+' h')+'</div>' : '')
     + whyHtml(a, 'sl-why');
 }
 $('#status-line').addEventListener('click', e => {
@@ -1881,20 +1896,20 @@ function renderNightLine(){
   const past = new Map(((N && N.hours) || []).map(o=>[new Date(o.t).getTime(), o]));
   let fut = null; try{ fut = slipByHour(); }catch(e){ fut = new Map(); }
   if(!past.size && !fut.size){ setSec(el, false); return; }
-  const cells = [], wk = [], tl = [], NH = nightHours(from); let slipH = 0, saltN = 0, maxF = null; nlSel.tips = {};
+  const cells = [], wk = [], tl = [], NH = nightHours(from); let slipH = 0, saltN = 0, maxF = null, extN = 0; nlSel.tips = {};
   for(let i = 0; i < NH; i++){
     const t = from + i*36e5, isPast = t + 36e5 <= now, isNow = t <= now && now < t + 36e5;
     const p = past.get(t), f = fut.get(t);
     const idx = isPast ? (p ? p.idx : null) : (f ? f.idx : (isNow && p ? p.idx : null));
-    const why = isPast ? (p && p.why) : (f && f.why);
+    const why = isPast ? (p && p.why) : (f && f.why), ext = !isPast && !isNow && !!(f && f.ext) && t > now + TL_EXT_H*36e5;
     const slip = p && p.slip ? p.slip : 0; if(slip) slipH++;
     const w = p ? [p.salt ? 'S' : '', p.plow ? 'A' : '', p.sand ? 'H' : ''].join('') : ''; if(p && p.salt) saltN++;
     if(!isPast && idx != null && (maxF == null || idx > maxF.idx)) maxF = {idx, t, why};
     const tip = fmtT(t)+'–'+fmtT(t+36e5)+': '+(idx == null ? 'ei indeksiä' : 'liukkausindeksi '+idx+(isPast ? ' (2 h ennuste)' : '')+(why ? ', '+why : ''))
       + (p && p.tr != null ? ' · alin tie '+n1(p.tr)+' °C' : '') + (slip ? ' · liukasta mitattiin '+slip+' asemalla' : '')
-      + (p && p.salt ? ' · suolaus' : '') + (p && p.plow ? ' · auraus' : '') + (p && p.sand ? ' · hiekoitus' : '');
-    nlSel.tips[t] = tip;
-    cells.push('<div class="nl-c sc '+slipCls(idx)+(isPast ? ' past' : '')+(isNow ? ' now' : '')+(nlSel.t === t ? ' sel' : '')+'" role="button" tabindex="0" data-t="'+t+'" title="'+esc(tip)+'">'+(idx != null && idx >= 50 ? idx : '')+(slip ? '<i class="sl"></i>' : '')+'</div>');
+      + (p && p.salt ? ' · suolaus' : '') + (p && p.plow ? ' · auraus' : '') + (p && p.sand ? ' · hiekoitus' : '') + (ext ? ' · suuntaa-antava (yli 12 h)' : '');
+    nlSel.tips[t] = tip; if(ext) extN++;
+    cells.push('<div class="nl-c sc '+slipCls(idx)+(ext ? ' ext' : '')+(isPast ? ' past' : '')+(isNow ? ' now' : '')+(nlSel.t === t ? ' sel' : '')+'" role="button" tabindex="0" data-t="'+t+'" title="'+esc(tip)+'">'+(idx != null && idx >= 50 ? idx : '')+(slip ? '<i class="sl"></i>' : '')+'</div>');
     wk.push('<span>'+w+'</span>'); tl.push('<span>'+(i % 2 ? '' : String(hourHel(t)).padStart(2,'0'))+'</span>');
   }
   const inNight = now >= from;
@@ -1907,7 +1922,7 @@ function renderNightLine(){
   el.innerHTML = '<div class="nl-h"><span><b>'+head+'</b></span><span>'+sum+'</span></div>'
     + '<div class="nl-row"'+gc+'>'+cells.join('')+'</div><div class="nl-w"'+gc+'>'+wk.join('')+'</div><div class="nl-t"'+gc+'>'+tl.join('')+'</div>'
     + (nlSel.t != null ? '<div class="nl-x">'+esc(nlSel.tips[nlSel.t])+'</div>' : '')
-    + '<div class="nl-lg">Väri = liukkausindeksi (mennyt: 2 h ennuste) · punainen piste = mitattu liukas'+(U.noWorks ? '' : ' · S suolaus, A auraus, H hiekoitus')+'</div>';
+    + '<div class="nl-lg">Väri = liukkausindeksi (mennyt: 2 h ennuste) · punainen piste = mitattu liukas'+(extN ? ' · raidallinen = suuntaa-antava, yli 12 h' : '')+(U.noWorks ? '' : ' · S suolaus, A auraus, H hiekoitus')+'</div>';
 }
 
 { const nl = $('#night-line'); if(nl){ const pick = e => { const c = e.target.closest('.nl-c[data-t]'); if(!c) return; const t = Number(c.dataset.t); nlSel.t = nlSel.t === t ? null : t; renderNightLine(); };
