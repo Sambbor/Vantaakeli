@@ -2,6 +2,50 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 5.12.2026: Tilanne katsoo iltapäivällä aamuun asti, ja ruuduissa on "Tie alin nyt" (tl3, ei sääntömuutos)
+Samulin pyyntö 5.12. Muutos koskee kaikkia urakoita (Vantaa, Salo ja Herttoniemi).
+
+- **Ikkuna:** klo 14–22 (Suomen aika) Tilanne katsoo seuraavaan klo 08:aan asti, muulloin 10 h kuten ennen.
+  - Ikkuna koskee päätöslaatikkoa, Toimenpidetarve-kortteja, ruutuja ja suolanauhaa.
+  - Ikkuna näkyy otsikoissa:
+    - ruuduissa "Tie alin klo 08 asti" / "Tie alin 10 h";
+    - Toimenpidetarve-otsikon vieressä "Klo 08 asti – tarkista asemilta ja kameroista";
+    - päätöslaatikossa "Laskettu klo 15.00 · ikkuna klo 08 asti".
+  - "Myöhemmin"-rivi kertoo edelleen ikkunan jälkeisen riskin.
+- **Ruutuja on neljä:**
+  - Uusi ruutu **Tie alin nyt** näyttää alimman mitatun tienpinnan, aseman ja mittausajan. Värit ovat kuten ennen: ≤ 0 °C punainen ja ≤ 2 °C keltainen.
+  - **Tie alin 10 h / klo 08 asti** näyttää jatkossa vain ennusteen alimman arvon (asema ja kellonaika).
+  - Liukkausriski ja Sade ovat ennallaan.
+  - Ruudut näkyvät myös päätöslaatikon alarivillä.
+- **Yli 12 h päässä olevat tunnit ovat suuntaa-antavia.** Niille ei ole omaa tienpintamallia eikä Digitrafficin tienpintaennustetta.
+  - Jos riski alkaa yli 12 h päästä, päätöslaatikko ja kortti ovat enintään seuranta-tasolla, ja korttiin tulee merkintä "suuntaa-antava".
+  - Toimenpidetaso tulee, kun riski on 12 h sisällä.
+  - Tuleva yö -nauhassa nämä tunnit ovat raidallisia kuten Liukkausennusteessa. Selitteessä lukee "raidallinen = suuntaa-antava, yli 12 h".
+  - Liukkausriski-ruutu on keltainen, jos ikkunan riski on vain suuntaa-antavilla tunneilla.
+- **Ennallaan:**
+  - Puhelinilmoitukset, varjokomento ja aamuvertailu pysyvät 10 h:ssa, eikä viestejä tule lisää. Niiden koodi (collect.mjs) ja säännöt (saannot.js, v25) eivät muuttuneet.
+  - sivupaatos.jsonin arvio lasketaan edelleen 10 h:n ikkunalla.
+  - Uudet kentät:
+    - `now.ikkuna` (sivun ikkunan pituus tunteina, esim. 17 klo 15);
+    - `now.ikkunaTxt` ("klo 08 asti" / "10 h").
+- **Testi:** keruun ja sivun haut tallennettiin 5.12. ja toistettiin aikasiirrettyinä jäädytetyllä kellolla klo 15 ja klo 23, jokaiselle kolmelle urakalle vanhalla ja uudella sivulla.
+  - **Klo 15:** ikkuna klo 08 asti (17 h). Vantaalla seurantatason päätös pysyy, mutta korttien sisältö muuttuu:
+    - kuura- ja liukkauskortit erottuvat ("Mahdollinen liukkaus – seuraa" ja "Kuura mahdollinen – kuuraaminen ei ole alkanut");
+    - Salossa riskitunteja on 11 → 13.
+  - **Klo 23:** ikkuna 10 h, ja kortit ovat samat kuin ennen.
+  - Sivupaatos-arvio (taso, aikaraja, kortit, tienpinnan lähde) oli kaikissa kuudessa tapauksessa sama kuin ennen. Liukkausindeksin sarjat olivat samat.
+  - Julkinen sivu näytti klo 15 ja 23 työpöydällä sekä puhelimella tummassa tilassa ilman sivun virheitä ja ilman vaakavieritystä. Klo 15 nauhassa oli 4 raidallista tuntia (klo 04–08).
+  - Yksikkötesti (testit/tilanne.test.mjs, myös Actionsissa) tarkistaa:
+    - ikkunan rajat klo 14.00 ja 22.00 sekä kesäajan;
+    - yli 12 h kortin rajauksen seurantaan;
+    - että 11,9 h kortti pysyy toimenpidetasolla.
+  - Sääntötesti (1 512 tapausta), suolatesti ja tm-testi menivät läpi ennallaan.
+- **Perutaan:** laskenta.html:ssä `tlWinCalc` palautetaan aina `{h: 10, lbl: '10 h'}`, ja computeActionsista poistetaan `tlExt`-kutsu. Ruudut saa takaisin tämän muutoksen edellisestä versiosta (renderSummary).
+- **Coworkille:**
+  - Tilanne-välilehden ikkuna vaihtelee nyt kellonajan mukaan. Päivystyskirjaa tai ohjeita, joissa lukee "seuraavat 10 h", voi tarkentaa: "klo 14–22 seuraavaan klo 08:aan asti".
+  - sivupaatos.jsonin vertailu varjokomentoon on ennallaan 10 h:ssa. Uusi kenttä `ikkuna` kertoo, mitä sivu näytti.
+  - Ruutu "Tie alin" on nyt kaksi ruutua: mitattu nyt ja ennuste.
+
 ## 4.12.2026: Herttoniemen kartalle taustakartta (kt1, ei sääntömuutos)
 Samulin pyyntö 4.12. ("taitaa olla tyhjää"). Herttoniemen Tilannekartan taustalla on Helsingin kaupungin avoin Karttasarja (harmaa, WMS, kartta.hel.fi): kadut nimineen, kevyen liikenteen väylät ja rantaviiva. Lähennettäessä haetaan tarkempi kartta. Tummassa teemassa kartta näytetään käänteisvärein. Asemat, kamerat ja paikannimet piirtyvät kartan päälle kuten ennen. Vantaan ja Salon kartta ennallaan.
 
