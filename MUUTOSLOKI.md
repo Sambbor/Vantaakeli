@@ -2,6 +2,21 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 6.12.2026: Sivun julkaisu yritetään tarvittaessa toisen kerran (jv1, ei sääntömuutos)
+- **Ongelma:**
+  - Keliaineiston keruu epäonnistui noin 6 ajossa sadasta vaiheessa "Julkaise sivu". GitHub Pages vastasi "Deployment failed, try again later", eli vika oli GitHubin päässä.
+  - Aineisto tallentui normaalisti, mutta sivu jäi edelliseen versioon seuraavaan ajoon asti (noin 10 min).
+  - Punaiset ajot peittivät oikeat viat.
+- **Nyt:**
+  - Jos julkaisu epäonnistuu, sama sivu julkaistaan uudelleen 30 s kuluttua.
+  - Ajo merkitään epäonnistuneeksi vasta, jos toinenkin yritys epäonnistuu.
+  - Ensimmäisen yrityksen virhe näkyy ajon yhteenvedossa varoituksena "Sivun julkaisu epäonnistui ensimmäisellä yrityksellä".
+- **Node 20 -varoitus:** ajolokin mukaan GitHub ajaa vanhat julkaisutoiminnot jo Node 24:llä, ja ne toimivat. Päivitystä ei nyt tarvita. Tämä korjaa 6.12. selvityksen arvion.
+- **Testi:**
+  - Työnkulku tarkistettiin actionlintillä, eikä huomautuksia tullut.
+  - Varsinainen vaikutus näkyy ajoista yhdistämisen jälkeen: epäonnistuneita keruita pitäisi olla selvästi alle 6 sadasta.
+- **Perutaan:** palautetaan tämän säilön jv1-commit (`.github/workflows/keli-data.yml`).
+
 ## 6.12.2026: Puhelinilmoitus ei enää katoa, jos lähetys epäonnistuu (il1, ei sääntömuutos)
 Vika löytyi koodin tarkastuksessa 6.12. Sääntöihin (v25) ja ilmoitusten määrään ei koskettu.
 

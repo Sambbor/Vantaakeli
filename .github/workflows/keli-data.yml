@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 20
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - name: Hae laskentakoodi (yksityinen säilö)
@@ -231,6 +231,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # jv1 (6.12.2026): GitHub Pages hylkää välillä julkaisun ("Deployment failed, try again later", 6 ajoa sadasta 6.12.), vaikka
+      # aineisto tallentui. Silloin julkaistaan sama paketti uudelleen 30 s kuluttua; vasta toisen yrityksen virhe kaataa ajon.
+      # Palautus: continue-on-error ja kaksi jv1-vaihetta pois, url-rivi takaisin muotoon steps.deploy.outputs.page_url.
       - name: Julkaise sivu
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Julkaisu epäonnistui – odotetaan ennen toista yritystä (jv1)
+        if: steps.deploy.outcome == 'failure'
+        run: |
+          echo "::warning::Sivun julkaisu epäonnistui ensimmäisellä yrityksellä, yritetään uudelleen 30 s kuluttua"
+          sleep 30
+      - name: Julkaise sivu (toinen yritys, jv1)
+        id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
