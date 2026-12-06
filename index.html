@@ -1274,7 +1274,7 @@ function renderSlip(){
   const firsts = list.map(r=>{ const i = r.rows.findIndex(c=>(c.idx||0) >= 50); return i < 0 ? null : {r, c:r.rows[i], ag:agreeAt(r, i)}; }).filter(Boolean).sort((a,b)=>a.c.t-b.c.t);
   const segRisk = U.stSegs ? [] : slipSegRisk(list);
   $('#slip-first').innerHTML = '<h3>Ensimmäiset riskit</h3>' + (firsts.length ? '<ul>'+firsts.slice(0,8).map(o=>'<li><b>'+(o.c.lead<1?'nyt':'klo '+String(hourOf(o.c.t)).padStart(2,'0'))+'</b> '+esc(o.r.st.name)+' – '+esc(o.c.why)+' ('+o.c.idx+')'+(o.ag.n >= 2 ? ' · <span'+(o.ag.k*2 <= o.ag.n ? ' class="muted"' : '')+'>mallit '+o.ag.k+'/'+o.ag.n+'</span>' : '')+(o.c.ext?' <span class="muted">suuntaa-antava</span>':'')+'</li>').join('')+'</ul>' : '<p class="muted">Yhdelläkään asemalla indeksi ei nouse 50:een seuraavan vuorokauden aikana.</p>')
-    + (segRisk.length ? '<h3 style="margin-top:10px">Tiekohdat 12 h (tiesääennuste + lähimmän aseman kosteus ja suola)</h3><ul>'+segRisk.slice(0,8).map(o=>'<li><b>klo '+String(hourOf(o.t)).padStart(2,'0')+'</b> '+esc(segLabel(o.g))+' – '+esc(o.why)+' ('+Math.round(o.p*100)+')</li>').join('')+'</ul>' : '');
+    + (segRisk.length ? '<h3 style="margin-top:10px">Tiekohdat 12 h (tiesääennuste + lähimmän aseman kosteus ja suola)</h3><ul>'+[...new Set(segRisk.map(o=>'<li><b>klo '+String(hourOf(o.t)).padStart(2,'0')+'</b> '+esc(segLabel(o.g))+' – '+esc(o.why)+' ('+Math.round(o.p*100)+')</li>'))].slice(0,8).join('')+'</ul>' : '');
   const nb = slip.learn ? Object.entries(slip.learn.bias).filter(([id])=>!U.learnData || state.stations.some(s=>String(s.id) === id)).map(([, b])=>b).filter(b=>(b.night&&b.night.n>=12)||(b.day&&b.day.n>=12)).length : 0;
   $('#slip-learn-note').textContent = nb ? 'Opittu tienpintakorjaus käytössä '+nb+' asemalla' : 'Opittua korjausta ei vielä käytössä';
   const top = Math.max(-1, ...list.map(maxOf)); tabDot('liukkaus', top >= 80 ? 'bad' : top >= 50 ? 'warn' : null);
@@ -1713,6 +1713,7 @@ function tlWin(){
   if(typeof POH !== 'undefined'){ const h = (POH && POH.win) || 10; return {h, lbl: (POH && POH.winLbl) || h+' h', to08: !!(POH && POH.winLbl && POH.winLbl !== '10 h')}; }
   return (typeof state !== 'undefined' && state.tlw) || tlWinCalc(Date.now());
 }
+{ const n = document.getElementById('actions-note'), W = tlWinCalc(Date.now()); if(n) n.textContent = (W.to08 ? 'Klo 08 asti' : 'Seuraavat '+W.h+' h')+' – tarkista asemilta ja kameroista'; }
 const TL_EXT_H = 12;
 function coldRoad12(H = 12){
   const t1 = Date.now() + H*36e5; let best = null;
@@ -1855,9 +1856,11 @@ function dtEroKorttiin(acts){
   const K = typeof nightS !== 'undefined' && nightS.k, C = K && K.now;
   if(!C || !C.t || Date.now() - Date.parse(C.t) > 90*60e3) return acts;
   let R = null, D = null; try{ R = dtEroRivi(C); }catch(e){ console.error(e); } try{ D = dk1Rivi(C); }catch(e){ console.error(e); }
+  const i = [acts.findIndex(a=>a.src === 'dt'), acts.findIndex(a=>a.src === 'liukkaus')].find(x=>x >= 0);
+  if(D && i != null && (acts[i].sev === 'bad' || acts[i].sev === 'warn'))
+    D = {...D, text: D.text.replace('Taso rajattu seurantaan; jos sadetta tulee, taso nousee.', 'Näiden teiden asemilla Digitrafficin syy on rajattu seurantaan (indeksi enintään 30); kortin taso tulee urakan kylmimmän kohdan ennusteesta.')};
   if(D) R = R ? {roads: R.roads, text: R.text+' '+D.text} : D;
   if(!R) return acts;
-  const i = [acts.findIndex(a=>a.src === 'dt'), acts.findIndex(a=>a.src === 'liukkaus')].find(x=>x >= 0);
   if(i == null){ state.actNotes = (state.actNotes || []).concat([R.text]); return acts; }
   return acts.map((a, k)=>k === i ? {...a, lines: [a.lines[0], R.text].concat(a.lines.slice(1))} : a);
 }
