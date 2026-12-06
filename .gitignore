@@ -3,5 +3,7 @@ node_modules/
 _site/
 data/pohdinta.json
 salo/data/pohdinta.json
+herttoniemi/data/pohdinta.json
 data/osuma.json
 salo/data/osuma.json
+herttoniemi/data/osuma.json
