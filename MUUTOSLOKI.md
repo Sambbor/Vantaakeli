@@ -2,6 +2,21 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 6.12.2026: Päätöslaatikko näyttää riskialttiimmat tiet ja pieniä korjauksia (db2, ei sääntömuutos)
+Samulin pyytämä läpikäynti 6.12. Laskentaan ja sääntöihin (v25) ei koskettu.
+
+- **Päätöslaatikon ja Liukkaudentorjunta-kortin paikka:** paikka on nyt riskialttiimmat asemat (suurin liukkausindeksi ikkunassa, sitten aikaisin riski). Ennen se oli kaksi ensimmäistä suolatonta asemaa asemalistan järjestyksessä.
+  - Esimerkki 6.12. klo 17.30, Vantaa: laatikossa luki "Tie 3 Keimola, Tie 4 Jakomäki", vaikka näiden asemien indeksi oli enintään 30 ja riski 95 oli tiellä 148 Brobölentie.
+  - Kortin kamerakuvat tulevat samassa järjestyksessä, eli riskialttiimpien asemien kameroista.
+  - Ehdotus, taso ja aikaraja eivät muutu. sivupaatos.json ei tallenna paikkaa.
+- **Miksi?-teksti ei enää ristiriidassa tason kanssa:** jos Digitrafficin syy on rajattu kuivalla tiellä (dk1), mutta kortti on silti Valmistaudu- tai Kiireellinen-tasolla, tekstissä lukee nyt, että rajaus koskee näiden teiden asemia ja kortin taso tulee urakan kylmimmän kohdan ennusteesta. Ennen tekstissä luki "Taso rajattu seurantaan".
+- **Liukkausennusteen Tiekohdat-lista:** sama osuus samalla tunnilla näkyy kerran (ennen esim. "klo 05 Turku-Helsinki moottoritie 1.24 – kuura (100)" kahdesti).
+- **Toimenpidetarve-otsikko latauksen aikana:** klo 14–22 otsikossa lukee heti "Klo 08 asti". Ennen latauksen ajan luki "Seuraavat 10 h".
+- **Herttoniemen pohdinta ei enää tallennu säilöön:** herttoniemi/data/pohdinta.json (noin 290 kt, joka ajo) ja osuma.json menevät vain julkaisuun, kuten Vantaan ja Salon.
+- **Suolatesti** (testit/suola.test.mjs) etsii Vantaakeli-kansion laskennan vierestä eikä kaadu, jos sitä ei ole.
+- **Testi:** tilanne.test.mjs tarkistaa paikan järjestyksen. Sääntötesti (1 512 tapausta) ja näkymätesti (34 näkymää) menivät läpi.
+- **Perutaan:** palautetaan tämän merkinnän muutokset (laskenta.html, tunnus db2, ja .gitignore).
+
 ## 6.12.2026: Sivu testataan puhelin- ja tietokonekoossa ennen julkaisua, ja kaksi puhelinnäkymää ei enää vieri sivuttain (nt1, ei sääntömuutos)
 - **Näkymätesti:** kun laskentasivu muuttuu, sivu avataan ennen julkaisua kaikille urakoille (Vantaa, Salo, Herttoniemi) tietokoneen ja puhelimen koossa, ja jokainen välilehti käydään läpi.
   - Testi huomaa skriptivirheet, sivuttain vierivän sivun ja tyhjän välilehden.
