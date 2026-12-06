@@ -2,6 +2,31 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 6.12.2026: Puhelinilmoitus ei enää katoa, jos lähetys epäonnistuu (il1, ei sääntömuutos)
+Vika löytyi koodin tarkastuksessa 6.12. Sääntöihin (v25) ja ilmoitusten määrään ei koskettu.
+
+- **Ennen:**
+  - Keruu merkitsi päivän ilmoituksen lähetetyksi jo ennen kuin se lähetettiin.
+  - Jos ilmoituspalvelu (ntfy) ei vastannut, esimerkiksi aikakatkaisun tai katkon takia, päivän "Liukkausriski" tai "Asema mittaa liukasta" jäi kokonaan tulematta. Sitä ei yritetty uudelleen.
+  - Sama koski kenttävahdin "puuttuu"- ja "palasi"-ilmoituksia.
+- **Nyt:**
+  - Ilmoitus merkitään lähetetyksi vasta, kun ntfy on ottanut sen vastaan.
+  - Epäonnistunut ilmoitus yritetään uudelleen seuraavalla täydellä keruuajolla (noin 30 min päästä), jos tilanne jatkuu.
+  - Lokiin tulee rivi "Ilmoitus jäi lähettämättä (…), yritetään seuraavalla ajolla".
+- **Ennallaan:**
+  - Vuorokaudessa (klo 18–18) lähtee enintään yksi "Liukkausriski" ja yksi "Asema mittaa liukasta".
+  - Mitattu liukas ilmoitetaan vasta kahdesta peräkkäisestä lukemasta.
+  - Hiljaiset tunnit (klo 22–06) ovat ennallaan.
+- **Harvinainen sivuvaikutus:** jos ntfy ottaa viestin vastaan mutta sen vastaus katoaa matkalla, sama viesti voi tulla kahdesti. Tätä pidetään parempana kuin kokonaan puuttuvaa viestiä.
+- **Testi:** uusi testi `testit/ilmoitus.test.mjs` (18 tarkistusta) ajetaan laskentasäilön Testit-työnkulussa. Testi kokeilee:
+  - epäonnistuneen lähetyksen (palvelu alhaalla, yhteysvirhe, hylätty pyyntö);
+  - uusintaa seuraavalla ajolla;
+  - kahta viestiä samassa ajossa, joista toinen epäonnistuu;
+  - kenttävahtia.
+
+  Ilman korjausta testissä on 11 virhettä. Sääntötesti (1 512 tapausta) on ennallaan.
+- **Perutaan:** laskentasäilössä palautetaan il1-commit (collect.mjs, testi ja Testit-työnkulun rivi).
+
 ## 6.12.2026: Päätöslaatikko näyttää riskialttiimmat tiet ja pieniä korjauksia (db2, ei sääntömuutos)
 Samulin pyytämä läpikäynti 6.12. Laskentaan ja sääntöihin (v25) ei koskettu.
 
