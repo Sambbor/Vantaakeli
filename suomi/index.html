@@ -502,11 +502,6 @@ function renderStrip(){
   $('#ticks').innerHTML = ticks.join('');
 }
 
-function fitTo(pts){ if(!pts.length) return; const xs = pts.map(c=>X(c[0])), ys = pts.map(c=>Y(c[1]));
-  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = 4; x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
-  const el = $('#mapbox'), ar = el.clientWidth/el.clientHeight || 1; let w = x1 - x0, h = y1 - y0; if(w/h < ar) w = h*ar; else h = w/ar;
-  S.vb = {x: (x0 + x1)/2 - w/2, y: (y0 + y1)/2 - h/2, w, h}; applyVb(); render(); }
-
 /* ---------- kartan zoomaus ---------- */
 function fitVb(){ const w = X(S.box.e), h = Y(S.box.s), el = $('#mapbox'), ar = el.clientWidth/el.clientHeight || 1;
   let vw = w, vh = h; if(vw/vh < ar) vw = vh*ar; else vh = vw/ar;

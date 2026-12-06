@@ -2,6 +2,31 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 6.12.2026: Käyttämätöntä koodia poistettu (ko1, ei toiminnallista muutosta)
+Koodin tarkastuksesta 6.12. Laskentaan, sääntöihin, sivujen ulkoasuun ja ilmoituksiin ei koskettu.
+
+- **Laskentasivu:**
+  - Vanhan Seuranta-näkymän piirtokoodi poistettiin. Näkymä ("Osuiko sivu?" ja oman tienpintamallin varjo) siirtyi Päivystyskirjaan 9.11., mutta koodi jäi sivulle.
+  - Muita funktioita ja muuttujia, joita mikään ei käyttänyt, poistettiin. Yhteensä poistui noin 170 riviä.
+  - Julkinen sivu keveni hieman (311 → 310 kt).
+- **Pienet poistot muualla:**
+  - keruu (collect.mjs);
+  - Päivystyskirjan pohja (tulee mukaan seuraavassa julkaisussa);
+  - Koko Suomen sivu ja Heinolan sivu;
+  - laskennan ja Tiesää-arkiston Python-skriptit.
+- **Ennallaan:** ajoapurin `watchId` ja `wake`. Ne näyttivät käyttämättömiltä, mutta ne pitävät näytön päällä ja sijainnin seurannan käynnissä. Selvitys 6.12. listasi ne virheellisesti.
+- **Coworkille:** `tm_varjo.py`:n rivillä 268 muuttuja `res` lasketaan, mutta sitä ei käytetä. Tiedostoon ei koskettu.
+- **Testi:**
+  - Laskentasivun pohdinta on tallennetulla datalla kaikilla urakoilla (Vantaa, Salo, Herttoniemi) klo 15 ja klo 23 merkki merkiltä sama kuin ennen siivousta, eikä sivuvirheitä ole.
+  - Näkymätesti (34 näkymää, tietokone ja puhelin) meni läpi.
+  - Sääntötesti (1 512 tapausta) sekä tilanne-, ilmoitus-, suola- ja tm-testit menivät läpi.
+  - Koko Suomen ja Heinolan sivut toimivat tietokoneella ja puhelimella ilman virheitä.
+  - Tiesää-arkiston ennustevertailu on sama ennen ja jälkeen.
+- **Perutaan:** palautetaan ko1-commitit:
+  - laskentasäilössä;
+  - tässä säilössä (`suomi/index.html` ja `heinola/index.html`);
+  - Tiesää-arkistossa (32f8ee0e).
+
 ## 6.12.2026: Sivun julkaisu yritetään tarvittaessa toisen kerran (jv1, ei sääntömuutos)
 - **Ongelma:**
   - Keliaineiston keruu epäonnistui noin 6 ajossa sadasta vaiheessa "Julkaise sivu". GitHub Pages vastasi "Deployment failed, try again later", eli vika oli GitHubin päässä.
