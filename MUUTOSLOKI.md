@@ -2,6 +2,15 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 6.12.2026: Sivu testataan puhelin- ja tietokonekoossa ennen julkaisua, ja kaksi puhelinnäkymää ei enää vieri sivuttain (nt1, ei sääntömuutos)
+- **Näkymätesti:** kun laskentasivu muuttuu, sivu avataan ennen julkaisua kaikille urakoille (Vantaa, Salo, Herttoniemi) tietokoneen ja puhelimen koossa, ja jokainen välilehti käydään läpi.
+  - Testi huomaa skriptivirheet, sivuttain vierivän sivun ja tyhjän välilehden.
+  - Jos jokin näkymä ei läpäise, julkaistaan edellinen sivu ja ajoon jää varoitus. Data päivittyy silti normaalisti.
+  - Sama testi ajetaan laskentasäilön muutoksille ennen kuin ne yhdistetään.
+- **Korjattu puhelimella:**
+  - Herttoniemen otsikko "Herttoniemen katu-urakka · keli" levensi koko sivua, joten sivu vieri sivuttain kaikilla välilehdillä. Otsikko rivittyy nyt kahdelle riville.
+  - Jälkiselvityksen Vuorokausi-valinta levensi sivua Vantaalla ja Salossa. Valinta mahtuu nyt näytölle.
+
 ## 5.12.2026: Tilanne katsoo iltapäivällä aamuun asti, ja ruuduissa on "Tie alin nyt" (tl3, ei sääntömuutos)
 Samulin pyyntö 5.12. Muutos koskee kaikkia urakoita (Vantaa, Salo ja Herttoniemi).
 

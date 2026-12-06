@@ -62,6 +62,7 @@ jobs:
             collector
             laskenta.html
             om
+            testit
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -124,6 +125,19 @@ jobs:
         run: |
           [ -f .laskenta/collector/julkaise.mjs ] || { echo 'koontia ei vielä laskentasäilössä, index.html ennallaan'; exit 0; }
           node .laskenta/collector/julkaise.mjs .laskenta/laskenta.html index.html || { git checkout -- index.html; echo '::warning::Julkisen sivun koonti epäonnistui, julkaistaan edellinen index.html'; }
+      # nt1 (6.12.2026): näkymätesti ennen julkaisua, kun koottu sivu poikkeaa säilön index.html:stä (eli laskentasivu on muuttunut).
+      # Sivu avataan tämän ajon datalla kaikille urakoille tietokoneen ja puhelimen koossa. Jos jokin näkymä kaatuu, vierii sivuttain
+      # tai jää tyhjäksi, julkaistaan edellinen index.html (sama kuin koonnin epäonnistuessa) ja ajoon jää varoitus. Ei selainta → uusi sivu julkaistaan.
+      - name: Näkymätesti ennen julkaisua (vain kun sivu muuttui)
+        continue-on-error: true
+        run: |
+          git diff --quiet -- index.html && { echo 'sivu ennallaan, näkymätesti ohitetaan'; exit 0; }
+          [ -f .laskenta/testit/nakyma.test.mjs ] || { echo 'näkymätestiä ei vielä laskentasäilössä'; exit 0; }
+          rc=0; node .laskenta/testit/nakyma.test.mjs index.html . || rc=$?
+          if [ "$rc" = 1 ]; then git checkout -- index.html; echo '::warning::Näkymätesti ei läpäissyt (ks. lokista VIRHE-rivit), julkaistaan edellinen index.html'
+          elif [ "$rc" != 0 ]; then echo "::warning::Näkymätestiä ei voitu ajaa (paluuarvo $rc), uusi sivu julkaistaan testaamatta"; fi
+        env:
+          CHROME_CHANNEL: chrome
       # lv2 (22.10.2026): sivun lähdepalkin tila (pohdinta.json → src) myös säilöön, koska aamuanalyysi ei pääse julkiselle sivulle.
       # data/lahteet.json = viimeisin tila, data/lahteet-YYYY-MM.csv = rivi jokaisesta ajosta (myös yöllä ohimenevät viat näkyvät).
       - name: Lähteiden tila säilöön (aamuanalyysin vikavahti)
