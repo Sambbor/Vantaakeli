@@ -2,6 +2,55 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 8.12.2026: Totuustesti st3c2: tarkennettu muunnelma S′ (ei sääntö- eikä totuusmuutosta)
+st3c:n jatko Samulin vastausten (8.12.) pohjalta. Periaate: suolaus voi pelastaa ennusteen, mutta ei kaataa sitä. Säännöt (v25), totuus (D), sivu, puhelin ja tallennetut arviot pysyvät ennallaan.
+
+Raportti on laskentasäilössä: testit/ehdotukset/st3c2-totuustesti.md.
+
+**Muunnelma S′**
+
+- **Jäännössuola (S1′).** Kuura ja märkä tie pakkasella jätetään pois asemalta vain, jos tie oli suolattu klo 18 jo ennen illan ensimmäistä hälytystä eikä liukasta mitattu.
+  - Hälytys tarkoittaa, että aseman indeksi oli ≥ 50 tai sivulla oli toimenpide.
+  - Hälytyksen jälkeen tehty ennakkosuolaus ei poista olosuhdetta.
+- **Suolaus vain korottaa (S2′).**
+  - Sivu: jos urakka suolasi ennen olosuhdetta ja klo 18 tai 22 taso oli ennen olosuhdetta toimenpide, yö on aiheellinen. Muuten yö arvioidaan kuten ennenkin.
+  - Indeksi: arvio ei muutu.
+- **S3:** mitattu liukas ja lumi/jää lasketaan aina.
+
+**Sivun yöarvio** (oikein / aiheellinen / ohi / turha, yöt 3.11.–7.12.)
+
+| Totuus | Tulos |
+|---|---|
+| D | 18 / 10 / 5 / 2 |
+| S (st3c) | 18 / 10 / 5 / 2 |
+| S′ | 18 / 11 / 4 / 2 |
+
+- **6.12. ohi → aiheellinen.** Brobölentiellä oli jäännössuolaa, urakka suolasi klo 18.20, ja klo 18 taso oli toimenpide.
+- **26.11. ja 7.12.** pysyvät aiheellisina. st3c:ssä ne laskivat ohiksi.
+- **29.11. jää ohiksi 34 sekunnin erolla.** Olosuhde näkyi illan ensimmäisellä mittauksella klo 18.17.22, ja sivun klo 18 toimenpide tallentui samasta ajosta klo 18.17.56.
+
+**Indeksi v25** (osui / turha / ohi, 11 asemaa)
+
+| Ennuste | D | S′ |
+|---|---|---|
+| +6 h | 46 / 42 / 28 | 43 / 45 / 17 |
+| +12 h | 54 / 67 / 20 | 49 / 72 / 11 |
+
+- Öiden luokat eivät muutu.
+- 14 asemayötä muuttuu, ja kaikki muutokset ovat jäännössuolaa. Esimerkiksi 7.12. Jakomäki ja Brobölentie siirtyvät ohista oikeiksi.
+- Osumista turhiksi siirtyvät 22.11. Jakomäki ja Porttipuisto sekä 6.12. Brobölentie, +12 h:lla lisäksi 14.11. Sipoonlahti ja 28.11. Brobölentie.
+- 21.11. Pirkkola, Keimola ja Vantaankoski sekä 22.11. Brobölentie pysyvät osumina.
+- st3c:n alennukset 14.11. Kytömaassa ja 3.12. neljällä asemalla poistuvat.
+
+**Coworkille, päätettävää (Samuli)**
+
+1. **29.11.:** lasketaanko sivun klo 18 tallennus olosuhdetta edeltäväksi, kun olosuhde näkyy vasta samassa illan ensimmäisessä ajossa? Jos lasketaan, 29.11. on aiheellinen ja sivun tulos on 18 / 12 / 3 / 2.
+2. **Otetaanko S′ käyttöön kierroksella 3b?** Sen jälkeen sivupaatos-historia korjataan.
+
+**Testi:** sama aineisto ja jälkiajo kuin st3c:ssä. Skripti toistaa tulostiedoston.
+
+**Perutaan:** tuotantoon ei tehty muutoksia. Laskentasäilöstä voi poistaa st3c2-tiedostot.
+
 ## 8.12.2026: Ajoapuri poistettu (aa1)
 Samulin pyynnöstä. Ajoapuri-sivu (`ajoapuri.html`) poistettiin tästä säilöstä ja laskentasäilöstä. Sivun kopiot olivat identtiset, eikä mikään sivu, ajo tai skripti linkittänyt niihin. Osoite sambbor.github.io/Vantaakeli/ajoapuri.html lakkaa toimimasta seuraavassa julkaisussa.
 
