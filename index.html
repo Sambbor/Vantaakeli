@@ -1286,7 +1286,7 @@ function renderRetro(){
   const miss = Object.entries(S.missObs||{}).sort((a,b)=>b[1]-a[1]).slice(0,6);
   if(miss.length) h += '<h3>Ohi menneet: mitä asema mittasi (+6 h)</h3>' + tb(['Havainto','Kpl'], miss.map(([w,n])=>[esc(w), n]));
   const FB = ['0–0,5','0,5–2','2–4','4–8','yli 8'].filter(b=>S.frost && S.frost[b]);
-  if(FB.length) h += '<h3>Kuura kuurakertymän mukaan</h3><p class="muted">Tienpinta enintään +0,5 °C eikä suolaa. Raja "mahdollisesti liukas" on '+n1(FROST_SLIP)+' °C·h.</p>' + tb(['Kertymä °C·h','Tunteja','Kuura tiellä (keli)','Kuuraava tilanne (varoitus)','Liukasta'], FB.map(b=>{ const f = S.frost[b]; return [b, f.n, f.frost+' ('+pc(f.frost, f.n)+')', f.warn != null ? f.warn+' ('+pc(f.warn, f.n)+')' : '–', f.slip+' ('+pc(f.slip, f.n)+')']; }));
+  if(FB.length) h += '<h3>Kuura kuurakertymän mukaan</h3><p class="muted">Tienpinta enintään +0,5 °C eikä suolaa. Raja "mahdollisesti liukas" on '+n1(FROST_SLIP)+' °C·h. Kitka = tunnit, joilla asemalla on kitkamittaus, ja niistä liukkaat (kitka alle 0,6).</p>' + tb(['Kertymä °C·h','Tunteja','Kuura tiellä (keli)','Tunteja, joilla kitka','Liukasta (kitka)','Liukasta (vanha)'], FB.map(b=>{ const f = S.frost[b]; return [b, f.n, f.frost+' ('+pc(f.frost, f.n)+')', f.nK ?? '–', f.nK ? (f.slipK||0)+' ('+pc(f.slipK||0, f.nK)+')' : '–', f.slip+' ('+pc(f.slip, f.n)+')']; }));
   const TB = ['−2…+0,5','−4…−2','−6…−4','−8…−6','alle −8'], sa = (S.salt||{})['suolaa']||{}, ns = (S.salt||{})['ei suolaa']||{};
   const tr = TB.filter(b=>sa[b] || ns[b]);
   if(tr.length) h += '<h3>Märkä tie pakkasella: liukasta 6 h sisällä</h3><p class="muted">"Suolaa" = jäätymispiste ≤ −1 °C. Sääntöjen oletus: suola pitää −6 °C:een asti.</p>' + tb(['Tienpinta °C','Suolaa: tunteja','liukasta','Ei suolaa: tunteja','liukasta'], tr.map(b=>[b, sa[b]?sa[b].n:0, sa[b]?pc(sa[b].slip, sa[b].n):'–', ns[b]?ns[b].n:0, ns[b]?pc(ns[b].slip, ns[b].n):'–']));
@@ -1813,7 +1813,7 @@ function dk1Rivi(C){
   if(!C || !C.stations) return null;
   const roads = [...new Set(Object.values(C.stations).filter(s=>s.dk1).map(s=>Number(s.road)))].sort((a, b)=>a - b);
   if(!roads.length) return null;
-  const nm = id => { const x = C.stations[String(id)]; return x ? String(x.name).replace(/^Tie \d+,?\s*/, '').replace(/^[^,]*,\s*/, '') : String(id); };
+  const nm = id => { const x = C.stations[String(id)]; return esc(x ? String(x.name).replace(/^Tie \d+,?\s*/, '').replace(/^[^,]*,\s*/, '') : String(id)); };
   const near = Object.values(C.stations).filter(s=>s.dk1 && s.wFrom).map(s=>'tie '+s.road+': '+nm(s.wFrom.id)+' '+n1(s.wFrom.d/1000)+' km');
   return {roads, text: 'Digitraffic ennustaa liukasta '+(roads.length > 1 ? 'teille '+roads.join(', ')+', jotka ovat nyt kuivia' : 'tielle '+roads[0]+', joka on nyt kuiva')+' (vettä alle 0,1 mm'+(near.length ? '; lähimmän vesianturin mukaan '+[...new Set(near)].join(', ') : '')+'), eikä sadetta ennusteta – tällaisissa tilanteissa tie on liukastunut noin 3–5 %:ssa. Taso rajattu seurantaan; jos sadetta tulee, taso nousee.'};
 }
