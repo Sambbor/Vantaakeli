@@ -1542,12 +1542,12 @@ function renderNight(){
   const S = N.summary, day = new Date(N.night+'T12:00:00').toLocaleDateString('fi-FI',{weekday:'short', day:'numeric', month:'numeric'});
   const w = (x, nm) => x && x.n ? nm+' '+x.n+(x.n > 1 ? ' kertaa (' : ' kerran (')+(x.n > 1 ? fmtT(x.first)+'–'+fmtT(x.last) : fmtT(x.first))+')' : null;
   const works = [N.works.salt && N.works.salt.n && N.works.salt.laaja === false ? pistTxt(N.works.salt) : w(N.works.salt,'suolaus'), w(N.works.plow,'auraus'), w(N.works.sand,'hiekoitus')].filter(Boolean);
-  const D = N.tv === 'D', tK = s => D ? s.needT : s.slipFirst;
+  const D = N.tv === 'D' || N.tv === 'DS', DS = N.tv === 'DS', tK = s => D ? s.needT : s.slipFirst;
   const slip = N.stations.filter(s=>D ? s.need : s.slipFirst).sort((a,b)=>String(tK(a)).localeCompare(String(tK(b))));
   let nb = null; try{ nb = neighborsHtml(N); }catch(e){ console.error(e); }
   let h = '<p class="muted" style="margin:8px 0 6px;font-size:13px"><b>Yö '+day+' klo 18–08</b>'+(N.complete ? '' : ' <span class="pill p-warn">käynnissä</span>')+' · '+S.stations+' asemaa · päivitetty '+fmtT(N.updated)+'</p><ul class="night-l night-sum">'
     + '<li><b>Alin mitattu tienpinta:</b> '+(S.coldest ? n1(S.coldest.tr)+' °C, '+esc(S.coldest.name)+' klo '+fmtT(S.coldest.t) : '–')+'</li>'
-    + (D ? '<li><b>Olosuhde toteutui:</b> '+(S.needStations ? S.needStations+'/'+S.stations+' asemalla'+(S.slipStations ? ' (kitka liukas '+S.slipStations+')' : '')+' · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla')
+    + (D ? '<li><b>Olosuhde toteutui:</b> '+(S.needStations ? S.needStations+'/'+S.stations+' asemalla'+(S.slipStations ? ' (kitka liukas '+S.slipStations+')' : '')+(DS && S.jaannos ? ' · jäännössuola '+S.jaannos+' asemalla (kuura tai märkä ei laskettu)' : '')+' · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla')
     : '<li><b>Liukkautta:</b> '+(S.slipStations ? S.slipStations+'/'+S.stations+' asemalla · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla'))
     + (S.falseHours ? ' · turhia hälytyksiä '+S.falseHours+' asematuntia' : '')+'</li>'
     + (U.noWorks ? '' : '<li><b>Työt:</b> '+(works.length ? works.join(', ') : 'ei suolausta, aurausta eikä hiekoitusta Harjassa')+'</li>')
@@ -1558,7 +1558,7 @@ function renderNight(){
       + (s.lead != null ? '<span class="pill p-ok">varoitti '+s.lead+' h ennen</span>' : '<span class="pill p-bad">ei varoittanut</span>'+(s.dtWarned ? ' <small class="muted">Digitraffic varoitti</small>' : ''))+'</td></tr>').join('')
     + '</tbody></table></div></details>';
   if(nb) h += nb.html;
-  el.innerHTML = h + (D ? '<p class="muted help" style="margin-top:6px">Olosuhde toteutui = asema mittasi liukasta (kitka alle 0,6 kylmällä tiellä vähintään tunnin; kitka-anturien yli 2 h ristiriita ei kelpaa), kuurakertymä oli vähintään 4 °C·h, tie oli märkä pakkasella tai anturilla oli lunta tai jäätä. Ennakkosuolaus pitää kitkan hyvänä, joten ennustetta arvioidaan olosuhteella eikä pelkällä kitkalla. "Varoitti" = liukkausindeksi oli vähintään 50 jo 2, 6 tai 12 tuntia ennen olosuhteen alkua. Turha hälytys = indeksi ≥ 50, mutta olosuhde ei toteutunut tunnin sisällä. Työt Harjan toteumista.</p>'
+  el.innerHTML = h + (D ? '<p class="muted help" style="margin-top:6px">Olosuhde toteutui = asema mittasi liukasta (kitka alle 0,6 kylmällä tiellä vähintään tunnin; kitka-anturien yli 2 h ristiriita ei kelpaa), kuurakertymä oli vähintään 4 °C·h, tie oli märkä pakkasella tai anturilla oli lunta tai jäätä.'+(DS ? ' Kuura ja märkä tie pakkasella eivät laske, jos tie oli suolattu jo klo 18 ennen illan ensimmäistä hälytystä (indeksi tai sivun toimenpide) eikä liukasta mitattu (jäännössuola).' : '')+' Ennakkosuolaus pitää kitkan hyvänä, joten ennustetta arvioidaan olosuhteella eikä pelkällä kitkalla. "Varoitti" = liukkausindeksi oli vähintään 50 jo 2, 6 tai 12 tuntia ennen olosuhteen alkua. Turha hälytys = indeksi ≥ 50, mutta olosuhde ei toteutunut tunnin sisällä. Työt Harjan toteumista.</p>'
     : '<p class="muted help" style="margin-top:6px">Liukas = keli kuura, lumi, jää tai sohjo, hälyvaroitus, tai kun tie on enintään +1 °C: kitka alle 0,45, jäätä (≥ 0,1 mm) tai lunta tiellä. "Varoitti" = liukkausindeksi oli vähintään 50 jo 2, 6 tai 12 tuntia ennen. Turha hälytys = indeksi ≥ 50, mutta asema ei mitannut liukasta tunnin sisällä. Työt Harjan toteumista.</p>');
   if(U.noWorks) el.innerHTML = el.innerHTML.replace(' Työt Harjan toteumista.', '');
 }
