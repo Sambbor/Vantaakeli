@@ -1429,11 +1429,11 @@ function joukkoArvio(J, slot, idx, tr){
   if(!c || c.n < J.min){ key = i + '|*'; c = T[key]; }
   return c ? Object.assign({solu: key}, c) : null;
 }
-const JK_OMA = 'PR00054053';
+const JK_OMA = U.id === 'vantaa' ? 'PR00054053' : null;
 function joukkoRivi(C){
   const J = nightS.jk; if(!J) return '';
   const I = nightS.jki, nightKey = C.night || (K => K && K.night)(nightS.k);
-  const IO = I && I.urakat && I.urakat[JK_OMA] && (!nightKey || I.yo === nightKey) && Date.now() - Date.parse(I.t) < 14 * 36e5 ? I.urakat[JK_OMA] : null;
+  const IO = JK_OMA && I && I.urakat && I.urakat[JK_OMA] && (!nightKey || I.yo === nightKey) && Date.now() - Date.parse(I.t) < 14 * 36e5 ? I.urakat[JK_OMA] : null;
   if(IO && IO.solu){
     const pc = v => v == null ? '–' : v + ' %', h = IO.suolaH;
     return '<p class="muted" style="margin:0 0 6px"><b>Muut urakat vastaavissa oloissa</b> (klo '+esc(I.slot)+': koko maan laskennan indeksi '+IO.idx+', alin tienpinta '+n1(IO.tr)+' °C → '+esc(IO.solu.replace('|*','').replace('|', ', tie '))+(IO.solu.endsWith('*') ? '' : ' °C')+', '+IO.n+' urakkayötä): '
@@ -1547,7 +1547,7 @@ function renderNight(){
   let nb = null; try{ nb = neighborsHtml(N); }catch(e){ console.error(e); }
   let h = '<p class="muted" style="margin:8px 0 6px;font-size:13px"><b>Yö '+day+' klo 18–08</b>'+(N.complete ? '' : ' <span class="pill p-warn">käynnissä</span>')+' · '+S.stations+' asemaa · päivitetty '+fmtT(N.updated)+'</p><ul class="night-l night-sum">'
     + '<li><b>Alin mitattu tienpinta:</b> '+(S.coldest ? n1(S.coldest.tr)+' °C, '+esc(S.coldest.name)+' klo '+fmtT(S.coldest.t) : '–')+'</li>'
-    + (D ? '<li><b>Olosuhde toteutui:</b> '+(S.needStations ? S.needStations+'/'+S.stations+' asemalla'+(S.slipStations ? ' (kitka liukas '+S.slipStations+')' : '')+(DS && S.jaannos ? ' · jäännössuola '+S.jaannos+' asemalla (kuura tai märkä ei laskettu)' : '')+' · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla')
+    + (D ? '<li><b>Olosuhde toteutui:</b> '+(S.needStations ? S.needStations+'/'+S.stations+' asemalla'+(S.slipStations ? ' (kitka liukas '+S.slipStations+')' : '')+(DS && S.jaannos ? ' · jäännössuola '+S.jaannos+' asemalla (kuura tai märkä ei laskettu)' : '')+' · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla'+(DS && S.jaannos ? ' · jäännössuola '+S.jaannos+' asemalla (kuura tai märkä ei laskettu)' : ''))   /* kt4: jäännössuola näkyy myös, kun olosuhde ei toteutunut */
     : '<li><b>Liukkautta:</b> '+(S.slipStations ? S.slipStations+'/'+S.stations+' asemalla · oma ennuste varoitti ajoissa '+S.warned+', ei varoittanut '+S.missed : 'ei yhdelläkään asemalla'))
     + (S.falseHours ? ' · turhia hälytyksiä '+S.falseHours+' asematuntia' : '')+'</li>'
     + (U.noWorks ? '' : '<li><b>Työt:</b> '+(works.length ? works.join(', ') : 'ei suolausta, aurausta eikä hiekoitusta Harjassa')+'</li>')
@@ -1584,7 +1584,7 @@ async function loadKeruu(){
     keruu.t = Date.now();
     const q = '?'+Math.floor(Date.now()/6e4), j = u => fetch(u+q, {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
     [keruu.idx, keruu.salt] = await Promise.all([j(U.data+'index.json'), j(U.data+'suola_tila.json')]);
-    if(((keruu.idx && keruu.idx.frost) || keruu.salt) && state.fmi && state.fmi.length){ areaFrost(); renderActions(); renderSlip(); }
+    if(((keruu.idx && keruu.idx.frost) || keruu.salt) && state.fmi && state.fmi.length){ areaFrost(); renderSlip(); renderActions(); }
     if(keruu.idx && keruu.idx.seen && state.lastCtx && state.stations && state.stations.some(s=>stationIssues(s).off)){
       for(const f of [()=>updateSources(state.lastCtx), renderSummary, renderStations, renderMap, renderBrief]){ try{ f(); }catch(e){ console.error(e); } } }
   }
@@ -1715,7 +1715,7 @@ function renderSummary(){
     hit.sort((a,b)=>a.t-b.t || (b.c.idx||0)-(a.c.idx||0));
     const isExt = o => o.c.ext && !o.c.tm && o.t > Date.now() + TL_EXT_H*36e5, hitN = hit.filter(o=>!isExt(o)), extOnly = !hitN.length;
     const h0 = hitN[0] || hit[0], at0 = h0 ? (h0.c.lead != null && h0.c.lead < 1 ? 'nyt' : 'klo '+fmtT(h0.t)) : '';
-    tiles.push(h0 ? {cls: extOnly ? 'warn' : 'bad', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: stShort(h0.r.st)+' · '+hrs.size+' h'+(extOnly ? ' · suuntaa-antava' : ''), v: at0, d: stShort(h0.r.st)+(h0.c.why ? ' ('+esc(h0.c.why)+')' : '')+' · '+hrs.size+' h, '+new Set(hit.map(o=>o.r.st.id)).size+' asemaa'+(extOnly ? ' · suuntaa-antava (yli 12 h)' : '')}
+    tiles.push(h0 ? {cls: extOnly ? 'warn' : 'bad', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: esc(stShort(h0.r.st))+' · '+hrs.size+' h'+(extOnly ? ' · suuntaa-antava' : ''), v: at0, d: esc(stShort(h0.r.st))+(h0.c.why ? ' ('+esc(h0.c.why)+')' : '')+' · '+hrs.size+' h, '+new Set(hit.map(o=>o.r.st.id)).size+' asemaa'+(extOnly ? ' · suuntaa-antava (yli 12 h)' : '')}
       : {cls: mx >= 30 ? 'warn' : 'ok', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: 'indeksi enintään '+mx, v: mx >= 30 ? 'Seuraa' : 'Ei', d: 'liukkausindeksi enintään '+mx}); }
   if(dW.length){ const sumP = dW.reduce((a,d)=>a+(d.Precipitation1h||0),0), snowCm = dW.reduce((a,d)=>a+snowOf(d),0);
     tiles.push(snowCm >= 0.1 ? {cls: snowCm>=SNOW_LIMIT?'bad':snowCm>=0.5?'warn':'', k:'Sade '+W, f:'Sade '+W, s: 'lunta', v: '~'+n1(snowCm)+' cm', d: 'lunta ~'+n1(snowCm)+' cm (sade '+n1(sumP)+' mm)'}
@@ -2646,7 +2646,7 @@ async function rpLoad(){
   const num = v => v === '' || v == null ? null : Number(v);
   const obs = {};
   for(const r of obsParts.flat()){ const t = Date.parse(r.t); if(!(t >= n.from - 7*36e5 && t <= n.to + 30*60e3)) continue;
-    (obs[r.st] = obs[r.st] || []).push({t, tr:num(r.tr), ta:num(r.ta), td:num(r.td), keli:num(r.keli), warn:num(r.warn), fric:num(r.fric), ice:num(r.ice), snow:num(r.snow), water:num(r.water), tf:num(r.tf),
+    (obs[r.st] = obs[r.st] || []).push({t, tr:num(r.tr), ta:num(r.ta), td:num(r.td), keli:num(r.keli), ksrc:r.ksrc||null, warn:num(r.warn), fric:num(r.fric), ice:num(r.ice), snow:num(r.snow), water:num(r.water), tf:num(r.tf),
       fc2:num(r.fc2), fc6:num(r.fc6), fctr6:num(r.fctr6), rain:num(r.rain), ri:num(r.rain_i), idx2:num(r.idx2), idx6:num(r.idx6), why2:r.why2||'', why6:r.why6||'', rv:r.rv||''}); }
   for(const k in obs) obs[k].sort((a,b)=>a.t-b.t);
   rp.obs = obs;
@@ -2677,7 +2677,7 @@ const rpCat = r => r.cats.includes('salt') ? 'salt' : r.cats.includes('plow') ? 
 function rpRender(){
   if(!rp.night) return;
   const T = rp.steps[rp.i], S = rpSnap(T);
-  if(!rp.sel || !rpAt(rp.sel, T)) rp.sel = S.slip.length ? String(S.slip[0].s.id) : S.coldest ? String(S.coldest.s.id) : rp.sel;
+  if(!rp.sel || !(rp.obs && (rp.obs[rp.sel]||[]).length)) rp.sel = S.slip.length ? String(S.slip[0].s.id) : S.coldest ? String(S.coldest.s.id) : rp.sel;
   $('#rp-time').textContent = fmtT(T);
   const doneW = rpAjot().filter(a=>a.s <= T);
   const lastSalt = doneW.filter(a=>a.cat === 'salt').reduce((m,a)=>{ for(const r of a.recs) if(r._s <= T && (m == null || r._e > m)) m = r._e; return m; }, null);
@@ -3057,8 +3057,8 @@ function radarTypeText(rt){
 }
 
 state.src = {};
-const SRC_ORDER = ['stations','roadfc','tm','finefc','cams','fmi','models','works','radar','traffic','keruu'];
-const SRC_TARGET = {stations:'#stations', roadfc:'#map', tm:'#slip', finefc:'#map', cams:'#cams', fmi:'#stmg', models:'#stmg', works:'#works', radar:'#map', traffic:'#tm-body', keruu:'#komento'}
+const SRC_ORDER = ['stations','kentat','roadfc','tm','finefc','cams','fmi','models','works','radar','traffic','keruu'];
+const SRC_TARGET = {stations:'#stations', kentat:'#stations', roadfc:'#map', tm:'#slip', finefc:'#map', cams:'#cams', fmi:'#stmg', models:'#stmg', works:'#works', radar:'#map', traffic:'#tm-body', keruu:'#komento'}
 function setSrc(key, name, status, detail, title){ if((U.noSrc||[]).includes(key)) return; state.src[key] = {name: (U.srcName||{})[key] || name, status, detail, title}; }
 let srcOpen = false;
 function renderSrc(){
