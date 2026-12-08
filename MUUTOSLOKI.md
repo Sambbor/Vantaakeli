@@ -2,6 +2,11 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 8.12.2026: Ajoapuri poistettu (aa1)
+Samulin pyynnöstä. Ajoapuri-sivu (`ajoapuri.html`) poistettiin tästä säilöstä ja laskentasäilöstä. Sivun kopiot olivat identtiset, eikä mikään sivu, ajo tai skripti linkittänyt niihin. Osoite sambbor.github.io/Vantaakeli/ajoapuri.html lakkaa toimimasta seuraavassa julkaisussa.
+
+**Perutaan:** palautetaan aa1-commitit tässä säilössä ja laskentasäilössä.
+
 ## 8.12.2026: Totuustesti st3c: suolattu tie arviossa (ei sääntö- eikä totuusmuutosta)
 Kierroksen 3b koe Samulin pyynnöstä 8.12. Säännöt (v25), totuus (D), sivu, puhelin ja tallennetut arviot pysyvät ennallaan.
 
