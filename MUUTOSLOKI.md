@@ -2,6 +2,91 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 8.12.2026: Yön totuus S′ käyttöön (st4)
+Samulin päätös 8.12.: st3c2:n muunnelma S′ ja vastaus kysymykseen 1. Tämä ei ole sääntömuutos. Indeksi (v25), sivun ennuste ja puhelin pysyvät ennallaan, vain arvio muuttuu. Periaate on, että suolaus voi pelastaa ennusteen mutta ei kaataa sitä.
+
+**Mitä muuttui**
+
+- **Jäännössuola (S1′).** Kuura ja märkä tie pakkasella eivät enää ole asemalla olosuhde, jos kolme ehtoa täyttyy:
+  - tie oli suolattu klo 18 (anturi tai Harjan suolaus aseman kohdalla);
+  - suolaus tehtiin ennen illan ensimmäistä hälytystä (aseman indeksi ≥ 50 yön ennusteessa tai sivun toimenpide klo 18 tai 22);
+  - liukasta ei mitattu.
+  - Hälytyksen jälkeen tehty ennakkosuolaus ei poista olosuhdetta.
+- **Suolaus vain korottaa (S2′), sivu.** Yö on aiheellinen, jos kolme ehtoa täyttyy:
+  - urakka suolasi ennen ensimmäistä olosuhdetta;
+  - liukasta ei mitattu;
+  - klo 18 tai 22 tallennus ennen olosuhdetta oli toimenpide.
+  - Indeksin arvio tehdään kuten ennen, S′-olosuhteella.
+- **Kysymys 1.** Sivun tallennus lasketaan olosuhdetta edeltäväksi myös silloin, kun olosuhde näkyy ensimmäisen kerran samassa ajossa. Tämän vuoksi 29.11. on aiheellinen.
+- **Mitattu liukas ja lumi/jää anturilla** lasketaan aina.
+
+**Missä S′ näkyy**
+
+- Yötiedostot (data/nights) ja Viime yö -kortti. Viime yö näyttää, monellako asemalla kuura tai märkä jäi jäännössuolan vuoksi laskematta.
+- Varjokomennon ja Päivystyskirjan aamuvertailu.
+- Sivun aamuvertailu (data/sivupaatos.json).
+- Tunniste on tv = DS.
+
+**D jää rinnalle Coworkin varjoarvioita varten:**
+
+| Tiedosto | D:n kentät |
+|---|---|
+| Yötiedostot | `needD`, `needTD`, `needAllD`, `leadD`, `summaryD` |
+| Varjokomennon arvio | `tosiD` |
+| Sivupaatos | `resD`, `needD`, `firstNeedD` |
+| Päivystyskirjan yht-paketti | `oloD`, `oloStD` |
+
+**Vanhat yöt lasketaan kerran uudelleen**
+
+- Kaikki valmiit yöt, joille havaintorivejä on vielä tallessa, ja varjokomennon vertailut lasketaan uudelleen (merkintä DS1).
+- Sivun aamuvertailut 3.11.–7.12. lasketaan uudelleen S′:lla, ja D-korjaus tulee samalla mukaan.
+- Sivun klo 18 ja 22 tallennusajat vanhoille öille ovat uudessa tiedostossa data/sivupaatos-klo.json. Ne ovat git-historiasta 11.11. alkaen. Sitä ennen aika on slotin tasatunti, koska tarkkaa aikaa ei ole.
+- Uudet yöt tallentavat ajat itse.
+
+**Sivun aamuvertailun muutokset**
+
+| Yö | Ennen | Nyt (S′) | D | Syy |
+|---|---|---|---|---|
+| 5.11. | aiheellinen | turha | turha | D-korjaus |
+| 13.11. | aiheellinen | turha | turha | D-korjaus |
+| 24.11. | ohi | oikein | oikein | D-korjaus (Vuosaari pois) |
+| 25.11. | ohi | oikein | oikein | D-korjaus (Vuosaari pois) |
+| 29.11. | ohi | aiheellinen | ohi | Kysymys 1: urakka suolasi klo 18.05. Olosuhde näkyi klo 18.17.22, ja klo 18 toimenpide tallentui samasta ajosta klo 18.17.56. |
+| 6.12. | ohi | aiheellinen | ohi | S2′: urakka suolasi klo 18.20, olosuhde alkoi klo 05.47, ja klo 18 taso oli toimenpide. |
+
+Yhteensä (oikein / aiheellinen / ohi / turha):
+- D: 18 / 10 / 5 / 2.
+- S′: 18 / 12 / 3 / 2.
+
+**Asemat ja varjokomento**
+
+- S1′ poistaa olosuhteen 14 asemayöltä. Ne ovat samat kuin st3c2:ssa.
+- Päivystyskirjan aamuvertailussa yhdenkään yön totuus ei muutu, koska kuittaukset ratkaisevat. Olosuhdeasemien määrät muuttuvat 8.11., 14.11., 22.11., 28.11., 29.11., 6.12. ja 7.12.
+
+**Coworkille**
+
+- Aamuajon kehote ei muutu, joten ajastettua tehtävää ei tarvitse päivittää.
+- Varjoarviot (tm_varjo, om_varjo) voi ajaa kummallakin totuudella:
+  - S′: `need`, `needT`, `needAll`;
+  - D: `needD`, `needTD`, `needAllD`.
+- Päivystyskirjan selitetekstit (Tulostaulu ja asemien selite) mainitsevat nyt jäännössuolan. Ne näkyvät, kun Päivystyskirja julkaistaan seuraavan kerran (kirja/julkaise.py).
+
+**Testit**
+
+- Uusi testi totuus.test.mjs: 20 tarkistusta, kaikki ok.
+- Sääntötesti: v25 kaikki 1 512 tapausta ennallaan.
+- Tilanne-, ilmoitus-, suola- ja tm-testit: ok.
+- Näkymätesti: 34 näkymää ok (Viime yö S′-datalla).
+- pd1 ajettiin paikallisesti datan kopiolla: 35 yötä laskettiin uudelleen, ja toinen ajo ei muuttanut mitään.
+- Vertailu st3c2:een on laskentasäilössä: testit/ehdotukset/st4/tulos.txt.
+
+**Palautus**
+
+- Revertoi tämän muutoksen yhdistetyt commitit molemmista säilöistä.
+- Yötiedostot ja varjokomennon vertailut palautuvat D:hen itsestään seuraavassa keruussa. Niiden merkintä DS1 ei vastaa palautetun koodin merkintää D1, joten ne lasketaan kerran uudelleen.
+- Sivupaatos.json:n historiaan jää S′-tulos. Jos haluat siihen D:n, kopioi historian riveillä `resD` kenttään `res`. D-korjaus (5.11., 13.11., 24.–25.11.) säilyy silloin.
+- data/sivupaatos-klo.json on harmiton, ja sen voi poistaa.
+
 ## 8.12.2026: Totuustesti st3c2: tarkennettu muunnelma S′ (ei sääntö- eikä totuusmuutosta)
 st3c:n jatko Samulin vastausten (8.12.) pohjalta. Periaate: suolaus voi pelastaa ennusteen, mutta ei kaataa sitä. Säännöt (v25), totuus (D), sivu, puhelin ja tallennetut arviot pysyvät ennallaan.
 
