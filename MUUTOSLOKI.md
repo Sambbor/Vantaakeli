@@ -2,6 +2,52 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 8.12.2026: Samulin päätökset tarkistuspalautteesta (kt5)
+Samulin päätökset 8.12. kt4:n neljästä avoimesta kohdasta. Säännöt pysyvät ennallaan (v25), eikä sivun indeksi muutu.
+
+**Mitä muuttui**
+
+1. **Päivystyskirjan joukon arvio ilman Vuosaarta.**
+   - Vuosaaren asemat (1071 ja 1073) eivät enää vaikuta arvion lähtöarvoihin (indeksi ja alin tienpinta klo 18 / 22). Tämä kuuluu päätökseen po2: tie ei ole käytössä.
+   - Vaikutus öihin 12.10.–8.12.: alin tienpinta muuttuu 19 päätöshetkessä 58 yöstä, ja muiden urakoiden vertailusolu vaihtuu 9 kertaa.
+   - Esimerkki 7.12.: klo 18 tie +0,8 → +2,1 °C (solu "0…+2" → "+2…+4"); klo 22 tie −0,5 → +1,0 °C (solu "−2…0" → "0…+2").
+   - Muutos näkyy vain Päivystyskirjassa seuraavasta yöpaketista alkaen.
+2. **Puhelimen "Asema mittaa liukasta" ja kitka-anturien ristiriita.**
+   - Ristiriidan muistissa on nyt sama 60 minuutin raja kuin yön totuuden laskennassa:
+     - Ristiriita jatkuu vain, jos edellinen ristiriitalukema on enintään 60 min vanha.
+     - Jos toinen anturi ei mittaa, muisti säilyy enintään 60 min viimeisestä ristiriidasta.
+   - Ennen muisti jäi voimaan, kunnes molemmat anturit taas mittasivat, joten aseman liukas-viesti saattoi estyä pitkäksi aikaa.
+   - Marras–joulukuun aineistossa tällaisia tapauksia oli 0, joten jo lähetetyt viestit eivät olisi muuttuneet.
+3. **Varjokomento klo 14–18 näkee säätiedot klo 08 asti.**
+   - Ennen sarjassa oli 14 tuntia, joten klo 14 komento ei nähnyt klo 03–08 eikä klo 18 komento klo 07–08.
+   - Lisätunnit ovat yli 12 tunnin päässä, jossa tienpinta arvioidaan ilman lämpötilasta. Ne eivät koskaan nosta tasoa toimenpiteeseen.
+   - Jälkiajo 1.–8.12. klo 14, 15, 16, 17 ja 18 (40 komentoa):
+     - toimenpidetaso ja tiet ennallaan kaikissa 40:ssä;
+     - urakan taso (toimenpide / seuranta / ei) ennallaan kaikissa;
+     - asemien seurantataso ennallaan kaikissa;
+     - huippuindeksi muuttui kerran: 3.12. klo 14 Pirkkola 79 → 82;
+     - alin tienpinta ennallaan kaikissa (se otetaan alle 12 h tunneista aina, kun niitä on);
+     - aamuvertailu ennallaan, koska kaikilla öillä 1.–7.12. on klo 22 komento, ja vertailu käyttää sitä.
+   - Jälkiajossa FMI:n ennuste on Tiesää-arkistosta lähimmältä asemalta. Mallien yksimielisyys, oma tienpintamalli, RoadSurf ja suola eivät ole mukana. Syötteet ovat samat ennen ja jälkeen, joten ero johtuu vain lisätunneista. Skripti ja tulos: Vantaakeli-laskenta testit/ehdotukset/kt5/.
+   - Sivuvaikutus: suolan tilan arvio "suola kuluu loppuun" (endFc) voi nyt löytyä myös yli 13 tunnin päästä (ennen tyhjä).
+   - RoadSurf-varjoindeksi pysyy 14 tunnissa.
+4. **Vanhojen öiden D-totuus (tosiD) päivittyy jälkikäteisestä kuittauksesta** samalla kuin S′-totuus.
+   - Kuittausöissä D-totuus oli jo kuittauksen mukainen (st4:n jälkilaskenta), joten nyt muuttui 0 yötä. Muutos koskee jatkossa myöhässä tulevia kuittauksia.
+
+**Testit**
+
+- Uudet tarkistukset:
+  - ristiriitamuisti (5 tapausta: jatkuu, säilyy alle 60 min, päättyy yli 60 min, uusi jakso, vanha muoto);
+  - D-totuus päivittyy kuittauksesta.
+- Totuus-, sääntö- (v25, 1 512 tapausta ennallaan), tilanne-, ilmoitus-, suola- ja tm-testit: ok.
+- Päivystyskirjan paketti 7.12.: ok.
+
+**Palautus**
+
+- Revertoi kt5-commit laskentasäilöstä.
+- Poista samalla tämän säilön data/komento.json-tiedostosta kenttä notify.fx (muistin uusi muoto {t0, t1}), jolloin muisti alkaa alusta vanhassa muodossa.
+  - Ilman tätä palautettu koodi ei tunnistaisi jumiutunutta anturia ennen kuin käynnissä oleva ristiriita päättyy.
+
 ## 8.12.2026: Tarkistuspalautteen korjaukset (kt4)
 Coworkin tarkistuspalaute kt1–kt3 (8.12.). Säännöt, indeksi, hälytykset, puhelin, varjokomento ja yön totuus pysyvät ennallaan. Kohdat, jotka muuttaisivat niitä, on kirjattu alle päätettäviksi.
 
