@@ -136,6 +136,8 @@ footer a{color:var(--accent)}
 .status-line .sl-title{font:700 21px/1.25 var(--f-display)}
 .status-line .sl-sub{display:block;font-size:15px;font-weight:600;margin-top:4px}
 .status-line .sl-next{font-size:13px;color:var(--muted);margin-top:4px}
+.sl-mk1{margin-top:6px;max-width:100%} .status-line button.mk1-b{display:inline-block;box-sizing:border-box;font-size:13px;line-height:1.3;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:12px;padding:3px 10px;cursor:pointer;border:1px solid currentColor;background:transparent}
+.status-line button.mk1-b:focus-visible{outline:2px solid currentColor;outline-offset:2px} .status-line button.mk1-up{color:var(--bad)} .status-line button.mk1-down{color:var(--ok)} .mk1-det{font-size:13px;color:var(--muted);margin:4px 0 0 4px;overflow-wrap:anywhere} body.wall .mk1-det{display:none}
 .status-line .sl-main{padding-bottom:10px}
 .sl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:0 -14px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 8px 0}
 .sl-facts:empty{display:none}
@@ -1407,7 +1409,7 @@ async function loadNight(){
   nightS.d = await fetch(U.data+'night.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
   nightS.k = U.lite ? null : await fetch(U.data+'komento.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
   nightS.p = !U.sivupaatos ? null : await fetch(U.data+'sivupaatos.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  if(U.lite){ nightS.nb = nightS.jk = nightS.jki = null; renderNight(); renderKomento(); try{ renderNightLine(); }catch(e){ console.error(e); } return; }
+  if(U.lite){ nightS.nb = nightS.jk = nightS.jki = null; renderNight(); renderKomento(); try{ renderNightLine(); }catch(e){ console.error(e); } try{ if(state.actions) renderStatusLine(state.actions); }catch(e){ console.error(e); } return; }
   nightS.nb = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/naapurit.json?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
   nightS.jk = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/joukko.json?'+Math.floor(Date.now()/36e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
   nightS.jki = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/joukko-ilta.json?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
@@ -1830,6 +1832,68 @@ function dtEroKorttiin(acts){
   return acts.map((a, k)=>k === i ? {...a, lines: [a.lines[0], R.text].concat(a.lines.slice(1))} : a);
 }
 const PD_LV = {toimenpide:'toimenpide', seuranta:'seuranta', ei:'ei toimenpiteitä', na:'ei arviota (tiedot puuttuivat)'};
+const MK1_LV = {ei:0, seuranta:1, toimenpide:2}, MK1_MAX_AGE = 15*36e5, MK1_ALKU = 30*60e3, MK1_TIE = 0.5;
+const mk1End = now => { let t = Math.ceil(now/36e5)*36e5; while(hourHel(t) !== 8) t += 36e5; return t; };
+function mk1Stats(list, now){
+  const end = mk1End(now), tie = {}; let alku = null, n = 0;
+  for(const r of list || []){
+    const id = String(r.st.id), rows = (r.rows || []).filter(c=>c.t >= now - 30*60e3 && c.t <= end);
+    const rk = rows.filter(c=>(c.idx || 0) >= 50).map(c=>c.t);
+    if(rk.length){ n++; const t0 = Math.min(...rk); if(alku == null || t0 < alku) alku = t0; }
+    if(slipExcl(id, 'tr')) continue;
+    const v = rows.map(c=>c.x && c.x.tr).filter(x=>x != null && isFinite(x));
+    if(v.length) tie[id] = Math.round(Math.min(...v)*10)/10;
+  }
+  return {tieMin: tie, riskAlku: alku != null ? new Date(alku).toISOString() : null, riskAsemat: n};
+}
+function mk1Slot(Sp, now){
+  if(!Sp || !Sp.slots) return null;
+  const hm = hourHel(now)*60 + new Date(now).getUTCMinutes();
+  const keys = hm >= 18*60+30 && hm < 22*60+30 ? ['18'] : hm >= 22*60+30 || hm < 8*60 ? ['22', '18'] : [];
+  for(const k of keys){ const s = Sp.slots[k], t = s && Date.parse(s.t);
+    if(s && s.level && isFinite(t) && t <= now + 5*60e3 && now - t <= MK1_MAX_AGE) return {...s, slot: k}; }
+  return null;
+}
+const mk1C = v => (v < 0 ? '−' : '')+Math.abs(v).toFixed(1).replace('.', ',');
+const mk1D = v => (v > 0 ? '+' : v < 0 ? '−' : '±')+Math.abs(v).toFixed(1).replace('.', ',');
+function mk1Diff(s, cur, nameOf, fmt, nowT){
+  if(!s || !cur) return null;
+  nameOf = nameOf || (id=>String(id)); fmt = fmt || (t=>String(t));
+  const lv = x => PD_LV[x] || x, a = MK1_LV[s.level], b = MK1_LV[cur.level];
+  let main = null;
+  if(a != null && b != null && a !== b) main = {cls: b > a ? 'up' : 'down', txt: (b > a ? 'paheni' : 'helpotti')+' ('+lv(s.level)+' → '+lv(cur.level)+(b > a && cur.riskAlku ? ', alku '+fmt(cur.riskAlku) : '')+')'};
+  const ta = s.riskAlku ? Date.parse(s.riskAlku) : null, tb = cur.riskAlku ? Date.parse(cur.riskAlku) : null;
+  const hasAlku = 'riskAlku' in s;
+  if(!main && hasAlku){
+    if(ta == null && tb != null) main = {cls:'up', txt:'riski alkaa klo '+fmt(tb)+' (ei riskiä)'};
+    else if(ta != null && tb == null) main = {cls:'down', txt:'riski poistui (oli klo '+fmt(ta)+')'};
+    else if(ta != null && Math.abs(tb - ta) >= MK1_ALKU) main = {cls: tb < ta ? 'up' : 'down', txt:'riski alkaa '+(tb < ta ? 'aiemmin' : 'myöhemmin')+': klo '+fmt(tb)+' (oli klo '+fmt(ta)+')'};
+  }
+  const A = s.tieMin || null, B = cur.tieMin || {}, ids = A ? Object.keys(A).filter(id=>A[id] != null && B[id] != null) : [];
+  let tie = null;
+  if(ids.length){ const lo = Math.min(...ids.map(id=>A[id])), hi = Math.min(...ids.map(id=>B[id]));
+    tie = {a: lo, b: hi, d: Math.round((hi - lo)*10)/10,
+      st: ids.map(id=>({id, a:A[id], b:B[id], d:Math.round((B[id] - A[id])*10)/10})).filter(x=>Math.abs(x.d) >= 0.1).sort((x, y)=>Math.abs(y.d) - Math.abs(x.d) || x.b - y.b).slice(0, 3)}; }
+  if(!main && tie && Math.abs(tie.d) >= MK1_TIE - 1e-9) main = {cls: tie.d < 0 ? 'up' : 'down', txt:'alin tie '+mk1D(tie.d)+' °C ('+mk1C(tie.a)+' → '+mk1C(tie.b)+' °C)'};
+  if(!main) return null;
+  const det = ['Vertailu: klo '+fmt(s.t)+' → nyt '+fmt(nowT != null ? nowT : Date.now()),
+    'Taso: '+lv(s.level)+(s.level === cur.level ? ' (ennallaan)' : ' → '+lv(cur.level))];
+  if(tie) det.push('Alin tie: '+mk1C(tie.a)+' → '+mk1C(tie.b)+' °C'+(tie.st.length ? ' · '+tie.st.map(x=>nameOf(x.id)+' '+mk1C(x.a)+' → '+mk1C(x.b)).join(', ') : ''));
+  if(hasAlku) det.push('Riskin alku: '+(ta != null ? 'klo '+fmt(ta) : 'ei riskiä')+' → '+(tb != null ? 'klo '+fmt(tb) : 'ei riskiä'));
+  if(s.riskAsemat != null) det.push('Riskiasemat (indeksi ≥ 50): '+s.riskAsemat+' → '+cur.riskAsemat);
+  return {cls: main.cls, line: 'Klo '+s.slot+' jälkeen: '+main.txt, det};
+}
+const mk1 = {open:false};
+function mk1Html(acts){
+  if(!U.sivupaatos || typeof nightS === 'undefined' || !nightS.p) return '';
+  const now = Date.now(), s = mk1Slot(nightS.p, now); if(!s) return '';
+  const cur = {level: pageDecision(acts).level, ...mk1Stats(state.slipList, now)};
+  const nm = id => { const st = (state.stations || []).find(x=>String(x.id) === String(id)); return st ? String(st.name).split(',').pop().trim() : String(id); };
+  const d = mk1Diff({...s, level: s.tasoNakyma || s.level}, cur, nm, fmtT, now); if(!d) return '';
+  const open = mk1.open && !document.body.classList.contains('wall');
+  return '<div class="sl-mk1"><button type="button" class="mk1-b mk1-'+d.cls+'" aria-expanded="'+open+'">'+esc(d.line)+'</button>'
+    + (open ? '<div class="mk1-det">'+d.det.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>' : '')+'</div>';
+}
 function renderStatusLine(acts, top){
   const el = $('#status-line'); if(!el) return;
   const a = top || topCard(acts);
@@ -1844,10 +1908,12 @@ function renderStatusLine(acts, top){
     + (nxt ? '<div class="sl-next">Lisäksi: '+esc(nxt.title)+(nxt.where ? ' – '+esc(nxt.where) : '')+(rest.length > 1 ? ' ja '+(rest.length-1)+' muuta' : '')+'</div>' : '')
     + (state.later ? '<div class="sl-next sl-later">'+esc(state.later)+'</div>' : '')
     + (calcT ? '<div class="sl-next sl-calc">Laskettu klo '+fmtT(calcT)+' · ikkuna '+(W.to08 ? W.lbl : W.h+' h')+'</div>' : '')
+    + (()=>{ try{ return mk1Html(acts); }catch(e){ console.error(e); return ''; } })()
     + whyHtml(a, 'sl-why');
 }
 $('#status-line').addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if(g){ const sec = $('#'+g.dataset.go); if(sec && !sec.hidden) sec.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  const m = e.target.closest('.mk1-b'); if(m){ mk1.open = !mk1.open; if(state.actions) renderActions(); return; }
   const b = e.target.closest('button[data-t]'); if(!b) return;
   const d = $('#status-line .sl-why'); if(d) d.open = !d.open; });
 
@@ -3237,12 +3303,12 @@ function applyData(meta, d, errs, snapshot){
   updateSources(state.lastCtx);
   state.secWorks = sectionWorks();
   attachRoadExt();
-  for(const f of [renderModels, renderActions, renderBrief, renderWorks, renderSummary, renderMap, renderRoadFilter, renderCams, renderSlip, renderStations]){
+  for(const f of [renderModels, renderSlip, renderActions, renderBrief, renderWorks, renderSummary, renderMap, renderRoadFilter, renderCams, renderStations]){
     try{ f(); }catch(e){ console.error(f.name, e); }
   }
   if((curTab === 'liukkaus' || curTab === 'selvitys') && !snapshot) loadObsData();
   if(snapshot) return;
-  loadTm().then(n=>{ if(n) for(const f of [renderActions, renderBrief, renderSlip]){ try{ f(); }catch(e){ console.error(f.name, e); } } try{ srcTm(); renderSrc(); }catch(e){} }).catch(()=>null);
+  loadTm().then(n=>{ if(n) for(const f of [renderSlip, renderActions, renderBrief]){ try{ f(); }catch(e){ console.error(f.name, e); } } try{ srcTm(); renderSrc(); }catch(e){} }).catch(()=>null);
   loadKeruu(); loadNight();
   loadRadar(); loadWarnings(); loadTraffic(); analyzeRadarType();
   if(curTab === 'asemat') ensureMg();
