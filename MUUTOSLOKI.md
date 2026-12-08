@@ -2,6 +2,54 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 8.12.2026: Kooditarkastuksen korjaukset (kt1)
+Coworkin kooditarkastus 8.12. Säännöt, indeksi, hälytykset ja puhelin pysyvät ennallaan.
+
+**Korjattu**
+
+1. **Viikkotaulukon "Oma ennuste: ajoissa / ohi / turhat h"** näytti 0 / 0 / 0 kaikilla viikoilla.
+   - Syy: totuuden D-muutoksessa (1.12.) laskurivi jäi vahingossa kommentin sisään.
+   - Nyt luvut lasketaan taas, ja totuutena on S′. Esimerkiksi viikko 48: ajoissa 6, ohi 10, turhia hälytystunteja 152.
+   - Taulukko päivittyy seuraavassa tunnin keruussa.
+2. **Koko Suomen yövertailu (Tiesää-arkisto suomi.py): lumisade.**
+   - Ohjelma etsi olomuotokoodeja 3–6, mutta Digitraffic käyttää koodeja 7–19. Siksi lumiyöt kirjautuivat märäksi tieksi.
+   - Nyt lumi tunnistetaan Digitrafficin selitteiden mukaan: lumisade 11, märkä räntä 12, räntä 13, jääkiteet 15, lumijyväset 16 ja lumirakeet 17.
+   - Yöt 12.10.–7.12. laskettiin uudelleen. Lumi esiintyy nyt 609 urakkayönä (ennen 0), ja märkä tie väheni 1 080:stä 455:een. Riski muuttui 27 urakkayöllä.
+   - Kelisivu ja indeksi eivät käytä tätä koodia. Ne tunnistavat lumen sadekoodista 4–6 (lumi/räntä), mikä on oikein, joten indeksi ei muutu.
+3. **Vuosaaren asemat (1071, 1073) pois koko Suomen vertailusta ja joukosta.**
+   - Ne poistettiin kaikesta muusta jo 28.11. (po2), mutta koko Suomen vertailussa ne olivat yhä Vantaan urakassa.
+   - Vantaan rivin alin tienpinta tuli usein Vuosaaresta. Esimerkiksi 25.11. lukema muuttui −4,3:sta −3,7 °C:een ja 7.12. −2,3:sta −1,6 °C:een.
+4. **Jälkitarkistuksen kuuratalukko** (Tiesää-arkisto retro, kelisivun Selvitys).
+   - Sarake "Kuuraava tilanne (varoitus)" poistettiin, koska se oli aina 0.
+   - Kelisivulle tulivat tilalle kitkasarakkeet: tunnit, joilla asemalla on kitkamittaus, ja niistä liukkaat.
+5. **Kuurapistemallin (km) ennustetta ei enää haeta keruussa.** Malli lopetettiin 8.12.
+6. **Päivystyskirjan yhteenveto (yht) sisältää taas yön puhelinilmoitusten määrän** (kenttä ilmoitukset).
+   - Kenttä oli jäänyt vahingossa kommentin sisään. Ilmoitukset itse ovat yöpaketissa (notify).
+7. **Toimenpidetekstin aseman nimi** (Digitraffic ennustaa liukasta kuivalle tielle) näytetään nyt turvallisesti tekstinä.
+
+**Tarkistettu, ei vikaa**
+
+- **Klo 18 päätös:** Päivystyskirja käyttää sivun ja varjokomennon tallennuksia, jotka tehdään vasta klo 18–19 Suomen aikaa. Klo 17.47 ajoa ei käytetä. Tarkistin kaikki 152 varjokomennon ja sivun tallennusaikaa, eikä yksikään ollut ennen klo 18:aa.
+- **Pirkkola 1034:** asemalla on vain kaista 3, joten keruu käyttää sitä varakaistana. Tämä on ka1-säännön mukaista.
+- **innerHTML ilman esc():iä:**
+  - Testasin sivun datalla, jonka kaikkiin teksteihin lisättiin HTML-merkki. Merkki päätyi sivulle vain yhdessä kohdassa (kohta 7, korjattu).
+  - Muut kohdat suojataan myöhemmin, kun teksti viedään sivulle.
+
+**Testit**
+
+- Uusi tarkistus viikkotaulukolle; totuustestit ok.
+- Sääntötesti: v25 kaikki 1 512 tapausta ennallaan.
+- Tilanne-, ilmoitus-, suola- ja tm-testit: ok.
+- Näkymätesti: 34 näkymää ok.
+- Päivystyskirjan paketti ja skripti: ok.
+
+**Muistiin keväälle:** Päivystyskirjan paketin ajastus (kirja.yml, 25 6 * * *) on UTC-aikaa. Kesäaikaan siirryttäessä 28.3.2027 paketti valmistuu klo 9.25 eikä klo 8.25. Ajastus on siirrettävä tuntia aiemmaksi (25 5 * * *).
+
+**Palautus**
+
+- Kelisivu ja Päivystyskirja: revertoi kt1-commit laskentasäilöstä.
+- Tiesää-arkisto: revertoi commit 69d158c7 (suomi.py ja retro.mjs) ja aja `python3 suomi.py --alku 2026-10-12 --loppu 2026-12-07`, jolloin yöt lasketaan uudelleen vanhalla tavalla.
+
 ## 8.12.2026: Kuurapistemalli km pois Päivystyskirjan Seurannasta (km2)
 Samulin päätös 8.12. (kierros 3b): kuurapistemalli km on lopetettu. Cowork poisti km:n opetuksen ja ennusteen Tiesää-arkistosta (commitit 13e6c44 ja 6a5c3c8). Tiedosto km/verif.json jää arkistoon, mutta se ei enää päivity.
 
