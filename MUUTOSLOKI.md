@@ -2,6 +2,64 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 8.12.2026: Tarkistuspalautteen korjaukset (kt4)
+Coworkin tarkistuspalaute kt1–kt3 (8.12.). Säännöt, indeksi, hälytykset, puhelin, varjokomento ja yön totuus pysyvät ennallaan. Kohdat, jotka muuttaisivat niitä, on kirjattu alle päätettäviksi.
+
+**Korjattu**
+
+1. **Päivystyskirjan Tulostaulu kaatui**, jos jokin riskiyö oli kuittaamatta (asemataulukko luki kuittausta, jota ei ollut). Kuittaamaton yö ohitetaan nyt asemataulukossa.
+2. **Koko Suomen yövertailu (Tiesää-arkisto suomi.py): lumi ja märkä tie.**
+   - Kun sateen intensiteetti oli 0, ohjelma käytti sadekoodia (SADE 1 tai 4) sademääränä. Lisäksi PWD-olomuoto 7 (ei sadetta) esti lumen, vaikka SADE sanoi lumi.
+   - Nyt sataa, kun intensiteetti on yli 0 tai SADE on 1–6 (koodi 98 ei kelpaa). Lunta on myös silloin, kun olomuoto on 7 tai puuttuu ja SADE on 4–6.
+   - Yöt 12.10.–7.12. laskettiin uudelleen. Urakkaöitä, joiden päälaji on lumi: 609 → 717; märkä tie: 455 → 358; kuura: 1 689 → 1 679.
+   - Riski muuttui yhdellä urakkayöllä (13.11. PR00054056: riskiyö, suolaus ennakoiva) ja ajoitusluokka yhdellä (3.11. urakka 857: nopea → myöhäinen).
+   - Yksittäisinä mittauksina 7.–8.12. Vantaan seudun urakoiden asemilla: märkä 1 914 → 1 711, lumi 995 → 1 203.
+   - Vantaan yöt eivät muuttuneet: 7.12. riskiyö, laji kuura, alin tie −1,6 °C.
+3. **Koko Suomen vertailun viimeisin yö** (data/suomi.json) tallennettiin ennen pistemäisen suolauksen merkintää. Nyt merkintä on mukana (79 urakkaa).
+4. **Koko Suomen vertailun anturiviat:**
+   - Jos asemalla oli jo tienpintavika, viallinen kitka-anturi jäi käyttöön. Nyt kitka-anturin vika merkitään erikseen.
+   - Jumiutuneen kitka-anturin jakso (B) ei enää ole yön pienin kitka. Pienin kitka muuttui 22 urakkayöllä.
+   - Klo 18 ja 22 tilasta jätetään pois mahdoton tai muista selvästi poikkeava tienpinta. Esimerkiksi 3.11. urakassa PR00054026 oli −60 °C, nyt −2,8 °C. Muuttui 114 urakkayöllä.
+5. **Päivystyskirja: Pirkkola 1034** näkyi viallisena ("ei tienpintatietoa, keli-anturi vikana"), koska arkistossa ei ole kaistan 3 lukemaa. Nyt tienpinta tulee kelisivun keruusta samalta kaistalta kuin kelisivulla (ka1). Pirkkolan keli ei edelleenkään tee yöstä "anturi liukas" -yötä (säännöissä Pirkkolan keli on rajattu pois), joten riskiyöt eivät muuttuneet.
+6. **Päivystyskirjan Digitraffic-ennustekäyrät klo 18 ja 22** alkoivat joskus edellisestä ajosta (7.12. klo 17.35). Nyt käytetään ensimmäistä ajoa klo 18.00–18.30 (ja 22.00–22.30), ja vasta jos sellaista ei ole, lähintä ajoa.
+7. **Jälkitarkistus (retro.mjs):** kommentin sisään jäänyt varoituslaskenta poistettiin. Tulokset eivät muuttuneet, koska varoitus oli jo valmiiksi tyhjä.
+8. **Työnkulut:**
+   - Päivystyskirjan yöpaketti ja suolamerkintä käsittelevät käsin annetut tiedot (yö, tie, määrä, kirjaaja) turvallisesti. Yön päivämäärän pitää olla muotoa VVVV-KK-PP.
+   - Keruun varakeruu ohitetaan vain, jos ajastimen ajo on käynnissä, jonossa tai onnistunut. Epäonnistunut ajo ei enää estä varakeruuta.
+   - Tallennuksen uusintayritys siivoaa keskeytyneen yhdistämisen ennen seuraavaa yritystä.
+   - RoadSurf-työnkulkuun ei koskettu (odottaa kierrosta 3b).
+9. **Päivystyskirja:** jos yötä vaihtaa, kun Claude vielä täyttää kuittausta, kirjoittaa yhteenvetoa tai arvioi kuvaa, vastaus menee nyt oikealle yölle eikä auki olevalle yölle.
+10. **Tekstien suojaus:** heittomerkki suojataan nyt Päivystyskirjassa. Lisäksi muutama kohta suojattiin (kelisivun Liukkausriski-ruutu, Päivystyskirjan tasomerkit, kuvat, aikajanat ja aukkovahti).
+11. **Kelisivu:**
+    - Salon (ja muiden urakoiden) sivu ei enää näytä Vantaan illan joukkoarviota.
+    - Ydintiedot-lähde (tienpinta, kastepiste, keli, kitka) näkyy lähderivillä.
+    - Viime yö -kohta näyttää jäännössuolan myös silloin, kun olosuhde ei toteutunut millään asemalla.
+    - Kelauksessa tienpinnan tilasta johdettu keli näytetään oikein, eikä valittu asema enää vaihdu itsestään hetkellä, jolta lukema puuttuu.
+    - Liukkausindeksin perusteluissa näkyy osa "lunta tai jäätä anturilla, kitka vielä hyvä" (30), kun se nostaa indeksiä.
+    - Toimenpidelista päivittyy keruun kuurakertymän tultua samoista sarjoista kuin liukkausruudukko (ennen hetken edellisistä).
+12. **Päivystyskirja:** jos Digitrafficin toteumahaku epäonnistuu, koko Suomen vertailun Vantaan rivin suolaustietoja ei enää nollata.
+13. **Tuloskortin opittu tielämpö** (vertailu, ei vaikuta ennusteeseen) ei käytä epäuskottavia tienpintoja eikä Keimolan rajattua anturia.
+
+**Päätettäväksi (Samuli), ei muutettu**
+
+- **Päivystyskirjan joukon arvio ja Vuosaari:** arvion lähtöarvot (indeksi ja alin tienpinta klo 18 / 22) ottavat yhä mukaan Vuosaaren aseman 1071. Ilman sitä alin tienpinta muuttuu 19 päätöshetkessä 58 yöstä ja taulukon solu 9:ssä (esim. 7.12. klo 22: tie −0,5 → +1,0 °C, solu "−2…0" → "0…+2"). Näkyy vain Päivystyskirjassa.
+- **Puhelinviestin kitka-anturin ristiriitamuisti (N.fx):** jos toinen kitka-anturi lakkaa mittaamasta ristiriidan aikana, ristiriita jää voimaan, kunnes molemmat taas mittaavat. Silloin aseman liukas-viesti voi estyä pitkäksi aikaa. Korjaus: sama 60 min raja kuin totuuden laskennassa. Marras–joulukuun aineistossa tapauksia on 0, mutta korjaus vaikuttaa puhelinviestiin.
+- **Varjokomento klo 14–18:** laskenta käyttää 14 tunnin säätietoja, joten esimerkiksi klo 14 komento ei näe klo 03–08 eikä klo 18 komento klo 07–08. Toimenpidetaso ei muutu (yli 12 h päässä olevat tunnit eivät sitä nosta), mutta seurantataso, huippuindeksi ja alin tienpinta voivat. Korjaus: säätiedot komennon loppuun (klo 08) asti.
+- **Vanhojen öiden D-totuus (tosiD):** kun kuittaus tulee jälkikäteen, yön S′-totuus päivittyy, mutta rinnalla pidettävä D-totuus ei. Korjaus päivittäisi D-totuuden samalla. Vaikuttaa vain Coworkin varjoarvioihin.
+
+**Testit**
+
+- Totuus-, sääntö- (v25, 1 512 tapausta ennallaan), tilanne-, ilmoitus-, suola- ja tm-testit: ok.
+- Näkymätesti: 34 näkymää ok. Tekstien suojaustesti: 0 kohtaa.
+- Päivystyskirja: paketit 29.11. ja 7.12., julkaisu ja skripti ok. Tulostaulun asemataulukko toimii kuittaamattomalla yöllä.
+- Tiesää-arkisto: suomi.py laskettiin uudelleen 12.10.–7.12. Jälkitarkistuksen tulokset ennallaan.
+
+**Palautus**
+
+- Kelisivu ja Päivystyskirja: revertoi kt4-commit laskentasäilöstä.
+- Työnkulut: revertoi kt4-commit tästä säilöstä.
+- Tiesää-arkisto: revertoi commit 5e5a4c29 ja aja `python3 suomi.py --alku 2026-10-12 --loppu 2026-12-07`.
+
 ## 8.12.2026: Kooditarkastuksen korjaukset (kt1)
 Coworkin kooditarkastus 8.12. Säännöt, indeksi, hälytykset ja puhelin pysyvät ennallaan.
 
