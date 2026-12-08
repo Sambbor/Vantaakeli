@@ -2,6 +2,62 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 9.12.2026: Mikä muuttui klo 18 / 22 jälkeen? (mk1)
+Päätöslaatikkoon tulee yksi rivi, kun sivun oma päätös on muuttunut illan tallennuksesta. Säännöt (v25), indeksi, puhelinilmoitukset ja varjokomento pysyvät ennallaan, eikä sivu tee uusia hakuja.
+
+**Mitä muuttui**
+
+1. **Piirtojärjestys korjattu.**
+   - Sivun ensilatauksessa ja oman tienpintamallin latauksen jälkeen päätöslaatikko piirrettiin ennen liukkaussarjoja.
+   - Nyt sarjat piirretään ensin ja päätöslaatikko sen jälkeen.
+   - Kun yön tiedot (sivupaatos.json) on ladattu, tilannerivi piirretään uudelleen.
+2. **Klo 18 ja 22 tallennukseen kolme uutta tietoa.**
+   - Tiedosto on data/sivupaatos.json; vanhat kentät pysyvät ennallaan.
+   - Alin ennustettu tienpinta asemittain klo 08 asti. Se on sama tienpinta kuin indeksissä (oma malli tai varaketju), eikä Keimolan tienpintaa käytetä.
+   - Riskin alku: aikaisin tunti, jolla indeksi on vähintään 50.
+   - Riskiasemien määrä: asemat, joiden indeksi on vähintään 50.
+   - Lisäksi tallentuu näkyvän ikkunan taso, jotta vertailu tehdään samalla ikkunalla kuin laatikko näyttää.
+3. **Pilleri laskenta-aikarivin alle, vain kun jokin muuttui.**
+   - Vertailukohta on sivun oma päätös, ei varjokomento:
+     - klo 18.30–22.30 verrataan klo 18:aan;
+     - klo 22.30–08.00 verrataan klo 22:een (varalla klo 18);
+     - tallennus saa olla enintään 15 h vanha.
+   - Muulloin, samoin kuin Salossa ja Herttoniemellä, pilleriä ei ole.
+   - Rivi näyttää tärkeimmän muutoksen tässä järjestyksessä:
+     - taso nousi (punainen) tai laski (vihreä);
+     - riskin alku aikaistui tai myöhentyi vähintään 30 min;
+     - alin tie muuttui vähintään 0,5 °C.
+   - Esimerkkejä: "Klo 22 jälkeen: paheni (seuranta → toimenpide, alku 02.00)" ja "Klo 18 jälkeen: alin tie −1,9 °C (−0,6 → −2,5 °C)".
+   - Napautus avaa erittelyn:
+     - vertailuaika ja nykyhetki;
+     - taso;
+     - alin tie ja 2–3 eniten muuttunutta asemaa;
+     - riskin alku;
+     - riskiasemien määrä.
+   - Napautus ei avaa eikä sulje Miksi?-laatikkoa. Seinänäytössä näkyy vain rivi, ja puhelimessa rivi rivittyy.
+   - Ennen tätä muutosta tallennetuissa slotteissa ei ole uusia kenttiä, joten niistä verrataan vain taso. Täysi vertailu alkaa ensimmäisestä klo 18 tallennuksesta tämän muutoksen jälkeen.
+
+**Testit**
+- tilanne.test.mjs, 18 uutta tapausta, kaikki läpi:
+  - kylmeneminen −0,6 → −2,5 °C;
+  - tason nousu ja lasku (yö 8.12.: toimenpide → ei = helpotti);
+  - riskin alku aikaistuu, alle 30 min ei riitä;
+  - Keimola 1041 ohitetaan;
+  - vanha, edellisen yön tai puuttuva slotti → ei pilleriä;
+  - ennallaan → ei pilleriä;
+  - vertailuajan rajat 18.29/18.30, 22.29/22.30 ja 07.59/08.00.
+- Muut testit läpi: saannot (1512 tapausta ennallaan), ilmoitus, suola, tm, totuus, näkymät (34).
+- julkaise.mjs: julkiseen sivuun ei päädy //#-merkintöjä eikä pohdinnan vientiä. XSS-testi: 0 eroa.
+- Selaintarkistus laskentasivulla (360 px puhelin ja seinänäyttö) syötetyllä klo 22 slotilla:
+  - pilleri näkyy, eikä sivu vieritä vaakasuunnassa;
+  - napautus avaa erittelyn, eikä Miksi? muutu;
+  - seinänäytössä erittely pysyy kiinni.
+
+**Palautus**
+- Revertoi mk1 Vantaakeli-laskennassa ja julkaise sivu uudelleen.
+- sivupaatos.jsonin uudet kentät voivat jäädä: keruu ja aamuvertailu eivät lue niitä.
+- Uudet kentät: tieMin, riskAlku, riskAsemat ja tasoNakyma.
+
 ## 8.12.2026: Samulin päätökset tarkistuspalautteesta (kt5)
 Samulin päätökset 8.12. kt4:n neljästä avoimesta kohdasta. Säännöt pysyvät ennallaan (v25), eikä sivun indeksi muutu.
 
