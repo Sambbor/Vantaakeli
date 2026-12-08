@@ -473,7 +473,6 @@ function renderRt(){
     + 'Mukana tiet, joilla on suolattu vähintään 3 kertaa. Kierros = tyypillinen aika ensimmäisestä kirjauksesta siihen, että 90 % reitistä on ajettu. Klikkaa reittiä korostaaksesi sen.'
     + (p && p.tila !== 'ok' ? ' <b>Aurausreitit</b> lasketaan, kun aurauskertoja on vähintään 3 (nyt '+p.kerrat+').' : '')
     + ' <span class="muted">Laskettu '+esc(d.laskettu)+'.</span>';
-  const roadName = r => r < 100 ? 'vt '+r : r < 1000 ? 'kt/st '+r : r < 70000 ? 'yt '+r : 'kevytväylä';
   $('#rt-list').innerHTML = '<table><thead><tr><th>Reitti</th><th>Tiet</th><th class="n">Pituus</th><th class="n">Kierros</th></tr></thead><tbody>'
     + v.reitit.map(r=>{ const tiet = r.tiet.filter(t=>t.km >= 2 && t.tie < 70000).slice(0, 4).map(t=>'tie '+t.tie+' <span class="muted">'+String(t.km).replace('.', ',')+' km</span>').join(', ');
       return '<tr class="cl'+(S.selRt === r.id ? ' on' : '')+'" data-rt="'+r.id+'"><td class="n"><span class="rsw" style="background:'+RT_COL[(r.id-1) % RT_COL.length]+'"></span>'+r.id+'</td><td>'+tiet+'</td><td class="n">'+String(r.km).replace('.', ',')+' km</td><td class="n">'+(r.kestoH != null ? String(r.kestoH).replace('.', ',')+' h' : '–')+'</td></tr>'; }).join('')
