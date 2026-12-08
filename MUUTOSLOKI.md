@@ -2,6 +2,94 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 8.12.2026: Totuustesti st3c: suolattu tie arviossa (ei sääntö- eikä totuusmuutosta)
+Kierroksen 3b koe Samulin pyynnöstä 8.12. Säännöt (v25), totuus (D), sivu, puhelin ja tallennetut arviot pysyvät ennallaan.
+
+Kokeiltu totuusmuunnelma S koskee vain arviota. Raportti ja skriptit ovat laskentasäilössä: testit/ehdotukset/st3c-totuustesti.md ja kansio st3c/.
+
+**Mitä testattiin**
+
+Kun urakka suolaa ajoissa, sivu siirtyy oikein tasolle "tie on suolattu – seuraa". Silti nykyinen totuus D laskee kuuran tai märän tien pakkasella olosuhteeksi, ja arvio tekee yöstä ohin. Muunnelma S:
+
+- **S1.** Kuura ja märkä tie pakkasella eivät ole olosuhde asemalla, jossa tie oli suolattu jo klo 18, ellei asemalla mitattu liukasta.
+  - Suolattu tarkoittaa samaa kuin indeksissä: jäätymispisteanturi ≤ −1 °C tai Harjan suolaus voimassa.
+- **S2.** Jos urakka suolasi yöllä ennen olosuhteen alkua eikä liukasta mitattu, arvio tehdään suolausta edeltävän tilanteen mukaan.
+  - Sivu: klo 18 taso. Toimenpide → aiheellinen, muuten ohi.
+  - Indeksi: vain ennen aseman suolausta tehdyt ennusteet. Hälytys → osui, muuten ohi.
+- **S3.** Mitattu liukas ja lumi/jää anturilla lasketaan aina.
+
+**Aineisto**
+
+- Jakso: yöt 2.–3.11. … 7.–8.12.
+- Asemayöt, joilla on olosuhde: D 83, S 65.
+- Indeksi: nykyiset säännöt v25 ajettiin jälkikäteen 11 asemalle (9 679 laskentaa).
+- Pirkkola puuttuu jälkiajosta. Se arvioitiin sivun omista ennusteista (säännöt v25 vasta 1.12. alkaen).
+
+**Sivun yöarvio** (oikein / aiheellinen / ohi / turha, yöt 3.11.–7.12.)
+
+| Totuus | Tulos |
+|---|---|
+| Tallennettu | 16 / 12 / 7 / 0 |
+| D | 18 / 10 / 5 / 2 |
+| S | 18 / 10 / 5 / 2 |
+
+Muuttuneet yöt D → S:
+
+- **6.12. ohi → aiheellinen.** Brobölentie oli suolattu klo 18. Urakka suolasi klo 18.20, ja sivu oli klo 18.18 tasolla toimenpide.
+- **29.11. ohi → aiheellinen.** Urakka suolasi klo 18.05, ennen ensimmäistä olosuhdetta klo 18.17. Klo 18 taso oli toimenpide.
+- **26.11. aiheellinen → ohi.** Urakka suolasi klo 02.08. Klo 18 taso oli seuranta, vaikka klo 22 toimenpide oli jo ennen suolausta.
+- **7.12. aiheellinen → ohi.** Jakomäki ja Brobölentie olivat suolattuja klo 18, joten jäljelle jäi Pirkkola. Urakka suolasi klo 21.31, ja klo 18 taso oli seuranta.
+
+Jos S2 vain korottaa eikä laske aiheellista ohiksi, tulos on 18 / 12 / 3 / 2.
+
+**Indeksi v25** (osui / turha / ohi, 11 asemaa)
+
+| Ennuste | D | S |
+|---|---|---|
+| +6 h | 46 / 42 / 28 | 35 / 48 / 22 |
+| +12 h | 54 / 67 / 20 | 46 / 75 / 11 |
+
+- Öiden luokat eivät muutu kummallakaan ennusteella. +6 h: 14 osui, 5 turhaa, 1 ohi; +12 h: 14 osui, 8 turhaa, 1 ohi.
+- 23 asemayötä muuttuu:
+  - suolatulla tiellä ohi → oikein (esimerkiksi 7.12. Jakomäki ja Brobölentie);
+  - osui → turha, kun tie oli suolattu jo klo 18 (pääosin 21.11., 22.11. ja 6.12.);
+  - +6 h osui → ohi, kun hälytys tuli vasta aseman suolauksen jälkeen (14.11. Kytömaa ja 3.12. neljä asemaa).
+- Taulukko asemineen, suolausaikoineen ja pienimpine kitkoineen on raportissa.
+
+**Miksi sivun historiassa 24.11. ja 25.11. ovat ohi**
+
+Sivun arvio tehdään kerran, yötä seuraavana aamuna, eikä sitä lasketa myöhemmin uudelleen.
+
+- Arviohetkellä yötiedostossa oli mitattu liukas vanhalla totuudella (anturin kelikoodi):
+  - 24.11.: Vuosaari;
+  - 25.11.: Vuosaari ja Itäsalmi.
+- Vuosaari poistettiin urakan asemista 28.11.
+- D (1.12.) lukee mitatun liukkaan vain kitkasta. Itäsalmen kitka oli koko yön 0,82.
+
+Historia on laskettu uudelleen D:llä (st3c/sivupaatos-historia-D.json). Neljä luokkaa muuttuu:
+
+- 5.11. ja 13.11.: aiheellinen → turha;
+- 24.11. ja 25.11.: ohi → oikein.
+
+Tämän sivun `data/sivupaatos.json` on ennallaan. Historian korjaus tänne on erillinen muutos, jos niin päätetään.
+
+**Coworkille, päätettävää (Samuli)**
+
+1. **S2 ja klo 18 taso.** Klo 18 tason käyttö laskee 26.11. ja 7.12. aiheellisesta ohiksi. Vaihtoehdot:
+   - S2 vain korottaa;
+   - käytetään viimeisintä suolausta edeltävää tallennusta. Silloin 26.11. pysyy aiheellisena.
+2. **S1 ja ennakkosuolaus.** S1 tekee osumasta turhan myös silloin, kun suolaus tehtiin iltapäivällä ennusteen hälytyksen jälkeen: 21.11. Keimola, Vantaankoski ja Pirkkola sekä 22.11. Brobölentie. Rajataanko S1 suolauksiin, jotka tehtiin ennen illan ensimmäistä hälytystä?
+3. **S2 asema vai urakka.** S2 kannattaa katsoa aseman kohdalta (Harja 500 m), ei urakan ensimmäisestä suolauksesta. Urakan ensimmäinen suolaus on usein muualla tunteja aiemmin, ja silloin +6 h:n osumat putoavat 35:stä 28:aan.
+
+**Testi**
+
+- D:n uudelleenlasku täsmää tallennettuihin yötiedostoihin kaikissa 428 asemayössä.
+- Indeksin jälkiajo on päällekkäiseltä jaksolta identtinen st3b:n ajon kanssa (7 957 laskentaa).
+- Skriptit toistavat tulostiedostot.
+- Tiesää-arkistoon ei jäänyt muutoksia.
+
+**Perutaan:** tuotantoon ei tehty muutoksia. Laskentasäilöstä voi poistaa testit/ehdotukset/st3c-totuustesti.md ja kansion st3c/, tai st3c-commitin voi revertoida.
+
 ## 6.12.2026: Käyttämätöntä koodia poistettu (ko1, ei toiminnallista muutosta)
 Koodin tarkastuksesta 6.12. Laskentaan, sääntöihin, sivujen ulkoasuun ja ilmoituksiin ei koskettu.
 
