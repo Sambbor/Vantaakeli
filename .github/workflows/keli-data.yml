@@ -38,8 +38,9 @@ jobs:
         run: |
           aja=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            n=$(gh run list --workflow keli-data.yml --event workflow_dispatch --limit 5 --json createdAt --jq '[.[] | select(now - (.createdAt | fromdateiso8601) < 2100)] | length' || echo 0)
-            if [ "${n:-0}" -gt 0 ]; then aja=false; echo "Ajastin hoitaa keruun – ajastettu varakeruu ohitetaan"; fi
+            n=$(gh run list --workflow keli-data.yml --event workflow_dispatch --limit 5 --json createdAt,status,conclusion --jq '[.[] | select(now - (.createdAt | fromdateiso8601) < 2100) | select(.status != "completed" or .conclusion == "success")] | length' || echo 0)
+            # kt4: vain käynnissä, jonossa tai onnistunut ajastimen ajo estää varakeruun (epäonnistunut ei)
+          if [ "${n:-0}" -gt 0 ]; then aja=false; echo "Ajastin hoitaa keruun – ajastettu varakeruu ohitetaan"; fi
           fi
           echo "aja=$aja" >> "$GITHUB_OUTPUT"
   collect:
@@ -231,7 +232,7 @@ jobs:
           git add herttoniemi/data 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Keliaineisto $(date -u +%Y-%m-%dT%H:%MZ)"
           [ "$(git rev-list --count @{u}..HEAD)" = "0" ] && exit 0
-          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep $((i*5)); done
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
           exit 1
       - name: Kokoa julkaisu (säilön tiedostot + pohdinta; ei laskentakoodia)
         run: |

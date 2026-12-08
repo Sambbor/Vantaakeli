@@ -59,11 +59,15 @@ jobs:
         env:
           CHROME_CHANNEL: chrome
       - name: Tallenna merkintä ja aineisto säilöön
+        env:   # kt4: syötteet ympäristömuuttujina, ei suoraan komentoriville
+          SUOLA_TIE: ${{ inputs.tie }}
+          SUOLA_TASO: ${{ inputs.maara }}
+          SUOLA_KIRJAAJA: ${{ github.actor }}
         run: |
           git config user.name "keli-bot"
           git config user.email "keli-bot@users.noreply.github.com"
           git add data
           git diff --cached --quiet && exit 0
-          git commit -m "Suolamerkintä: ${{ inputs.tie }} ${{ inputs.maara }} (${{ github.actor }})"
-          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep $((i*5)); done
+          git commit -m "Suolamerkintä: $SUOLA_TIE $SUOLA_TASO ($SUOLA_KIRJAAJA)"
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
           exit 1
