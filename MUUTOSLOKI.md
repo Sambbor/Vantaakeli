@@ -2,6 +2,24 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 8.12.2026: Kuurapistemalli km pois Päivystyskirjan Seurannasta (km2)
+Samulin päätös 8.12. (kierros 3b): kuurapistemalli km on lopetettu. Cowork poisti km:n opetuksen ja ennusteen Tiesää-arkistosta (commitit 13e6c44 ja 6a5c3c8). Tiedosto km/verif.json jää arkistoon, mutta se ei enää päivity.
+
+**Mitä muuttui**
+- Päivystyskirjan Seurannasta poistui kortti "Kuurapistemalli (varjo, km1)".
+- Yöpaketti ei enää hae km/verif.json-tiedostoa Tiesää-arkistosta (Päivystyskirjan yöpaketti -työnkulku), eikä Seurannan paketissa ole enää kenttää `kmv`.
+- Sivu, indeksi, hälytykset ja puhelin pysyvät ennallaan.
+- Aamuajon kehotteessa ei mainita km:ää, joten kehote ei muutu. Coworkin ajastettua tehtävää ei tarvitse päivittää.
+- Vanhojen öiden varjokomennon km-tasot jäävät aamuvertailun historiaan.
+- Keruu jättää km:n varjon pois itsestään, kun km/latest.json vanhenee. Tähän ei tehty muutosta.
+- Muutos näkyy Päivystyskirjassa, kun se julkaistaan seuraavan kerran (kirja/julkaise.py).
+
+**Testit**
+- Yöpaketti koottiin yöltä 29.11. ilman verkkoa. Seurannassa ovat learn, osuma, retro, rsv, scorecard ja tmv, mutta ei kmv.
+- Päivystyskirjan skriptin syntaksi tarkistettiin: ok.
+
+**Palautus:** revertoi tämän muutoksen commitit molemmista säilöistä. Kortti näyttää silloin km/verif.json-tiedoston viimeisen, jo päättyneen tilan.
+
 ## 8.12.2026: Yön totuus S′ käyttöön (st4)
 Samulin päätös 8.12.: st3c2:n muunnelma S′ ja vastaus kysymykseen 1. Tämä ei ole sääntömuutos. Indeksi (v25), sivun ennuste ja puhelin pysyvät ennallaan, vain arvio muuttuu. Periaate on, että suolaus voi pelastaa ennusteen mutta ei kaataa sitä.
 
