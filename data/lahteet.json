@@ -1,10 +1,10 @@
 {
- "t": "2026-12-09T13:18:08.604Z",
+ "t": "2026-12-09T13:48:50.321Z",
  "src": {
   "stations": {
    "name": "Asemat",
    "status": "ok",
-   "detail": "12/12 kunnossa · 2 min",
+   "detail": "12/12 kunnossa · 1 min",
    "title": "Kaikki käytössä olevat asemat antavat tuoretta tienpintatietoa"
   },
   "kentat": {
@@ -16,7 +16,7 @@
   "roadfc": {
    "name": "Tieennuste",
    "status": "ok",
-   "detail": "päivitetty 15 min sitten",
+   "detail": "päivitetty 0 min sitten",
    "title": "Digitraffic, reittiosuudet"
   },
   "finefc": {
@@ -28,13 +28,13 @@
   "cams": {
    "name": "Kamerat",
    "status": "ok",
-   "detail": "39/39 tuoreita",
+   "detail": "36/36 tuoreita",
    "title": "Kuvat alle 30 min vanhoja"
   },
   "fmi": {
    "name": "FMI-ennuste",
    "status": "ok",
-   "detail": "haettu 15.18",
+   "detail": "haettu 15.48",
    "title": "Ilmatieteen laitoksen pisteennuste · haetaan 30 min välein"
   },
   "models": {
@@ -46,7 +46,7 @@
   "works": {
    "name": "Toteumat",
    "status": "ok",
-   "detail": "1028 kpl · viim. 15.14",
+   "detail": "946 kpl · viim. 15.45",
    "title": "Harja-toteumat, talvihoidon tehtävät"
   },
   "tm": {
@@ -58,19 +58,19 @@
   "radar": {
    "name": "Sadetutka",
    "status": "ok",
-   "detail": "15.05 · 13 min",
+   "detail": "15.35 · 14 min",
    "title": "Viimeisin tutkakuva; sadetyyppi analysoitu teiden kohdalta"
   },
   "keruu": {
    "name": "Keruu",
    "status": "ok",
-   "detail": "0 min sitten",
-   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin ke 9.12. klo 15.17."
+   "detail": "1 min sitten",
+   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin ke 9.12. klo 15.48."
   },
   "traffic": {
    "name": "Tiedotteet",
    "status": "ok",
-   "detail": "1 voimassa"
+   "detail": "2 voimassa"
   }
  }
 }
