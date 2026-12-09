@@ -1,10 +1,10 @@
 {
- "t": "2026-12-09T04:49:50.484Z",
+ "t": "2026-12-09T05:19:14.428Z",
  "src": {
   "stations": {
    "name": "Asemat",
    "status": "ok",
-   "detail": "3/3 kunnossa · 2 min",
+   "detail": "3/3 kunnossa · 6 min",
    "title": "Kaikki käytössä olevat asemat antavat tuoretta tienpintatietoa"
   },
   "kentat": {
@@ -28,7 +28,7 @@
   "fmi": {
    "name": "FMI-ennuste",
    "status": "ok",
-   "detail": "haettu 06.49",
+   "detail": "haettu 07.19",
    "title": "Ilmatieteen laitoksen pisteennuste · haetaan 30 min välein"
   },
   "models": {
@@ -46,14 +46,14 @@
   "radar": {
    "name": "Sadetutka",
    "status": "ok",
-   "detail": "06.35 · 15 min",
+   "detail": "07.05 · 14 min",
    "title": "Viimeisin tutkakuva; sadetyyppi analysoitu teiden kohdalta"
   },
   "keruu": {
    "name": "Keruu",
    "status": "ok",
    "detail": "0 min sitten",
-   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin ke 9.12. klo 06.49."
+   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin ke 9.12. klo 07.19."
   }
  }
 }
