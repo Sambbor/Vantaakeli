@@ -1846,6 +1846,35 @@ function mk1Stats(list, now){
   }
   return {tieMin: tie, riskAlku: alku != null ? new Date(alku).toISOString() : null, riskAsemat: n};
 }
+function mk1Series(list, now){
+  const end = mk1End(now), T = new Set(), st = {};
+  for(const r of list || []) for(const c of r.rows || []) if(c.t >= now - 30*60e3 && c.t <= end) T.add(c.t);
+  const t = [...T].sort((a, b)=>a - b);
+  for(const r of list || []){
+    const id = String(r.st.id), by = new Map((r.rows || []).map(c=>[c.t, c])), ex = slipExcl(id, 'tr');
+    st[id] = {tr: t.map(x=>{ const c = by.get(x), v = c && c.x ? c.x.tr : null; return ex || v == null || !isFinite(v) ? null : Math.round(v*10)/10; }),
+      i: t.map(x=>{ const c = by.get(x); return c && c.idx != null ? c.idx : null; })};
+  }
+  return {t, st};
+}
+function mk1StatsOf(S, hours, ids){
+  const tie = {}; let alku = null, n = 0;
+  for(const id of ids){ const a = S.st[id]; if(!a) continue; const v = [], rk = [];
+    S.t.forEach((t, k)=>{ if(!hours.has(t)) return; if(a.tr[k] != null) v.push(a.tr[k]); if((a.i[k] || 0) >= 50) rk.push(t); });
+    if(rk.length){ n++; const t0 = Math.min(...rk); if(alku == null || t0 < alku) alku = t0; }
+    if(v.length) tie[id] = Math.min(...v);
+  }
+  return {tieMin: tie, riskAlku: alku != null ? new Date(alku).toISOString() : null, riskAsemat: n};
+}
+function mk1Cmp(s, curLevel, list, now, nameOf, fmt){
+  const lv = {level: s.level, t: s.t, slot: s.slot};
+  if(!s.sarja || !Array.isArray(s.sarja.t) || !s.sarja.st) return mk1Diff(lv, {level: curLevel}, nameOf, fmt, now);
+  const C = mk1Series(list, now), from = now - 30*60e3, sT = new Set(s.sarja.t);
+  const hours = new Set(C.t.filter(t=>t >= from && sT.has(t)));
+  if(!hours.size) return null;
+  const ids = Object.keys(s.sarja.st).filter(id=>C.st[id]);
+  return mk1Diff({...lv, ...mk1StatsOf(s.sarja, hours, ids), alue: Math.min(...hours)}, {level: curLevel, ...mk1StatsOf(C, hours, ids)}, nameOf, fmt, now);
+}
 function mk1Slot(Sp, now){
   if(!Sp || !Sp.slots) return null;
   const hm = hourHel(now)*60 + new Date(now).getUTCMinutes();
@@ -1865,7 +1894,7 @@ function mk1Diff(s, cur, nameOf, fmt, nowT){
   const ta = s.riskAlku ? Date.parse(s.riskAlku) : null, tb = cur.riskAlku ? Date.parse(cur.riskAlku) : null;
   const hasAlku = 'riskAlku' in s;
   if(!main && hasAlku){
-    if(ta == null && tb != null) main = {cls:'up', txt:'riski alkaa klo '+fmt(tb)+' (ei riskiä)'};
+    if(ta == null && tb != null) main = {cls:'up', txt:'riski alkaa klo '+fmt(tb)+' (klo '+s.slot+' ei riskiä)'};
     else if(ta != null && tb == null) main = {cls:'down', txt:'riski poistui (oli klo '+fmt(ta)+')'};
     else if(ta != null && Math.abs(tb - ta) >= MK1_ALKU) main = {cls: tb < ta ? 'up' : 'down', txt:'riski alkaa '+(tb < ta ? 'aiemmin' : 'myöhemmin')+': klo '+fmt(tb)+' (oli klo '+fmt(ta)+')'};
   }
@@ -1878,6 +1907,7 @@ function mk1Diff(s, cur, nameOf, fmt, nowT){
   if(!main) return null;
   const det = ['Vertailu: klo '+fmt(s.t)+' → nyt '+fmt(nowT != null ? nowT : Date.now()),
     'Taso: '+lv(s.level)+(s.level === cur.level ? ' (ennallaan)' : ' → '+lv(cur.level))];
+  if(s.alue != null) det.push('Verrattu samoja tunteja: klo '+fmt(s.alue)+'–08');
   if(tie) det.push('Alin tie: '+mk1C(tie.a)+' → '+mk1C(tie.b)+' °C'+(tie.st.length ? ' · '+tie.st.map(x=>nameOf(x.id)+' '+mk1C(x.a)+' → '+mk1C(x.b)).join(', ') : ''));
   if(hasAlku) det.push('Riskin alku: '+(ta != null ? 'klo '+fmt(ta) : 'ei riskiä')+' → '+(tb != null ? 'klo '+fmt(tb) : 'ei riskiä'));
   if(s.riskAsemat != null) det.push('Riskiasemat (indeksi ≥ 50): '+s.riskAsemat+' → '+cur.riskAsemat);
@@ -1887,9 +1917,8 @@ const mk1 = {open:false};
 function mk1Html(acts){
   if(!U.sivupaatos || typeof nightS === 'undefined' || !nightS.p) return '';
   const now = Date.now(), s = mk1Slot(nightS.p, now); if(!s) return '';
-  const cur = {level: pageDecision(acts).level, ...mk1Stats(state.slipList, now)};
   const nm = id => { const st = (state.stations || []).find(x=>String(x.id) === String(id)); return st ? String(st.name).split(',').pop().trim() : String(id); };
-  const d = mk1Diff({...s, level: s.tasoNakyma || s.level}, cur, nm, fmtT, now); if(!d) return '';
+  const d = mk1Cmp({...s, level: s.tasoNakyma || s.level}, pageDecision(acts).level, state.slipList, now, nm, fmtT); if(!d) return '';
   const open = mk1.open && !document.body.classList.contains('wall');
   return '<div class="sl-mk1"><button type="button" class="mk1-b mk1-'+d.cls+'" aria-expanded="'+open+'">'+esc(d.line)+'</button>'
     + (open ? '<div class="mk1-det">'+d.det.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>' : '')+'</div>';
