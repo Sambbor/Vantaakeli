@@ -217,7 +217,8 @@ jobs:
           if (LK && LK.backfillSivu) { const k = rd(d + '/sivupaatos-klo.json'), n = LK.backfillSivu(S, x => rd(d + '/nights/' + x + '.json'), k && k.nights); if (n) console.log('pd1: ' + n + ' yön aamuvertailu laskettu uudelleen totuudella S′ (D rinnalla)'); }
           if (h >= 18 && S.night !== night) { S.night = night; S.slots = {}; S.evaluated = null; }
           for (const [slot, a, b] of [['18', 18, 19], ['22', 22, 23]]) if (h >= a && h <= b && S.night === night && S.slots && !S.slots[slot]) { S.slots[slot] = {...D, slot}; console.log('pd1: sivun päätös klo ' + slot + ': ' + D.level + ' ' + (D.titles || []).join(', ')); }
-          S.now = D; S.updated = new Date(now).toISOString(); S.v = 'pd1';
+          { const {sarja, ...Dn} = D; S.now = Dn; }   // mk1b: tuntisarja vain slotteihin
+          S.updated = new Date(now).toISOString(); S.v = 'pd1';
           fs.writeFileSync(f, JSON.stringify(S));
           EOF
       - name: Tallenna aineisto säilöön (ilman pohdintaa)

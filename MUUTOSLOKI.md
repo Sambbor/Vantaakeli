@@ -2,6 +2,45 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 10.12.2026: Muutospilleri vertaa samoja tunteja (mk1b)
+Coworkin tarkistus 9.12. löysi virheen mk1:stä: pilleri näytti väärän vihreän rivin "riski alkaa myöhemmin", vaikka ennuste ei muuttunut. Säännöt (v25), indeksi, puhelin ja varjokomento pysyvät ennallaan.
+
+**Syy**
+- Klo 18 / 22 tallennus laski riskin alun, alimman tien ja riskiasemat tunneista tallennushetkestä klo 08:aan.
+- Nykytila laski ne tunneista nykyhetkestä klo 08:aan.
+- Kun kello kulki, menneet tunnit putosivat vain nykytilasta, joten:
+  - riskin alku myöhentyi itsestään (esim. riski klo 22–06: klo 01.35 "riski alkaa myöhemmin: klo 02.00 (oli klo 22.00)");
+  - alin tie lämpeni itsestään, kun kylmin tunti oli ohi;
+  - slotin riskiasemiin laskettiin asemat, joiden riski oli jo ohi.
+
+**Mitä muuttui**
+1. Klo 18 ja 22 tallennukseen tulee tuntisarja tallennushetkestä klo 08:aan. Siinä on jokaiselle asemalle tienpinta (Keimolan tienpinta pois) ja indeksi.
+   - Sarja tallentuu vain slotteihin, ei nykytilaan eikä historiaan.
+2. Vertailu laskee alimman tien, riskin alun ja riskiasemat sekä tallennuksesta että nykytilasta vain tunneista, jotka ovat molemmissa ja jäljellä nykyhetkestä. Jos yhteisiä tunteja ei ole, pilleriä ei näytetä.
+3. Tallennukset ilman sarjaa (ennen tätä korjausta tallennetut) vertaavat vain tasoa.
+4. Teksti "riski alkaa klo 02.00 (ei riskiä)" on nyt "riski alkaa klo 02.00 (klo 22 ei riskiä)". Erittelyssä on lisäksi rivi "Verrattu samoja tunteja: klo 23.00–08".
+
+**Testit**
+- tilanne.test.mjs, 15 uutta tapausta, kaikki läpi:
+  - sama ennuste koko yön → ei pilleriä klo 23.00, 23.35 ja 01.35;
+  - kylmin tunti ohi → ei pilleriä;
+  - vanha laskutapa antoi samassa tilanteessa väärän "myöhemmin"-rivin;
+  - riski oikeasti myöhentyy ja aikaistuu jäljellä olevalla ajalla → pilleri;
+  - riski ilmaantuu → "(klo 22 ei riskiä)";
+  - oikea kylmeneminen → pilleri;
+  - ei yhteisiä tunteja → ei pilleriä;
+  - tallennus ilman sarjaa → vain taso.
+- mk1:n aiemmat 18 tapausta läpi.
+- Muut testit läpi: saannot (1512 ennallaan), ilmoitus, suola, tm, totuus, näkymät (34) ja XSS (0 eroa).
+- julkaise.mjs: ei //#-merkintöjä eikä vientiä julkisessa sivussa.
+- Laskentasivulla live-datalla, kello asetettuna klo 21:een:
+  - sama sarja → ei pilleriä;
+  - 0,8 °C kylmempi → "Klo 18 jälkeen: alin tie −0,8 °C".
+
+**Palautus**
+- Revertoi mk1b Vantaakeli-laskennassa ja tässä säilössä (keli-data.yml: `S.now = D`).
+- Slottien `sarja`-kenttä voi jäädä; ilman korjausta sivu ei lue sitä.
+
 ## 9.12.2026: Mikä muuttui klo 18 / 22 jälkeen? (mk1)
 Päätöslaatikkoon tulee yksi rivi, kun sivun oma päätös on muuttunut illan tallennuksesta. Säännöt (v25), indeksi, puhelinilmoitukset ja varjokomento pysyvät ennallaan, eikä sivu tee uusia hakuja.
 
