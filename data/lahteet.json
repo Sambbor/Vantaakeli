@@ -1,10 +1,10 @@
 {
- "t": "2026-12-12T06:20:03.949Z",
+ "t": "2026-12-12T06:49:40.801Z",
  "src": {
   "stations": {
    "name": "Asemat",
    "status": "ok",
-   "detail": "12/12 kunnossa · 2 min",
+   "detail": "12/12 kunnossa · 3 min",
    "title": "Kaikki käytössä olevat asemat antavat tuoretta tienpintatietoa"
   },
   "kentat": {
@@ -16,7 +16,7 @@
   "roadfc": {
    "name": "Tieennuste",
    "status": "ok",
-   "detail": "päivitetty 2 min sitten",
+   "detail": "päivitetty 1 min sitten",
    "title": "Digitraffic, reittiosuudet"
   },
   "finefc": {
@@ -28,13 +28,13 @@
   "cams": {
    "name": "Kamerat",
    "status": "ok",
-   "detail": "38/38 tuoreita",
+   "detail": "39/39 tuoreita",
    "title": "Kuvat alle 30 min vanhoja"
   },
   "fmi": {
    "name": "FMI-ennuste",
    "status": "ok",
-   "detail": "haettu 08.19",
+   "detail": "haettu 08.49",
    "title": "Ilmatieteen laitoksen pisteennuste · haetaan 30 min välein"
   },
   "models": {
@@ -46,31 +46,31 @@
   "works": {
    "name": "Toteumat",
    "status": "ok",
-   "detail": "13307 kpl · viim. 08.17",
+   "detail": "14711 kpl · viim. 08.46",
    "title": "Harja-toteumat, talvihoidon tehtävät"
   },
   "tm": {
    "name": "Oma tienpintamalli",
    "status": "ok",
-   "detail": "päivitetty 8 min sitten · 10/12 asemaa",
+   "detail": "päivitetty 9 min sitten · 10/12 asemaa",
    "title": "Tiesää-arkiston oma tienpintamalli (tm/latest.json), päivittyy 30 min välein; yli 75 min vanhana sivu käyttää varaketjua"
   },
   "radar": {
    "name": "Sadetutka",
    "status": "ok",
-   "detail": "08.10 · 10 min",
+   "detail": "08.35 · 15 min",
    "title": "Viimeisin tutkakuva; sadetyyppi analysoitu teiden kohdalta"
   },
   "keruu": {
    "name": "Keruu",
    "status": "ok",
    "detail": "0 min sitten",
-   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin la 12.12. klo 08.19."
+   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin la 12.12. klo 08.49."
   },
   "traffic": {
    "name": "Tiedotteet",
    "status": "ok",
-   "detail": "3 voimassa"
+   "detail": "1 voimassa"
   }
  }
 }
