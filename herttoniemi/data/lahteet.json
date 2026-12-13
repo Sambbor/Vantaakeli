@@ -1,5 +1,5 @@
 {
- "t": "2026-12-13T20:53:00.702Z",
+ "t": "2026-12-13T21:22:32.393Z",
  "src": {
   "stations": {
    "name": "Asemat",
@@ -28,7 +28,7 @@
   "fmi": {
    "name": "FMI-ennuste",
    "status": "ok",
-   "detail": "haettu 22.53",
+   "detail": "haettu 23.22",
    "title": "Ilmatieteen laitoksen pisteennuste · haetaan 30 min välein"
   },
   "models": {
@@ -46,14 +46,14 @@
   "radar": {
    "name": "Sadetutka",
    "status": "ok",
-   "detail": "22.40 · 13 min",
+   "detail": "23.10 · 13 min",
    "title": "Viimeisin tutkakuva; sadetyyppi analysoitu teiden kohdalta"
   },
   "keruu": {
    "name": "Keruu",
    "status": "ok",
    "detail": "0 min sitten",
-   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin su 13.12. klo 22.52."
+   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin su 13.12. klo 23.22."
   }
  }
 }
