@@ -2,6 +2,46 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 14.12.2026: Päivystyskirjan yöpaketti vasta yön päätyttyä (pk5)
+Coworkin havainto 14.12. Ei sääntömuutoksia.
+
+**Syy**
+- kirja.yml:n oma ajastus (06.25 ja 06.55 UTC) käynnistyi GitHubissa 12–17 h myöhässä, esimerkiksi 10.12. klo 23.06 ja 13.12. klo 21.55 UTC.
+- Kun myöhästynyt ajo osui Suomen keskiyön jälkeen, "eilen" oli käynnissä oleva yö. Paketti tehtiin kesken yön, ja aamun ajastinajot ohittivat sen ("Paketti on jo tehty").
+- Öiden 10.–13.12. paketit rakennettiin klo 00.27–01.44. Niistä puuttuivat aamuvertailu, sivun tulos ja varjokomento 18/22, ja toteumat ja kuvat olivat vain keskiyöhön asti.
+
+**Mitä muuttui**
+1. kirja.yml: ajo ilman päivämäärää tekee vain päättyneen yön: YO = (nyt Suomen aikaa − 8 h 17 min) − 1 vrk.
+   - Ajastinajo klo 08.27 tekee edellisen yön kuten ennen.
+   - Myöhästynyt ajo keskellä yötä osuu jo tehtyyn yöhön ja ohittaa.
+   - Oma ajastus jää varalle. Käsin annettu päivämäärä toimii kuten ennen.
+2. Yöt 10.–13.12. tehtiin uudelleen 14.12. klo 21.32–21.37 UTC. Nyt niissä on aamuvertailu, sivun tulos, varjokomento (18, 22, 00, 02) ja koko yön toteumat:
+
+   | Yö | Ennen | Nyt |
+   |---|---|---|
+   | 10.12. | suola 2, aura 1 | suola 4, aura 3 |
+   | 11.12. | suola 1, aura 1 | suola 2, aura 2 |
+   | 12.12. | ei ajoja | aura 1 |
+   | 13.12. | suola 1, aura 1, hiekka 1 | suola 3, aura 1, hiekka 2 |
+
+   Digitraffic antoi vielä 10.12. illan ajoreitit.
+3. Päivystyskirjan tietokanta:
+   - Aamuajo oli vienyt öiltä 10.–13.12. vain yölistan rivin (yht), ei yön pakettia (yot) eikä kuvia, kuten jo 8.–9.12. Sivu jäi siksi näillä öillä tilaan "Ladataan yötä…".
+   - Uudet paketit vietiin sivulle käsin: yot ja kuvat uusina dokumentteina, yht versiolukolla.
+   - Kuvaluokitukset osuvat samoihin kuviin, ja tarinoita ei ollut, joten ne jäivät ennalleen.
+
+**Testit**
+- Yön valinta eri käynnistyshetkillä (UTC):
+  - 11.12. 06.27 ja 06.57 → 10.12.;
+  - 11.12. 06.16 → 9.12.;
+  - myöhästyneet 10.12. 23.06, 11.12. 23.43, 12.12. 00.00, 12.12. 22.28 ja 13.12. 21.55 → valmis yö (ohitus);
+  - kesäaika 11.6. 05.20 → 10.6.
+- Neljä uusintaa onnistui. YAML jäsentyy.
+
+**Palautus**
+- Revertoi kirja.yml-muutos: `YO=$(TZ=Europe/Helsinki date -d yesterday +%F)`.
+- Uusitut paketit voivat jäädä, koska ne ovat täydellisempiä kuin vanhat. Vanhat vajaat versiot ovat git-historiassa.
+
 ## 10.12.2026: Muutospilleri vertaa samoja tunteja (mk1b)
 Coworkin tarkistus 9.12. löysi virheen mk1:stä: pilleri näytti väärän vihreän rivin "riski alkaa myöhemmin", vaikka ennuste ei muuttunut. Säännöt (v25), indeksi, puhelin ja varjokomento pysyvät ennallaan.
 
