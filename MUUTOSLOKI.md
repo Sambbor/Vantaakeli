@@ -38,8 +38,29 @@ Coworkin havainto 14.12. Ei sääntömuutoksia.
   - kesäaika 11.6. 05.20 → 10.6.
 - Neljä uusintaa onnistui. YAML jäsentyy.
 
+**Lisäys 15.12.2026 (Astran katselmus ja Coworkin tarkistus)**
+1. **Pakettien koko.** pk4:n kokoraja (240 000 tavua, karsintajärjestys ajoviivat → ajokerroiksi → toimenpiteet tiiviiksi → seuranta → koko Suomen kausi) on jo rakenna.py:ssä ja toimii jokaisessa ajossa, myös uusinnoissa. Lisäkarsintaa ei tarvittu.
+
+   | Yö | Vajaa (keskiyöhön) | Koko yö | Karsittu koko yöstä |
+   |---|---|---|---|
+   | 10.12. | 159 881 t | 230 017 t | ajoviivat, ajokerroiksi |
+   | 11.12. | 180 650 t | 236 343 t | edellisten lisäksi toimenpiteet tiiviiksi, seurannan jälkitarkistus ja tienpintaosuma |
+   | 12.12. | 138 742 t | 203 822 t | – |
+   | 13.12. | 212 122 t | 234 614 t | ajoviivat, ajokerroiksi, toimenpiteet tiiviiksi |
+
+   - Kaikki ovat alle 240 000 tavun, joten ne mahtuvat sivun tietokannan 256 KiB:n rajaan (262 144 t).
+   - Kuvat ovat omissa dokumenteissaan (116–133 kt).
+   - 11.12. ei siksi näytä Seuranta-osan jälkitarkistusta eikä tienpintaosumaa.
+2. **Ohitus vain valmiista paketista.** Ajo ilman päivämäärää ohittaa yön vain, jos olemassa olevassa paketissa on aamuvertailu (eval ei null) ja se on tehty yön päätyttyä (seuraavana aamuna klo 08 jälkeen Suomen aikaa). Muuten paketti tehdään uudelleen.
+   - Kokeiltu repon paketeilla:
+     - uusitut 10.–13.12. → ohitus;
+     - samojen öiden vajaat versiot → uudelleen;
+     - puuttuva paketti → uudelleen.
+   - Repon 41 yöstä 40 on valmiita. 1.12. on tehty 2.12. klo 05.02 ilman aamuvertailua. Ajastettu ajo katsoo vain viimeisintä päättynyttä yötä, joten 1.12. ei uusiudu itsestään; sen voi tehdä käsin (yo=2026-12-01).
+
 **Palautus**
 - Revertoi kirja.yml-muutos: `YO=$(TZ=Europe/Helsinki date -d yesterday +%F)`.
+- Ohitusehto (15.12.): palauta rivi `if [ -z "$IN_YO" ] && [ -f "data/kirja/yo-$YO.json" ]; then echo "skip=1" …; fi`.
 - Uusitut paketit voivat jäädä, koska ne ovat täydellisempiä kuin vanhat. Vanhat vajaat versiot ovat git-historiassa.
 
 ## 10.12.2026: Muutospilleri vertaa samoja tunteja (mk1b)

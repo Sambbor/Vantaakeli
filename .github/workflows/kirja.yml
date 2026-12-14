@@ -38,7 +38,20 @@ jobs:
           D1=$(date -d "$YO +1 day" +%F)
           echo "yo=$YO" >> $GITHUB_OUTPUT; echo "d1=$D1" >> $GITHUB_OUTPUT
           # ajastettu tai ajastimen käynnistämä ajo (ei päivämäärää) ohittaa valmiin yön; käsin annettu päivämäärä tekee paketin aina uudelleen
-          if [ -z "$IN_YO" ] && [ -f "data/kirja/yo-$YO.json" ]; then echo "skip=1" >> $GITHUB_OUTPUT; echo "Paketti $YO on jo tehty."; fi
+          # pk5 (15.12.2026): ohitetaan vain valmis paketti: eval ei null ja tehty yön päätyttyä (seuraavana aamuna klo 08 Suomen aikaa).
+          # Kesken yön tehty tai aamuvertailua vailla oleva paketti tehdään uudelleen.
+          if [ -z "$IN_YO" ] && [ -f "data/kirja/yo-$YO.json" ]; then
+            END=$(TZ=Europe/Helsinki date -d "$D1 08:00" +%s)
+            if python3 - "data/kirja/yo-$YO.json" "$END" <<'PY'
+          import json, sys, datetime
+          d = json.load(open(sys.argv[1])); b = d.get('built') or ''
+          try: t = datetime.datetime.fromisoformat(b.replace('Z', '+00:00')).timestamp()
+          except Exception: t = 0
+          sys.exit(0 if d.get('eval') is not None and t >= int(sys.argv[2]) else 1)
+          PY
+            then echo "skip=1" >> $GITHUB_OUTPUT; echo "Paketti $YO on jo tehty."
+            else echo "Paketti $YO on keskeneräinen (eval puuttuu tai tehty ennen yön päättymistä klo 08) → tehdään uudelleen."; fi
+          fi
       - name: Hae koodi (yksityinen säilö)
         if: steps.yo.outputs.skip != '1'
         uses: actions/checkout@v5
