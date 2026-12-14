@@ -32,7 +32,9 @@ jobs:
           # kt4: syöte ympäristömuuttujana ja tarkistettuna (vain VVVV-KK-PP), ei suoraan komentoriville
           YO="$IN_YO"
           if [ -n "$YO" ] && ! [[ "$YO" =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]]; then echo "::error::Yö muodossa VVVV-KK-PP"; exit 1; fi
-          [ -n "$YO" ] || YO=$(TZ=Europe/Helsinki date -d yesterday +%F)
+          # pk5 (14.12.2026): ilman päivämäärää vain päättynyt yö. Yö YO päättyy seuraavana aamuna klo 08.17 (Suomen aikaa), joten
+          # YO = (nyt Helsinki − 8 h 17 min) − 1 vrk. GitHubin myöhästynyt cron-ajo keskellä yötä osuu silloin valmiiseen yöhön ja ohittaa.
+          [ -n "$YO" ] || { D0=$(TZ=Europe/Helsinki date -d "@$(( $(date +%s) - 8*3600 - 17*60 ))" +%F); YO=$(date -d "$D0 -1 day" +%F); }
           D1=$(date -d "$YO +1 day" +%F)
           echo "yo=$YO" >> $GITHUB_OUTPUT; echo "d1=$D1" >> $GITHUB_OUTPUT
           # ajastettu tai ajastimen käynnistämä ajo (ei päivämäärää) ohittaa valmiin yön; käsin annettu päivämäärä tekee paketin aina uudelleen
