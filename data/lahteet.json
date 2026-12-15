@@ -1,10 +1,10 @@
 {
- "t": "2026-12-15T20:20:18.014Z",
+ "t": "2026-12-15T20:50:50.495Z",
  "src": {
   "stations": {
    "name": "Asemat",
    "status": "ok",
-   "detail": "12/12 kunnossa · 3 min",
+   "detail": "12/12 kunnossa · 1 min",
    "title": "Kaikki käytössä olevat asemat antavat tuoretta tienpintatietoa"
   },
   "kentat": {
@@ -34,7 +34,7 @@
   "fmi": {
    "name": "FMI-ennuste",
    "status": "ok",
-   "detail": "haettu 22.20",
+   "detail": "haettu 22.50",
    "title": "Ilmatieteen laitoksen pisteennuste · haetaan 30 min välein"
   },
   "models": {
@@ -46,31 +46,31 @@
   "works": {
    "name": "Toteumat",
    "status": "ok",
-   "detail": "15659 kpl · viim. 22.17",
+   "detail": "18051 kpl · viim. 22.48",
    "title": "Harja-toteumat, talvihoidon tehtävät"
   },
   "tm": {
    "name": "Oma tienpintamalli",
    "status": "ok",
-   "detail": "päivitetty 8 min sitten · 10/12 asemaa",
+   "detail": "päivitetty 9 min sitten · 10/12 asemaa",
    "title": "Tiesää-arkiston oma tienpintamalli (tm/latest.json), päivittyy 30 min välein; yli 75 min vanhana sivu käyttää varaketjua"
   },
   "radar": {
    "name": "Sadetutka",
    "status": "ok",
-   "detail": "22.10 · 10 min",
+   "detail": "22.40 · 11 min",
    "title": "Viimeisin tutkakuva; sadetyyppi analysoitu teiden kohdalta"
   },
   "keruu": {
    "name": "Keruu",
    "status": "ok",
-   "detail": "0 min sitten",
-   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin ti 15.12. klo 22.20."
+   "detail": "1 min sitten",
+   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin ti 15.12. klo 22.50."
   },
   "traffic": {
    "name": "Tiedotteet",
    "status": "ok",
-   "detail": "3 voimassa"
+   "detail": "1 voimassa"
   }
  }
 }
