@@ -2,6 +2,37 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 18.12.2026: Päivystyskirjan aamuvienti tarkistaa kaikki kolme osaa (pk6)
+Coworkin havainto 18.12. Ei sääntömuutoksia.
+
+**Syy**
+- 18.12. tietokannassa oli yöltä 14.12. yhteenveto (yht), mutta yön paketti (yot) ja kuvat puuttuivat, joten sivu jäi tilaan "Ladataan yötä…".
+- Yön 15.12. paketti oli klo 08.27 tehty versio ilman aamuvertailua (eval null). Repossa oli jo klo 08.57 uusittu versio, jossa aamuvertailu on.
+- Sama vika oli jo 8.–13.12. Ajastettu aamuajo näkyi onnistuneena, koska se tarkisti lopuksi vain yhteenvedon.
+- Cowork vei 14.12. ja 15.12. repon paketeista 18.12. klo 19.04.
+
+**Mitä muuttui**
+1. **Aamuajon kehote** (kirja/aamuajo.md, Päivystyskirjan Ohje-välilehti):
+   - Jos paketista puuttuu aamuvertailu, odotetaan 10 min ja kloonataan uudelleen, enintään 3 kertaa. Jos se puuttuu yhä, paketti viedään silti ja viestiin tulee rivi "Aamuvertailu puuttuu yön YO paketista."
+   - Lopuksi tarkistetaan kaikki kolme dokumenttia: yot, kuvat ja yht. Puuttuva yot tai kuvat viedään kerran uudelleen omalla kirjoituksellaan. Jos se puuttuu yhä, viestiin tulee rivi "Viemättä: …" ja syy.
+   - Pakettikoko päivitetty: yö 200–240 kt, kuvat noin 110–135 kt.
+2. **Päivystyskirja-sivu:**
+   - Jos yön yhteenveto on mutta paketti puuttuu, aamunäkymä ja Seuranta näyttävät "Yön paketti puuttuu – aja aamuajo uudelleen.", eivätkä jää tilaan "Ladataan yötä…".
+   - Jos paketin haku epäonnistuu, sivu kertoo sen ja pyytää päivittämään.
+
+Cowork päivittää ajastetun tehtävän uuteen kehotteeseen. Se on sivun Ohje-välilehdellä, kun sivu on julkaistu.
+
+**Testit**
+- Sivu selaimessa tietokantatyngällä:
+  - yht on ja yot puuttuu → "Yön paketti puuttuu – aja aamuajo uudelleen.";
+  - haku epäonnistuu → "Yön paketin haku epäonnistui.";
+  - oikea paketti (13.12.) → normaali aamunäkymä;
+  - ei sivuvirheitä.
+
+**Palautus**
+- Revertoi pk6 Vantaakeli-laskennassa ja julkaise Päivystyskirja uudelleen (kirja/julkaise.py).
+- Palauta Coworkin ajastettuun tehtävään edellinen kehote.
+
 ## 14.12.2026: Päivystyskirjan yöpaketti vasta yön päätyttyä (pk5)
 Coworkin havainto 14.12. Ei sääntömuutoksia.
 
