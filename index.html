@@ -589,7 +589,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
   </section>
 
   <section id="stmg" class="hide-wall" data-tab="asemat">
-    <div class="sec-h"><h2>Asemakohtainen meteogrammi</h2><span class="note">Mittaukset 24 h ← nyt → sääennuste 48 h aseman kohdalle (FMI) · tienpinnan ennuste 12 h: lähimmän tiekohdan Digitraffic-ennuste kiinnitettynä aseman mittaukseen ja opitulla korjauksella (sama kuin liukkausindeksissä), sen jälkeen arvio malleista 48 h asti · RoadSurf: FMI:n tienpintamalli aseman mittauksista ja MEPS-ennusteesta (koekäytössä) · raita: mitattu keli ja liukkausindeksi</span></div>
+    <div class="sec-h"><h2>Asemakohtainen meteogrammi</h2><span class="note">Mittaukset 24 h ← nyt → sääennuste 48 h aseman kohdalle (FMI) · tienpinnan ennuste 12 h: lähimmän tiekohdan Digitraffic-ennuste kiinnitettynä aseman mittaukseen ja opitulla korjauksella (sama kuin liukkausindeksissä), sen jälkeen arvio malleista 48 h asti · raita: mitattu keli ja liukkausindeksi</span></div>
     <div class="panel mg">
       <div class="mg-bar"><label for="mg-st" class="lg">Asema</label><select id="mg-st"></select><span class="muted" id="mg-info"></span></div>
       <div class="mg-now" id="mg-now"></div>
@@ -599,7 +599,6 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
         <span><i style="background:var(--road);height:4px"></i>Tienpinta</span>
         <span><i style="background:var(--road);height:0;border-top:3px dashed var(--road)"></i>Tienpinnan ennuste 12 h (opittu korjaus mukana) · <b style="color:var(--road)">○</b> Digitrafficin raaka ennuste</span>
         <span><i style="background:var(--road);opacity:.35;height:8px"></i>≈ Tienpinnan arvio 48 h (mallien haarukka)</span>
-        <span><i style="background:var(--level);height:3px"></i>RoadSurf-tienpintamalli (koekäyttö) · <b style="color:var(--bad)">▲</b> kuuraa / jäätä / lunta ennusteessa</span>
         <span><i style="background:linear-gradient(90deg,var(--s0),var(--s1),var(--s2),var(--s3));height:8px"></i>Raita: mitattu keli · liukkausindeksi</span>
         <span><i style="background:var(--cold)"></i>Ilma</span>
         <span><i style="background:var(--dew)"></i>Kastepiste</span>
@@ -688,7 +687,7 @@ const URAKAT = {
       ['Pakila',24.94,60.245],['Keimola',24.86,60.335],['Länsisalmi',25.16,60.28],['Jakomäki',25.08,60.26],['Hämeenkylä',24.87,60.25],
       ['Konala',24.84,60.235],['Hyrylä',25.03,60.40],['Kuninkaanmäki',25.09,60.30]],
     areaRe:/uusimaa|vantaa|helsinki|espoo|kerava|sipoo|tuusula|pääkaupunkiseu|nyland/i,
-    saltForm:'https://github.com/Sambbor/Vantaakeli/actions/workflows/suola.yml', data:'data/', key:'vantaa-keli', roadsurf:true, sivupaatos:true},
+    saltForm:'https://github.com/Sambbor/Vantaakeli/actions/workflows/suola.yml', data:'data/', key:'vantaa-keli', tm:true, sivupaatos:true},
   salo: {id:'salo', name:'Salo', gen:'Salon', ade:'Salossa', code:333,
     bbox:{xMin:22.75, yMin:60.05, xMax:23.85, yMax:60.62}, fcBbox:'xMin=22.8&yMin=60.08&xMax=23.82&yMax=60.6',
     fcSections:['00001_022_000_0'], fineRoads:[1,52,110,183,186,224],
@@ -954,17 +953,6 @@ async function fmiAt(lat, lon){
     if(!byT.has(t)) byT.set(t, {t}); byT.get(t)[k] = v; }
   return [...byT.values()].sort((a,b)=>a.t<b.t?-1:1);
 }
-async function loadRs(){
-  if(!U.roadsurf) return null;
-  if(mg.rs && Date.now() - mg.rsT < 10*60e3) return mg.rs;
-  mg.rs = await fetch(U.data+'roadsurf.json?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null); mg.rsT = Date.now();
-  return mg.rs;
-}
-function rsSeries(st){
-  const d = mg.rs && mg.rs.st && mg.rs.st[String(st.id)]; if(!d || !d.h || !d.f0) return null;
-  const f0 = new Date(d.f0).getTime(); if(Date.now() - f0 > 4*36e5) return null;
-  return {f0, run: mg.rs.t, pts: d.h.map((v,i)=>({t: f0 + i*36e5, tr: v[0], w: v[1], ice: v[2], snow: v[3], dep: v[4]}))};
-}
 async function ensureMg(){
   if(!$('#mg-st').options.length || !mgStations().some(s=>String(s.id)===String(mg.id))) fillMgSelect();
   const st = state.stations.find(s=>String(s.id)===String(mg.id)); if(!st) return;
@@ -975,7 +963,7 @@ async function ensureMg(){
   const q = '?from='+isoZ(Date.now()-24*36e5)+'&to='+isoZ(Date.now());
   const [h, f] = await Promise.all([
     getJSON(DT+'/api/weather/v1/stations/'+st.id+'/data/history'+q).catch(e=>({err:e.message})),
-    fmiAt(st.lat, st.lon).catch(e=>({err:e.message})), loadRs()]);
+    fmiAt(st.lat, st.lon).catch(e=>({err:e.message}))]);
   const series = {};
   const list = h && !h.err ? (Array.isArray(h) ? h : (h.values||[])) : [];
   for(const v of list){ const name = SENSOR_NAME[v.sensorId ?? v.id]; if(!name) continue; const val = v.sensorValue ?? v.value, tt = new Date(v.measuredTime).getTime();
@@ -1028,7 +1016,7 @@ function renderMg(){
         return '<div class="mg-cam"><span>Kamera'+(nc.d > 150 ? ' '+(nc.d/1000).toFixed(1).replace('.',',')+' km' : '')+'</span>'
           + '<button type="button" data-cam="'+esc(nc.c.id)+'" data-preset="'+esc(nc.p.id)+'" title="'+esc(nc.c.name+' – '+(nc.p.name||'')+(mt?' · '+fmtT(mt):''))+' – suurenna" aria-label="Kamerakuva: '+esc(nc.c.name)+'">'
           + '<img loading="lazy" alt="" src="'+esc(nc.p.url+'?thumbnail=true&t='+encodeURIComponent(mt||Date.now()))+'"></button></div>'; })();
-  $('#mg-info').textContent = (st.measured ? 'mitattu '+fmtT(st.measured) : '') + (seg ? ' · tieennuste: '+segLabel(seg)+(segD>150?' ('+(segD/1000).toFixed(1).replace('.',',')+' km)':'') : ' · ei tieennustetta lähellä') + (rsSeries(st) ? ' · RoadSurf-ajo '+fmtT(rsSeries(st).f0) : '') + (c.err.length ? ' · puuttuu: '+c.err.join(', ') : '');
+  $('#mg-info').textContent = (st.measured ? 'mitattu '+fmtT(st.measured) : '') + (seg ? ' · tieennuste: '+segLabel(seg)+(segD>150?' ('+(segD/1000).toFixed(1).replace('.',',')+' km)':'') : ' · ei tieennustetta lähellä') + (c.err.length ? ' · puuttuu: '+c.err.join(', ') : '');
   try{ renderMgTable(st); }catch(e){ console.warn('mt1', e); }
   const W = Math.max(340, Math.round($('#mg-wrap').clientWidth - 8) || 900), narrow = W < 640;
   const L = 34, R = 30, stripH = 52, BAND = 16, bandY = stripH + 4, T = bandY + BAND + 8, ih = narrow ? 190 : 230, gap = 16, bh = 70, B = 34;
@@ -1037,8 +1025,7 @@ function renderMg(){
   const x = t => L + iw*(t - t0)/(t1 - t0);
   const clip = a => (a||[]).filter(p=>p[0]>=t0 && p[0]<=now+60e3);
   const RF = mgRoadFc(st, c.fc, rfc, rBase, rNow), est = RF.est;
-  const rsS = rsSeries(st), rsP = rsS ? rsS.pts.filter(p=>p.t <= t1) : [];
-  const temps = [].concat(rsP.map(p=>p.tr), est.flatMap(e=>[e.lo, e.hi]), RF.line.map(p=>p[1]), clip(road).map(p=>p[1]), clip(air).map(p=>p[1]), clip(dew).map(p=>p[1]), fc.flatMap(r=>[r.Temperature, r.DewPoint]), rfc.map(r=>r.v), clip(frz).map(p=>p[1]).filter(v=>v<-0.05)).filter(v=>v!=null && isFinite(v));
+  const temps = [].concat(est.flatMap(e=>[e.lo, e.hi]), RF.line.map(p=>p[1]), clip(road).map(p=>p[1]), clip(air).map(p=>p[1]), clip(dew).map(p=>p[1]), fc.flatMap(r=>[r.Temperature, r.DewPoint]), rfc.map(r=>r.v), clip(frz).map(p=>p[1]).filter(v=>v<-0.05)).filter(v=>v!=null && isFinite(v));
   let lo = Math.floor(Math.min(...temps, 0) - 1), hi = Math.ceil(Math.max(...temps, 2) + 1);
   const step = (hi-lo) > 24 ? 6 : (hi-lo) > 12 ? 4 : 2; lo = Math.floor(lo/step)*step; hi = Math.ceil(hi/step)*step;
   const y = v => T + ih*(hi - Math.max(lo, Math.min(hi, v)))/(hi - lo);
@@ -1092,12 +1079,6 @@ function renderMg(){
     s += line(est.map(e=>[e.t, e.med]), 'var(--road)', 2, '2 4');
     const e = est[est.length-1]; s += '<text x="'+Math.min(W-R-30, x(e.t)-4).toFixed(1)+'" y="'+(y(e.med)-6).toFixed(1)+'" text-anchor="end" style="fill:var(--ink)">≈ tie '+n0(e.med)+'°</text>';
   }
-  if(rsP.length > 1){
-    s += line(rsP.map(p=>[p.t, p.tr]), 'var(--level)', 2.2);
-    rsP.forEach(p=>{ const k = p.ice + p.dep + p.snow; if(k < 0.02 || p.t < now - 36e5 || (narrow && hourOf(p.t) % 3)) return;
-      s += '<path d="M'+x(p.t).toFixed(1)+' '+(y(p.tr)-7).toFixed(1)+' l4 7 l-8 0 Z" fill="var(--bad)" stroke="var(--panel)" stroke-width=".8"><title>RoadSurf '+fmtT(p.t)+': '+[p.dep>=0.02?'kuuraa '+n2(p.dep)+' mm':'', p.ice>=0.02?'jäätä '+n2(p.ice)+' mm':'', p.snow>=0.02?'lunta '+n2(p.snow)+' mm':''].filter(Boolean).join(', ')+'</title></path>'; });
-    const e = rsP[rsP.length-1]; s += '<text x="'+Math.min(W-R-2, x(e.t)-2).toFixed(1)+'" y="'+(y(e.tr)+14).toFixed(1)+'" text-anchor="end" style="fill:var(--level);font-weight:600">RoadSurf '+n0(e.tr)+'°</text>';
-  }
   if(!fzOn && fz.length) s += '<text x="'+(L+6)+'" y="'+(T+14)+'">jäätymispiste 0 °C – ei suolaa tiellä</text>';
   const wv = clip(water), sv_ = clip(snow), iv = clip(ice);
   const pmax = Math.max(1, Math.ceil(Math.max(0, ...wv.map(p=>p[1]), ...sv_.map(p=>p[1]), ...iv.map(p=>p[1]), ...fc.map(r=>r.Precipitation1h||0))));
@@ -1132,9 +1113,7 @@ function renderMg(){
       const rv = mgAt(RF.line, t);
       let ee = null; if(rv == null && est.length){ for(const e of est) if(!ee || Math.abs(e.t-t) < Math.abs(ee.t-t)) ee = e; if(ee && Math.abs(ee.t-t) > 90*60e3) ee = null; }
       let sr = null; for(const r of slipRows) if(t >= r.t && t < r.t + 36e5) sr = r;
-      let rp = null; for(const p of rsP) if(!rp || Math.abs(p.t-t) < Math.abs(rp.t-t)) rp = p; if(rp && Math.abs(rp.t-t) > 40*60e3) rp = null;
       h = '<b>'+esc(fmtDT(d ? d.t : t))+' · ennuste</b>' + (rv!=null ? '<br><b>Tie '+n1(rv)+' °C</b>' : ee ? '<br><b>Tie ≈ '+n1(ee.med)+' °C</b> (arvio '+ee.n+' mallista: '+n1(ee.lo)+' … '+n1(ee.hi)+')' : '')
-        + (rp ? '<br><span style="color:var(--level)">RoadSurf: tie '+n1(rp.tr)+' °C'+(rp.dep>=0.01?' · kuuraa '+n2(rp.dep):'')+(rp.ice>=0.01?' · jäätä '+n2(rp.ice):'')+(rp.snow>=0.01?' · lunta '+n2(rp.snow):'')+(rp.w>=0.01?' · vettä '+n2(rp.w):'')+(rp.dep>=0.01||rp.ice>=0.01||rp.snow>=0.01||rp.w>=0.01?' mm':'')+'</span>' : '')
         + (sr && sr.idx != null ? '<br>Liukkausindeksi <b>'+sr.idx+'</b>'+(sr.why ? ' – '+esc(sr.why) : '') : '')
         + (d ? '<br>Ilma '+n1(d.Temperature)+' · kastep. '+n1(d.DewPoint)+' °C<br>'+esc(SYM3[Math.round(d.WeatherSymbol3)]||'')+' · pilvisyys '+n0(d.TotalCloudCover)+' %<br>Sade '+n1(d.Precipitation1h)+' mm · tuuli '+n0(d.WindSpeedMS)+' ('+n0(d.HourlyMaximumGust)+') m/s' : ''); }
     tip.hidden = false; tip.innerHTML = h;
@@ -1177,7 +1156,6 @@ function stationSlipSeries(st){
 }
 function modelAgreement(r){ return r.models || []; }
 function slipWhy(st, c){ const p = pohSlip(st); if(!p) return ''; const i = p.rows.findIndex(x=>x.t === c.t); return i >= 0 ? p.whyHtml[i] : ''; }
-function slipSegRisk(){ return ((POH && POH.segRisk) || []).map(o=>({g: segsWithFc().find(g=>g.id === o.g), t:o.t, p:o.p, why:o.why})).filter(o=>o.g); }
 function mgRoadFc(st){ const p = POH && POH.mg && POH.mg[st.id]; return p ? {line:p.line.filter(q=>q[1] != null), est:p.est} : {line:[], est:[]}; }
 const mgt = {sel:null, full:false};
 function renderMgTable(st){
@@ -1240,9 +1218,7 @@ function renderSlip(){
   el.innerHTML = h;
   state.slipList = list;
   const firsts = list.map(r=>{ const i = r.rows.findIndex(c=>(c.idx||0) >= 50); return i < 0 ? null : {r, c:r.rows[i], ag:agreeAt(r, i)}; }).filter(Boolean).sort((a,b)=>a.c.t-b.c.t);
-  const segRisk = U.stSegs ? [] : slipSegRisk(list);
-  $('#slip-first').innerHTML = '<h3>Ensimmäiset riskit</h3>' + (firsts.length ? '<ul>'+firsts.slice(0,8).map(o=>'<li><b>'+(o.c.lead<1?'nyt':'klo '+String(hourOf(o.c.t)).padStart(2,'0'))+'</b> '+esc(o.r.st.name)+' – '+esc(o.c.why)+' ('+o.c.idx+')'+(o.ag.n >= 2 ? ' · <span'+(o.ag.k*2 <= o.ag.n ? ' class="muted"' : '')+'>mallit '+o.ag.k+'/'+o.ag.n+'</span>' : '')+(o.c.ext?' <span class="muted">suuntaa-antava</span>':'')+'</li>').join('')+'</ul>' : '<p class="muted">Yhdelläkään asemalla indeksi ei nouse 50:een seuraavan vuorokauden aikana.</p>')
-    + (segRisk.length ? '<h3 style="margin-top:10px">Tiekohdat 12 h (tiesääennuste + lähimmän aseman kosteus ja suola)</h3><ul>'+[...new Set(segRisk.map(o=>'<li><b>klo '+String(hourOf(o.t)).padStart(2,'0')+'</b> '+esc(segLabel(o.g))+' – '+esc(o.why)+' ('+Math.round(o.p*100)+')</li>'))].slice(0,8).join('')+'</ul>' : '');
+  $('#slip-first').innerHTML = '<h3>Ensimmäiset riskit</h3>' + (firsts.length ? '<ul>'+firsts.slice(0,8).map(o=>'<li><b>'+(o.c.lead<1?'nyt':'klo '+String(hourOf(o.c.t)).padStart(2,'0'))+'</b> '+esc(o.r.st.name)+' – '+esc(o.c.why)+' ('+o.c.idx+')'+(o.ag.n >= 2 ? ' · <span'+(o.ag.k*2 <= o.ag.n ? ' class="muted"' : '')+'>mallit '+o.ag.k+'/'+o.ag.n+'</span>' : '')+(o.c.ext?' <span class="muted">suuntaa-antava</span>':'')+'</li>').join('')+'</ul>' : '<p class="muted">Yhdelläkään asemalla indeksi ei nouse 50:een seuraavan vuorokauden aikana.</p>');
   const nb = slip.learn ? Object.entries(slip.learn.bias).filter(([id])=>!U.learnData || state.stations.some(s=>String(s.id) === id)).map(([, b])=>b).filter(b=>(b.night&&b.night.n>=12)||(b.day&&b.day.n>=12)).length : 0;
   $('#slip-learn-note').textContent = nb ? 'Opittu tienpintakorjaus käytössä '+nb+' asemalla' : 'Opittua korjausta ei vielä käytössä';
   const top = Math.max(-1, ...list.map(maxOf)); tabDot('liukkaus', top >= 80 ? 'bad' : top >= 50 ? 'warn' : null);
@@ -1254,7 +1230,7 @@ $('#slip-grid').addEventListener('click', e=>{ const o = e.target.closest('.mg-o
 
 const TM_LATEST_URL = 'https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/tm/latest.json';
 async function loadTm(){
-  if(!U.roadsurf && !U.tm){ slip.tm = null; return; }
+  if(!U.tm){ slip.tm = null; return; }
   if(slip.tmT && Date.now() - slip.tmT < 5*60e3) return; slip.tmT = Date.now();
   const old = slip.tm && slip.tm.updated;
   slip.tm = await fetch(TM_LATEST_URL+'?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
@@ -1270,9 +1246,8 @@ async function loadObsData(){
     slip.learn = L; slip.data = true; slip.dataErr = null;
   }catch(e){ slip.learn = null; slip.data = null; slip.dataErr = e.message; }
   slip.sc = await fetch(U.data+'scorecard.json?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  slip.rsv = !U.roadsurf ? null : await fetch(U.data+'roadsurf-verif.json?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
   slip.retro = await fetch(RETRO_URL+'?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  renderSlipModel(); renderSlip(); renderScorecard(); renderRsVerif(); renderRetro();
+  renderSlipModel(); renderSlip(); renderScorecard(); renderRetro();
 }
 const RETRO_URL = 'https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/retro/summary.json';
 function renderRetro(){
@@ -1303,36 +1278,6 @@ function renderRetro(){
   }
   h += '<p class="muted">Liukas havainto ja indeksi samoilla säännöillä kuin sivulla. Koko raportti maakunnittain: Tiesaa-arkisto, retro/raportti.md.</p>';
   el.innerHTML = h;
-}
-function renderRsVerif(){
-  const el = $('#rsv-body'); if(!el) return;
-  const V = slip.rsv, SRC = [['rs','RoadSurf'],['dt','Digitraffic'],['rule','Sääntö']];
-  const n6 = V && V.leads && V.leads['6'] && V.leads['6'].all ? V.leads['6'].all.n : 0;
-  if(!V || !n6){ el.innerHTML = '<p class="muted">Vertailu alkaa, kun RoadSurf-ajojen kohdehetket ovat ohi ja asema on mitannut tienpinnan (ensimmäiset 6 h tulokset noin 6 h ensimmäisen ajon jälkeen).'+(V ? ' Ajoja talletettu '+V.runs+'.' : '')+'</p>'; return; }
-  const sgn = v => (v>0?'+':'')+n1(v);
-  const cells = d => { if(!d || !d.n) return SRC.map(()=>'<td class="num">–</td>').join('');
-    const best = Math.min(...SRC.map(([k])=>d[k] ? d[k][1] : 1e9));
-    return SRC.map(([k])=>{ const x = d[k]; if(!x) return '<td class="num">–</td>'; const b = x[1] <= best + 0.005;
-      return '<td class="num">'+(b?'<b>':'')+n1(x[1])+' °C'+(b?'</b>':'')+' <small class="muted">('+sgn(x[0])+')</small></td>'; }).join(''); };
-  const head = first => '<thead><tr><th>'+first+'</th>'+SRC.map(([,n])=>'<th>'+n+'</th>').join('')+'<th>Pareja</th></tr></thead>';
-  let h = '<p>Jakso '+fmtDT(V.from)+' – '+fmtDT(V.to)+' · '+V.runs+' asema-ajoa. Kaikkia kolmea verrataan samoihin hetkiin ja asemiin.</p>';
-  h += '<div class="scroll"><table>'+head('Ennustepituus')+'<tbody>'+['2','6','12'].map(L=>{ const d = V.leads[L].all; return '<tr><td class="name">'+L+' h</td>'+cells(d)+'<td class="num">'+(d?d.n:0)+'</td></tr>'; }).join('')+'</tbody></table></div>';
-  const G = [['night','Yö (klo 18–08)'],['day','Päivä'],['cold','Kylmä tie (mitattu ≤ +3 °C)']];
-  h += '<h3 style="margin:14px 0 4px;font-size:17px">6 h ennuste tilanteittain</h3><div class="scroll"><table>'+head('Tilanne')+'<tbody>'+G.map(([g,n])=>{ const d = V.leads['6'][g]; return '<tr><td class="name">'+n+'</td>'+cells(d)+'<td class="num">'+(d?d.n:0)+'</td></tr>'; }).join('')+'</tbody></table></div>';
-  const cold = V.leads['6'].cold;
-  if(!cold || cold.n < 30) h += '<p class="muted">Kylmän tien tilanteita on vielä vähän ('+(cold?cold.n:0)+'). Ratkaiseva vertailu tulee selkeistä pakkasöistä, joissa tie jäähtyy säteilemällä – siinä RoadSurfin energiataseen pitäisi olla vahvimmillaan.</p>';
-  const E = V.ev || {}, ln = (n, e) => { if(!e) return ''; const pod = e.hit+e.miss ? Math.round(e.hit/(e.hit+e.miss)*100)+' %' : '–', far = e.hit+e.fa ? Math.round(e.fa/(e.hit+e.fa)*100)+' %' : '–';
-    return '<tr><td class="name">'+n+'</td><td class="num">'+e.hit+'</td><td class="num">'+e.miss+'</td><td class="num">'+e.fa+'</td><td class="num">'+e.cn+'</td><td class="num">'+pod+'</td><td class="num">'+far+'</td></tr>'; };
-  h += '<h3 style="margin:14px 0 4px;font-size:17px">Liukkaus seuraavan 12 h aikana</h3><div class="scroll"><table><thead><tr><th>Hälytys</th><th>Osui</th><th>Ohi</th><th>Turha</th><th>Oikein ei</th><th>Havaitsi</th><th>Turhien osuus</th></tr></thead><tbody>'
-    + ln('RoadSurf: kuuraa, jäätä tai lunta ≥ 0,02 mm', E.rs) + ln('Sivun liukkausindeksi ≥ 50', E.idx) + ln('RoadSurf kuura → asema mittasi kuuraa (keli 5)', V.frost)
-    + (E.rsidx && (E.rsidx.hit+E.rsidx.miss+E.rsidx.fa+E.rsidx.cn) ? ln('Varjoindeksi (RoadSurfin tienpinta ja varastot) ≥ 50', E.rsidx) + ln('… sivun indeksi samoilla hetkillä', E.idx_s) : '')
-    + '</tbody></table></div><p class="muted">Liukas = asema mittasi kuuraa, lunta, jäätä tai sohjoa (keli) tai jäätä tiellä, kun tie ≤ +1 °C. Lämpimällä kelillä kaikki ovat "oikein ei" – luvut alkavat kertoa jotain vasta pakkasilla.</p>';
-  const st = Object.entries(V.st||{});
-  if(st.length) h += '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Asemittain (6 h)</summary><div class="scroll"><table>'+head('Asema')+'<tbody>'
-    + st.map(([id,d])=>'<tr><td class="name">'+esc(d.name||id)+'</td>'+cells(d)+'<td class="num">'+d.n+'</td></tr>').join('')+'</tbody></table></div></details>';
-  if((V.weeks||[]).length) h += '<details style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">Viikoittain (6 h)</summary><div class="scroll"><table>'+head('Viikko')+'<tbody>'
-    + V.weeks.slice().reverse().map(d=>'<tr><td class="name">vko '+Number(d.w.split('-W')[1])+'</td>'+cells(d)+'<td class="num">'+d.n+'</td></tr>').join('')+'</tbody></table></div></details>';
-  el.innerHTML = h + '<p class="muted" style="margin-top:8px">Luku = keskimääräinen virhe mitattuun tienpintaan, lihavoitu paras; suluissa harha (+ = ennuste liian lämmin, − = liian kylmä). Digitraffic = lähimmän tiekohdan tiesääennuste, sääntö = Ilmatieteen laitoksen ilman ennuste − 0,3 °C (selkeänä yönä − 1,5 °C). Päivitetty '+fmtDT(V.t)+'. Ei vaikuta liukkausindeksiin.</p>';
 }
 function renderScorecard(){
   const el = $('#sc-body'); if(!el) return;
@@ -1473,12 +1418,9 @@ function renderKomento(){
   const when = (by, t0) => !by ? '–' : new Date(by) - new Date(t0) < 45*60e3 ? 'heti' : 'ennen klo '+fmtT(by);
   let x = '<p style="margin:0 0 6px"><span class="pill '+lv[0]+'">'+lv[1]+'</span> <b>'+esc(C.headline)+'</b></p>'
     + '<p class="muted" style="margin:0 0 8px">'+(C === K.now ? 'Ehdotus nyt (päivittyy 30 min välein; tallennetaan vertailua varten klo 18 ja 22)' : 'Klo '+C.slot+' tallennettu ehdotus')+' · tarkastelu klo '+fmtT(C.to)+' asti · laskettu '+fmtT(C.t)+'</p>';
-  if(C.roads && C.roads.length) x += '<div class="scroll"><table><thead><tr><th>Tie</th><th>Ehdotus</th><th>Milloin</th><th>Syy</th><th>Tie silloin / min</th><th>RoadSurf</th><th>Asemat</th></tr></thead><tbody>'
+  if(C.roads && C.roads.length) x += '<div class="scroll"><table><thead><tr><th>Tie</th><th>Ehdotus</th><th>Milloin</th><th>Syy</th><th>Tie silloin / min</th><th>Asemat</th></tr></thead><tbody>'
     + C.roads.map(r=>'<tr><td class="name">'+roadName(r)+'</td><td>'+(r.level==='toimenpide' ? esc(r.action) : '<span class="muted">seuranta</span>')+'</td><td>'+(r.level==='toimenpide' ? when(r.by, C.t) : '–')+'</td><td>'+esc(r.why||'–')+(r.weak ? '<br><small class="muted">'+esc(r.weak)+'</small>' : '')+'</td>'
-      + '<td class="num">'+(r.trAt!=null ? n1(r.trAt)+' °C' : '–')+' / '+(r.trMin!=null ? (r.trMinExt ? '≈' : '')+n1(r.trMin)+' °C' : '–')+'</td><td>'+(r.rs ? esc(r.rs) : '–')+'</td><td><small>'+esc((r.stations||[]).join(', '))+'</small></td></tr>').join('') + '</tbody></table></div>';
-  const viSt = Object.values(C.stations||{}).filter(s=>s.vi !== undefined);
-  if(viSt.length){ const on = viSt.filter(s=>s.viBy).sort((a,b)=>new Date(a.viBy)-new Date(b.viBy));
-    x += '<p class="muted" style="margin:6px 0 0">Varjoindeksi (RoadSurfin tienpinta ja kuura/jää, vertailua varten): '+(on.length ? '≥ 50 '+on.length+' asemalla, aikaisin klo '+fmtT(on[0].viBy)+' ('+esc(on[0].name)+(on[0].viWhy ? ', '+esc(on[0].viWhy) : '')+')' : 'alle 50 kaikilla asemilla')+'</p>'; }
+      + '<td class="num">'+(r.trAt!=null ? n1(r.trAt)+' °C' : '–')+' / '+(r.trMin!=null ? (r.trMinExt ? '≈' : '')+n1(r.trMin)+' °C' : '–')+'</td><td><small>'+esc((r.stations||[]).join(', '))+'</small></td></tr>').join('') + '</tbody></table></div>';
   if(C.k2){ const lvTxt = v => !v ? '<span class="muted">ei tietoa</span>' : '<span class="pill '+(KLEVEL[v.level]||KLEVEL.ei)[0]+'">'+(KLEVEL[v.level]||KLEVEL.ei)[1]+'</span>'+(v.roads && v.roads.length ? ' <small>'+esc(v.roads.join(', '))+'</small>' : '');
     const why1 = Object.values(C.stations||{}).filter(s=>s.k2 && s.k2.p1Why).map(s=>esc(s.name.replace(/^Tie \d+,? ?/, ''))+': '+esc(s.k2.p1Why));
     x += '<p class="muted" style="margin:6px 0 0"><b>Säätökierroksen 2 varjot (v18, vertailua varten):</b><br>'
@@ -1494,13 +1436,11 @@ function renderKomento(){
       + (E.cntNeed ? '<p style="margin:0 0 6px">Olosuhde toteutui (mitattu liukas, kuurakertymä ≥ 4 °C·h, märkä tie pakkasella tai lumi/jää anturilla): <b>'+E.needStations+'/'+(E.stations||[]).length+'</b> asemalla'+(E.nearStations ? ' · lähellä rajaa '+E.nearStations : '')
         + ' · ehdotus: aiheellinen <b>'+E.cntNeed.aiheellinen+'</b>, ei tarvetta <b>'+E.cntNeed.turha+'</b>, ohi <b>'+E.cntNeed.ohi+'</b>, oikein ei '+E.cntNeed.oikein
         + (E.urakkaNeed ? ' · urakan suolaus: <span class="pill '+(E.urakkaNeed==='aiheellinen' ? 'p-ok' : 'p-warn')+'">'+esc(E.urakkaNeed)+'</span>' : '')
-        + (E.cntViNeed ? '<br><small class="muted">Varjoindeksi (RoadSurf) olosuhteen mukaan: aiheellinen '+E.cntViNeed.aiheellinen+', ei tarvetta '+E.cntViNeed.turha+', ohi '+E.cntViNeed.ohi+', oikein ei '+E.cntViNeed.oikein+'</small>' : '')+'</p>' : '')
++'</p>' : '')
       + (E.tosi ? '<p style="margin:0 0 6px">'+k2TosiTxt(E.tosi)+(E.k2 ? ' · '+k2ResTxt(E.k2) : '')+(E.urakkaTosi ? ' · urakka: <span class="pill '+(K2RES[E.urakkaTosi]||['p-na'])[0]+'">'+(K2RES[E.urakkaTosi]||['',E.urakkaTosi])[1]+'</span>' : '')+'</p>' : '')
-      + (E.cntVi ? '<p class="muted" style="margin:0 0 6px">Varjoindeksi (RoadSurf): osui '+(E.cntVi.osui||0)+', myöhässä '+(E.cntVi.myohassa||0)+', ohi '+(E.cntVi.ohi||0)+', turha '+(E.cntVi.turha||0)+', suolattiin '+(E.cntVi.suolattiin||0)+', oikein ei '+(E.cntVi.oikein||0)+' – sivun indeksi: osui '+(c.osui||0)+', myöhässä '+(c.myohassa||0)+', ohi '+(c.ohi||0)+', turha '+(c.turha||0)+'</p>' : '')
-      + '<details'+(innerWidth < 700 ? '' : ' open')+'><summary style="cursor:pointer;font-weight:600;margin:4px 0">Asemittain ('+(E.stations||[]).length+')</summary><div class="scroll"><table><thead><tr><th>Asema</th><th>Ehdotus</th><th>Liukasta mitattiin</th>'+(E.cntNeed ? '<th>Olosuhde toteutui</th>' : '')+'<th>Yön alin tie</th><th>Suolattu lähellä</th><th>Tulos</th>'+(E.cntVi ? '<th>Varjoindeksi</th>' : '')+'</tr></thead><tbody>'
+      + '<details'+(innerWidth < 700 ? '' : ' open')+'><summary style="cursor:pointer;font-weight:600;margin:4px 0">Asemittain ('+(E.stations||[]).length+')</summary><div class="scroll"><table><thead><tr><th>Asema</th><th>Ehdotus</th><th>Liukasta mitattiin</th>'+(E.cntNeed ? '<th>Olosuhde toteutui</th>' : '')+'<th>Yön alin tie</th><th>Suolattu lähellä</th><th>Tulos</th></tr></thead><tbody>'
       + (E.stations||[]).map(s=>{ const r = s.resNeed ? KNEED[s.resNeed] : KRES[s.res] || ['p-na', s.res]; return '<tr><td class="name">'+esc(s.name)+'</td><td>'+(s.level==='toimenpide' ? esc(s.action)+(s.by ? ' – ennen klo '+fmtT(s.by) : '') : esc((KLEVEL[s.level]||KLEVEL.ei)[1]))+(s.agree ? ' <small class="muted">'+esc(s.agree)+' mallia</small>' : '')+'</td>'
-        + '<td>'+(s.slipFirst ? 'klo '+fmtT(s.slipFirst)+(s.keli!=null && keliFi(s.keli, s.ksrc) ? ' ('+esc(keliFi(s.keli, s.ksrc))+')' : '') : 'ei')+'</td>'+(E.cntNeed ? '<td>'+needTxt(s)+'</td>' : '')+'<td class="num">'+(s.trMin!=null ? n1(s.trMin)+' °C' : '–')+'</td><td>'+(s.salted ? 'kyllä' : 'ei')+'</td><td><span class="pill '+r[0]+'">'+r[1]+'</span></td>'
-        + (E.cntVi ? '<td>'+(s.resVi ? '<span class="pill '+(KRES[s.resVi]||['p-na'])[0]+'">'+(KRES[s.resVi]||['',s.resVi])[1]+'</span>'+(s.vi!=null ? ' <small class="muted">'+s.vi+'</small>' : '') : '–')+'</td>' : '')+'</tr>'; }).join('') + '</tbody></table></div></details>';
+        + '<td>'+(s.slipFirst ? 'klo '+fmtT(s.slipFirst)+(s.keli!=null && keliFi(s.keli, s.ksrc) ? ' ('+esc(keliFi(s.keli, s.ksrc))+')' : '') : 'ei')+'</td>'+(E.cntNeed ? '<td>'+needTxt(s)+'</td>' : '')+'<td class="num">'+(s.trMin!=null ? n1(s.trMin)+' °C' : '–')+'</td><td>'+(s.salted ? 'kyllä' : 'ei')+'</td><td><span class="pill '+r[0]+'">'+r[1]+'</span></td>'+'</tr>'; }).join('') + '</tbody></table></div></details>';
   }
   const H = K.history || [];
   if(H.some(n=>n.k2)){ const tot = {}; for(const n of H) for(const [k, v] of Object.entries(n.k2||{})) if(v.res){ tot[k] = tot[k] || {}; tot[k][v.res] = (tot[k][v.res]||0) + 1; }
@@ -1532,7 +1472,7 @@ function renderKomento(){
     H.length ? 'kaikki yöt: samaa mieltä '+agreeN+'/'+H.length : ''].filter(Boolean).join(' · ');
   x = x.slice(0, cut) + '<details class="kmore"'+(komOpen ? ' open' : '')+'><summary>Näytä ehdotus asemittain, aamuvertailu ja kaikki yöt</summary>'
     + jkRow + (ksum ? '<p class="muted" style="margin:0 0 6px">'+esc(ksum)+'</p>' : '') + x.slice(cut) + '</details>';
-  el.innerHTML = x + '<p class="muted help" style="margin-top:8px">Ehdotus syntyy, kun liukkausindeksi nousee asemalla 50:een ennen klo 08: toimenpide valmiiksi ennen riskin alkua. Alle −6 °C ehdotetaan hiekoitusta rampeille ja liittymiin, koska suola ei tehoa. Seuranta = indeksi 30–49 tai RoadSurf ennustaa kuuraa, jäätä tai lunta. Turha = ehdotettiin, mutta liukasta ei mitattu eikä lähellä suolattu. <b>Olosuhde toteutui</b> arvioi tarpeen mittauksista suolauksesta riippumatta: asema mittasi liukasta, aseman kuurakertymä nousi vähintään 4 °C·h:iin tai tie oli märkä, lunta tai jäässä tienpinnan ollessa enintään 0 °C vähintään kahdessa peräkkäisessä mittauksessa (märkyyttä ei lasketa, jos lähellä suolattiin 6 h sisällä eikä satanut, koska se on suolaliuosta). Kostea tie pakkasella ja kuurakertymä 2–4 °C·h näytetään lähellä rajaa olevina, mutta niitä ei lasketa tarpeeksi.</p>';
+  el.innerHTML = x + '<p class="muted help" style="margin-top:8px">Ehdotus syntyy, kun liukkausindeksi nousee asemalla 50:een ennen klo 08: toimenpide valmiiksi ennen riskin alkua. Alle −6 °C ehdotetaan hiekoitusta rampeille ja liittymiin, koska suola ei tehoa. Seuranta = indeksi 30–49. Turha = ehdotettiin, mutta liukasta ei mitattu eikä lähellä suolattu. <b>Olosuhde toteutui</b> arvioi tarpeen mittauksista suolauksesta riippumatta: asema mittasi liukasta, aseman kuurakertymä nousi vähintään 4 °C·h:iin tai tie oli märkä, lunta tai jäässä tienpinnan ollessa enintään 0 °C vähintään kahdessa peräkkäisessä mittauksessa (märkyyttä ei lasketa, jos lähellä suolattiin 6 h sisällä eikä satanut, koska se on suolaliuosta). Kostea tie pakkasella ja kuurakertymä 2–4 °C·h näytetään lähellä rajaa olevina, mutta niitä ei lasketa tarpeeksi.</p>';
 }
 const nightOpen = {slip:false, nb:false};
 $('#night-body').addEventListener('toggle', e=>{ const k = e.target.dataset && e.target.dataset.k; if(k && k in nightOpen) nightOpen[k] = e.target.open; }, true);
@@ -1800,15 +1740,15 @@ function dtEroRivi(C){
   const sg = v => (v > 0 ? '+' : '')+n1(v), rng = a => { const lo = Math.min(...a), hi = Math.max(...a); return lo === hi ? sg(lo)+' °C' : sg(lo)+'…'+sg(hi)+' °C'; };
   const dtSt = Object.values(C.stations).filter(s=>(s.level === 'toimenpide' || s.level === 'seuranta') && (s.why === DT_ERO_WHY || /Digitrafficin/.test(s.action||'')));
   const byRoad = {}; for(const s of dtSt) (byRoad[s.road] = byRoad[s.road] || []).push(s);
-  const ok = [], tm = [], rs = [];
+  const ok = [], tm = [];
   for(const [road, a] of Object.entries(byRoad)){
-    const pass = a.every(s=>{ const v = [s.k2 && s.k2.tmMin, s.rsMin].filter(x=>x != null); return v.length && v.every(x=>x > DT_ERO_RAJA); });
+    const pass = a.every(s=>{ const v = [s.k2 && s.k2.tmMin].filter(x=>x != null); return v.length && v.every(x=>x > DT_ERO_RAJA); });
     if(!pass) continue;
-    ok.push(Number(road)); for(const s of a){ if(s.k2 && s.k2.tmMin != null) tm.push(s.k2.tmMin); if(s.rsMin != null) rs.push(s.rsMin); }
+    ok.push(Number(road)); for(const s of a){ if(s.k2 && s.k2.tmMin != null) tm.push(s.k2.tmMin); }
   }
   if(!ok.length) return null;
   ok.sort((x, y)=>x - y);
-  const muut = [tm.length ? 'oma tienpintamalli alin '+rng(tm) : null, rs.length ? 'RoadSurf '+rng(rs) : null].filter(Boolean).join(', ');
+  const muut = 'oma tienpintamalli alin '+rng(tm);
   return {roads: ok, text: 'Vain Digitraffic ennustaa jäätä '+(ok.length > 1 ? 'teillä ' : 'tiellä ')+ok.join(', ')+': '+muut+'. Lauhoina öinä Digitraffic on usein liian kylmä, kylminä öinä se on löytänyt jäätymisen muita paremmin. Tarkista asemien tienpinta ennen lähtöä.'};
 }
 function dk1Rivi(C){
@@ -3198,7 +3138,7 @@ function stationOff(s){
 const offTxt = o => o.manual ? 'otettu pois käytöstä '+o.manual : o.known ? 'viimeisin mittaus '+new Date(o.t).toLocaleDateString('fi-FI',{timeZone:TZ}) : 'ei mittauksia keruun alun ('+new Date(o.t).toLocaleDateString('fi-FI',{timeZone:TZ})+') jälkeen';
 const okStations = () => state.stations.filter(s=>stationIssues(s).ok);
 function srcTm(){
-  if(!U.roadsurf && !U.tm) return;
+  if(!U.tm) return;
   const T = slip.tm, age = T && T.updated ? ageMin(T.updated) : null;
   let n = 0, om = 0; try{ for(const s of okStations()){ n++; if(tmSource(s) === 'oma malli') om++; } }catch(e){}
   const ok = age != null && age <= 75;
