@@ -2,6 +2,133 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 18.12.2026: Kierros 3b, Samulin päätökset
+Sääntömuutos vain kohdassa 2 (puhelin). Liukkausindeksi, sivun tasot ja hälytysrajat ennallaan.
+
+### 1. RoadSurf lopetettu (rs0)
+**Mitä muuttui**
+- Keruu ei enää hae RoadSurfia. RoadSurf-työnkulku (varjoajo) ja ajastimen käynnistys kerran tunnissa (:27) poistettu.
+- Pois myös:
+  - havaintotiedoston sarakkeet rsidx2, rsidx6, rsidx12 ja rswhy6;
+  - data/roadsurf.json ja data/roadsurf-verif.json;
+  - varjokomennon RoadSurf-tiedot ja varjoindeksi.
+- Varjokomennon seurantataso ei enää nouse RoadSurfin kuura-, jää- tai lumiennusteesta.
+- Sivulta pois:
+  - meteogrammin RoadSurf-käyrä;
+  - ennustetaulukon RoadSurf- ja varjoindeksisarakkeet;
+  - tienpintaennusteiden vertailu;
+  - varjokomennon RoadSurf-sarake ja varjoindeksirivit.
+- Päivystyskirjan Seurannasta pois "Mallivertailu: RoadSurf, Digitraffic ja sääntö".
+- dt-ero ("Vain Digitraffic ennustaa jäätä") vertaa nyt vain omaan tienpintamalliin.
+- Vanhat roadsurf-2026-10/11/12.csv jäävät säilöön.
+- Joulukuun havaintotiedosto obs-2026-12.csv kirjoitetaan seuraavassa ajossa ilman rsidx-sarakkeita. Joulukuun rsidx-arvot jäävät vain git-historiaan.
+
+**Palautus**
+- Revertoi rs0 Vantaakeli-laskennassa.
+- Palauta Vantaakelissä .github/workflows/roadsurf.yml, ajastimen :27-rivit sekä data/roadsurf.json ja roadsurf-verif.json git-historiasta.
+
+### 2. Puhelin: "Asema mittaa liukasta" vain hiljaisen jakson jälkeen (np4b, sääntömuutos)
+**Mitä muuttui**
+- Viesti lähtee vain, jos millään Vantaan asemalla ei ollut mitattua liukasta edellisen 6 h aikana.
+- Mitattu liukas määritellään kuten ennen: kaksi peräkkäistä lukemaa kitka alle 0,6, ristiriitarajaus kuten nyt.
+- Vuorokausi 18–18, kiintiö ja toimenpideviesti ennallaan.
+
+**notifyPlan uudelleen 1.11.–18.12. (2 310 ajoa):** ennen 11 viestiä, nyt 6.
+
+| Viesti | Ennen | Nyt |
+|---|---|---|
+| 21.11. klo 00.47 Brobölentie | lähti | lähtee |
+| 22.11. klo 08.47 Itäsalmi | lähti | lähtee |
+| 23.11. klo 03.47 Ilola | lähti | lähtee |
+| 28.11. klo 03.17 Itäsalmi | lähti | lähtee |
+| 28.11. klo 18.17 Itäsalmi | lähti | **ei** (Itäsalmi liukas yhtäjaksoisesti 03.17 alkaen) |
+| 29.11. klo 07.17 Itäsalmi (kitka 0,59) | ei (vuorokauden kiintiö käytetty 28.11. klo 18.17) | **uusi** (yli 6 h edellisestä liukkaasta) |
+| 10.12. klo 22.47 Keimola | lähti | lähtee |
+| 11.–15.12. klo 18.17 (useita asemia) | lähti joka ilta | **ei** (liukas jatkui edellisestä yöstä) |
+
+- Coworkin simulaatioon verrattuna eroja on kolme:
+  - 28.11. klo 18.17 jää pois;
+  - 29.11. klo 07.17 tulee uutena;
+  - 15.12. oli Coworkin jakson ulkopuolella.
+
+**Testit:** ilmoitus.test.mjs (np4b ja il1: lähettämätön viesti ei hiljennä seuraavaa ajoa), kaikki ok. Toistoajo: testit/ehdotukset/np4b.
+
+**Palautus:** revertoi np4b Vantaakeli-laskennassa. Kentät `slipLast` jäävät komento.json:iin, eivätkä ne haittaa.
+
+### 3. Keimolan (1041) tienpinta pois totuudesta (kt6)
+**Mitä muuttui**
+- Keimolalla kuura ja märkä tie pakkasella eivät ole olosuhde (S′ eikä D).
+- Mitattu liukas (kitka) ja lumi/jää anturilla lasketaan edelleen.
+- Yötiedostot, aamuvertailut ja sivupaatos-historia lasketaan uudelleen seuraavassa täydessä ajossa (totuusversio DS2).
+
+**Muuttuneet asemayöt (Keimola, 3.11.–17.12.)**
+- Olosuhde poistui 14 yöltä:
+  - kuura: 3.11., 6.11., 8.11. (myös märkä), 14.11. (myös märkä), 3.12.;
+  - märkä tie pakkasella: 20.11., 21.11., 27.11., 28.11., 29.11.;
+  - D: 17.12. märkä (S′:ssä jäännössuola).
+- Vain "lähellä rajaa" poistui: 5.11., 24.11., 25.11., 26.11., 4.12., 9.12.
+- Märkä tie pakkasella poistui, mutta mitattu liukas jää olosuhteeksi: 22.11., 10.–15.12.
+
+**Sivun päätös (S′), paikallinen uudelleenlaskenta, 45 yötä**
+- Ennen: oikein 21, aiheellinen 18, ohi 4, turha 2.
+- Nyt: oikein 23, aiheellinen 18, ohi 2, turha 2.
+- 3.11. ja 8.11. ohi → oikein.
+- Jäljelle ohi: 17.12. ja 28.11. 28.11. on Itäsalmen mitattu liukas klo 18.17, joka on yöarviossa "jo alkanut".
+- D: oikein 20, aiheellinen 16, ohi 7, turha 2.
+
+**Keimolan lumi/jää anturilla, Samulin päätettäväksi**
+- 7 yötä: 22.11. (klo 03.47), 10.12. (klo 22.17), 11.–15.12. (klo 18.17).
+- Kaikki samoina öinä kuin Keimolan mitattu liukas, joten poisto ei muuttaisi näiden öiden tulosta.
+- Lumi/jää anturilla -ehto käyttää Keimolan tienpintaa (tie enintään +1 °C), joka on epäluotettava.
+
+**Palautus**
+- Revertoi kt6 Vantaakeli-laskennassa.
+- Totuusversio palaa DS:ään, ja seuraava täysi ajo laskee historian takaisin.
+
+### 4. Yöarvion luokka (ya1, vain arvio, sivu ei muutu)
+**Mitä muuttui**
+- sivupaatos.json:iin ja Päivystyskirjan yöhön (rivi "Yöarvio") tulee luokka ja ennakko tunteina.
+- Luokat:
+  - **jo alkanut:** olosuhde näkyy illan ensimmäisessä ajossa (klo 18 tallennuksen ajossa tai ennen);
+  - **ajoissa:** sivun ensimmäinen toimenpide ennen olosuhteen alkua;
+  - **myöhässä:** toimenpide vasta alun jälkeen;
+  - **ohi:** olosuhde ilman toimenpidettä;
+  - **turha:** toimenpide ilman olosuhdetta;
+  - **oikein:** ei kumpaakaan.
+- Jatkossa tallennetaan sivun ensimmäinen toimenpidehetki klo 14 alkaen ja ensimmäinen lähetetty puhelinviesti kellonaikoineen.
+- Vanhoille öille luokka lasketaan klo 18 ja 22 tallennuksista.
+
+**Jako 3.11.–17.12. (45 yötä) on sama kuin Coworkilla**
+- Ennen Keimola-korjausta: oikein 19, jo alkanut 10, ajoissa 8, turha 4, ohi 3, myöhässä 1.
+- Korjauksen jälkeen: oikein 21, jo alkanut 10, ajoissa 8, turha 4, myöhässä 1, ohi 1 (17.12.).
+- Esimerkkejä:
+  - 20.11. ajoissa 13,5 h;
+  - 6.12. ajoissa 11,5 h;
+  - 27.11. myöhässä 0,5 h.
+
+**Testit:** totuus.test.mjs (ya1 ja kt6). Päivystyskirjan Yöarvio-rivi tarkistettu selaimessa.
+
+**Palautus:** revertoi ya1 Vantaakeli-laskennassa ja keli-data.yml:n pd1-askeleen tp14/puh-lisäys. Kentät jäävät sivupaatos.json:iin, eivätkä ne haittaa.
+
+### 5. Tiekohdat 12 h -lista pois (tk0)
+- Liukkausennusteen "Ensimmäiset riskit" -paneelista poistettu lista "Tiekohdat 12 h". Ensimmäiset riskit asemittain jäävät.
+- **Palautus:** revertoi tk0 Vantaakeli-laskennassa.
+
+### 6. Oppiva malli om lopetettu
+- Keruussa, sivulla ja Päivystyskirjassa ei ollut om/latest.json- tai om/verif.json-hakuja.
+- Päivystyskirjan ohjeesta poistettu maininta oppivan mallin tarkistuksesta.
+- Seurannan "Mitä malli on oppinut" jää: se näyttää keruun opitun tienpintakorjauksen (learn.json), joka on käytössä indeksissä. Se ei näytä om:ää.
+- Kuittausten tallennus ennallaan.
+- **Palautus:** revertoi muutos kirja.html:ssä.
+
+**Testit (kaikki kohdat):**
+- saannot.test: 1 512 tapausta ennallaan.
+- tilanne, ilmoitus, totuus, suola ja tm: ok.
+- Näkymätesti: 34 näkymää ok.
+- Pohdinta ajettu paikallisesti ilman virheitä.
+
+**Aamuajon kehote ei muuttunut.**
+
 ## 18.12.2026: Päivystyskirjan aamuvienti tarkistaa kaikki kolme osaa (pk6)
 Coworkin havainto 18.12. Ei sääntömuutoksia.
 
