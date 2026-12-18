@@ -209,6 +209,12 @@ jobs:
                 const r = LK.sivuTulos(N, C, LK.slotList(sl));
                 Object.assign(E, {need: r.need, firstNeed: r.first != null ? new Date(r.first).toISOString() : null, res: r.res, timing: r.timing,
                   resD: r.resD, needD: r.needD, firstNeedD: r.firstD != null ? new Date(r.firstD).toISOString() : null, s2: r.s2, slots: sl, tv: LK.SIVU_TV});
+                // ya1 (kierros 3b kohta 10a): sivun ensimmäinen toimenpide klo 14 alkaen (S.tp14), ensimmäinen puhelinviesti ja yöarvion luokka
+                const ya = (S.tp14 || {})[S.night] || null, from14 = Date.parse(N.from) - 4 * 36e5, to = Date.parse(N.to);
+                const sent = ((rd(d + '/komento.json') || {}).notify || {}).sent || [];
+                const puh = sent.filter(x => x && x.t && Date.parse(x.t) >= from14 && Date.parse(x.t) <= to).sort((a, b) => Date.parse(a.t) - Date.parse(b.t))[0] || null;
+                Object.assign(E, {tp14: ya && ya.tp || null, tp14Alku: ya ? ya.alku : null, puh: puh ? {t: puh.t, title: puh.title} : null});
+                if (LK.yoLuokka) Object.assign(E, LK.yoLuokka(N, LK.slotList(sl), E.tp14) || {});
               }
               S.eval = E; S.history = [E].concat((S.history || []).filter(x => x.night !== E.night)).slice(0, 60); S.evaluated = S.night;
               console.log('pd1: aamuvertailu ' + JSON.stringify(E));
@@ -216,6 +222,11 @@ jobs:
           }
           if (LK && LK.backfillSivu) { const k = rd(d + '/sivupaatos-klo.json'), n = LK.backfillSivu(S, x => rd(d + '/nights/' + x + '.json'), k && k.nights); if (n) console.log('pd1: ' + n + ' yön aamuvertailu laskettu uudelleen totuudella S′ (D rinnalla)'); }
           if (h >= 18 && S.night !== night) { S.night = night; S.slots = {}; S.evaluated = null; }
+          { // ya1: sivun ensimmäinen toimenpide klo 14 alkaen (tl3:n ikkuna) aamuun klo 08 asti, illan päivämäärällä; 4 viimeisintä yötä
+            const yn = h >= 14 ? helDate(now) : h < 8 ? helDate(now - 12 * 36e5) : null;
+            if (yn) { S.tp14 = S.tp14 || {}; const e = S.tp14[yn] || (S.tp14[yn] = {alku: new Date(now).toISOString(), tp: null});
+              if (D.level === 'toimenpide' && !e.tp) { e.tp = P.t; e.titles = D.titles || []; console.log('pd1: sivun ensimmäinen toimenpide (ya1) ' + P.t); }
+              for (const k of Object.keys(S.tp14).sort().slice(0, -4)) delete S.tp14[k]; } }
           for (const [slot, a, b] of [['18', 18, 19], ['22', 22, 23]]) if (h >= a && h <= b && S.night === night && S.slots && !S.slots[slot]) { S.slots[slot] = {...D, slot}; console.log('pd1: sivun päätös klo ' + slot + ': ' + D.level + ' ' + (D.titles || []).join(', ')); }
           { const {sarja, ...Dn} = D; S.now = Dn; }   // mk1b: tuntisarja vain slotteihin
           S.updated = new Date(now).toISOString(); S.v = 'pd1';
