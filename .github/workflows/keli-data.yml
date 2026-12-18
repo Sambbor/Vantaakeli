@@ -169,7 +169,7 @@ jobs:
       # Kierros 2 (noin 17.11.) päättää, kumpi logiikka on päälogiikka.
       # DS (8.12.2026, Samulin päätös st3c2): aamuvertailu totuudella S′ (laskentasäilön collect.mjs sivuTulos: S′-olosuhde ja S2′ "suolaus voi
       # pelastaa, ei kaataa"; klo 18 tallennus samassa ajossa kuin olosuhteen ensimmäinen havainto = ennen olosuhdetta). resD = D rinnalla,
-      # slots = klo 18/22 tasot ja ajat, tv = 'DS'. Vanhat yöt lasketaan kerran uudelleen (backfillSivu, ajat data/sivupaatos-klo.json).
+      # slots = klo 18/22 tasot ja ajat, tv = TV (DS3). Vanhat yöt lasketaan kerran uudelleen (backfillSivu, ajat data/sivupaatos-klo.json).
       # Jos laskentakoodissa ei ole sivuTulosta, vertailu tehdään entiseen tapaan (D).
       - name: Sivun päätös talteen (pd1)
         if: inputs.tila != 'kevyt'
@@ -204,7 +204,7 @@ jobs:
                 timing: act && nd && C.by && first != null ? (Date.parse(C.by) <= first ? 'ajoissa' : 'myöhässä') : null,
                 kom: KC ? {level: KC.level, by: kBy != null ? new Date(kBy).toISOString() : null, headline: KC.headline} : null,
                 agree: KC && !na ? KC.level === C.level : null, salted: !!(N.works && N.works.salt && N.works.salt.n)};
-              if (LK && N.tv === 'DS') {   // DS: S′ ja D rinnalla
+              if (LK && (LK.tvDS ? LK.tvDS(N) : N.tv === 'DS')) {   // DS: S′ ja D rinnalla (tv1: myös DS3)
                 const sl = Object.fromEntries(Object.entries(S.slots || {}).filter(([, x]) => x && x.level && x.t).map(([k, x]) => [k, {slot: k, level: x.level, t: x.t}]));
                 const r = LK.sivuTulos(N, C, LK.slotList(sl));
                 Object.assign(E, {need: r.need, firstNeed: r.first != null ? new Date(r.first).toISOString() : null, res: r.res, timing: r.timing,
