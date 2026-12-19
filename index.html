@@ -1229,12 +1229,14 @@ $('#slip-grid').addEventListener('click', e=>{ const o = e.target.closest('.mg-o
   const nb = document.querySelector('#slip-grid .sc[data-st="'+k.st+'"][data-i="'+k.i+'"]'); if(nb){ nb.classList.add('sel'); nb.focus({preventScroll:true}); } });
 
 const TM_LATEST_URL = 'https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/tm/latest.json';
+const TM_YO_URL = 'https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/tm/yo/latest.json';
 async function loadTm(){
-  if(!U.tm){ slip.tm = null; return; }
+  if(!U.tm){ slip.tm = null; slip.tmYo = null; return; }
   if(slip.tmT && Date.now() - slip.tmT < 5*60e3) return; slip.tmT = Date.now();
   const old = slip.tm && slip.tm.updated;
-  slip.tm = await fetch(TM_LATEST_URL+'?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  return !!slip.tm && slip.tm.updated !== old;
+  const oldY = slip.tmYo && slip.tmYo.updated, q = '?'+Math.floor(Date.now()/3e5), get = u => fetch(u+q, {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
+  [slip.tm, slip.tmYo] = await Promise.all([get(TM_LATEST_URL), get(TM_YO_URL)]);
+  return (!!slip.tm && slip.tm.updated !== old) || (!!slip.tmYo && slip.tmYo.updated !== oldY);
 }
 const tmSource = st => { let r = null; try{ r = stationSlipSeries(st); }catch(e){ r = null; } return r && r.rows && r.rows.some(c=>c.tm) ? 'oma malli' : 'varaketju'; };
 async function loadObsData(){
@@ -1608,7 +1610,7 @@ function slipByHour(){
   const sl = (state.slipList && state.slipList.length) ? state.slipList : (state.stations||[]).filter(x=>x.lon).map(x=>{ try{ return stationSlipSeries(x); }catch(e){ return null; } }).filter(Boolean);
   const m = new Map();
   for(const r of sl) for(const c of (r.rows||[])){ const t = new Date(c.t).getTime(), h = Math.floor(t/36e5)*36e5, o = m.get(h);
-    if(!o || (c.idx||0) > o.idx) m.set(h, {t, idx:c.idx||0, why:c.why||'', st:r.st, lead:c.lead, ext: !!c.ext && !c.tm}); }
+    if(!o || (c.idx||0) > o.idx) m.set(h, {t, idx:c.idx||0, why:c.why||'', st:r.st, lead:c.lead, ext: !!c.ext && (!c.tm || !!c.yo)}); }
   _slipH = {src: state.slipList, at: Date.now(), m, n: sl.length}; return m;
 }
 function tlWinCalc(now){
@@ -1655,7 +1657,7 @@ function renderSummary(){
     for(const r of sl) for(const c of (r.rows||[])){ const t = new Date(c.t).getTime(); if(t > tEnd) continue; mx = Math.max(mx, c.idx||0);
       if((c.idx||0) >= 50){ hrs.add(t); hit.push({r, c, t}); } }
     hit.sort((a,b)=>a.t-b.t || (b.c.idx||0)-(a.c.idx||0));
-    const isExt = o => o.c.ext && !o.c.tm && o.t > Date.now() + TL_EXT_H*36e5, hitN = hit.filter(o=>!isExt(o)), extOnly = !hitN.length;
+    const isExt = o => o.c.ext && (!o.c.tm || o.c.yo) && o.t > Date.now() + TL_EXT_H*36e5, hitN = hit.filter(o=>!isExt(o)), extOnly = !hitN.length;
     const h0 = hitN[0] || hit[0], at0 = h0 ? (h0.c.lead != null && h0.c.lead < 1 ? 'nyt' : 'klo '+fmtT(h0.t)) : '';
     tiles.push(h0 ? {cls: extOnly ? 'warn' : 'bad', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: esc(stShort(h0.r.st))+' · '+hrs.size+' h'+(extOnly ? ' · suuntaa-antava' : ''), v: at0, d: esc(stShort(h0.r.st))+(h0.c.why ? ' ('+esc(h0.c.why)+')' : '')+' · '+hrs.size+' h, '+new Set(hit.map(o=>o.r.st.id)).size+' asemaa'+(extOnly ? ' · suuntaa-antava (yli 12 h)' : '')}
       : {cls: mx >= 30 ? 'warn' : 'ok', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: 'indeksi enintään '+mx, v: mx >= 30 ? 'Seuraa' : 'Ei', d: 'liukkausindeksi enintään '+mx}); }
@@ -3142,9 +3144,11 @@ function srcTm(){
   const T = slip.tm, age = T && T.updated ? ageMin(T.updated) : null;
   let n = 0, om = 0; try{ for(const s of okStations()){ n++; if(tmSource(s) === 'oma malli') om++; } }catch(e){}
   const ok = age != null && age <= 75;
+  const Y = slip.tmYo, ageY = Y && Y.updated ? ageMin(Y.updated) : null, okY = ageY != null && ageY <= 75;
+  const yoTxt = ' · yöennuste '+(okY ? ageTxt(ageY)+' sitten' : ageY == null ? 'puuttuu' : 'vanha '+ageTxt(ageY));
   setSrc('tm', 'Oma tienpintamalli', ok ? 'ok' : 'warn',
-    ok ? 'päivitetty '+ageTxt(age)+' sitten · '+om+'/'+n+' asemaa' : (age == null ? 'puuttuu' : 'vanha '+ageTxt(age))+' · varaketju '+(n - om)+'/'+n+' asemaa',
-    'Tiesää-arkiston oma tienpintamalli (tm/latest.json), päivittyy 30 min välein; yli 75 min vanhana sivu käyttää varaketjua');
+    (ok ? 'päivitetty '+ageTxt(age)+' sitten · '+om+'/'+n+' asemaa' : (age == null ? 'puuttuu' : 'vanha '+ageTxt(age))+' · varaketju '+(n - om)+'/'+n+' asemaa')+yoTxt,
+    'Tiesää-arkiston oma tienpintamalli (tm/latest.json, 12 h) ja sen yöennuste +15/+18 h (tm/yo/latest.json), päivittyvät 30 min välein; yli 75 min vanhana sivu käyttää varaketjua');
 }
 function updateSources(ctx){
   const {fcRes, fcFine, wsData, camData, fmi, works, models} = ctx;
