@@ -1484,7 +1484,7 @@ function renderNight(){
   const S = N.summary, day = new Date(N.night+'T12:00:00').toLocaleDateString('fi-FI',{weekday:'short', day:'numeric', month:'numeric'});
   const w = (x, nm) => x && x.n ? nm+' '+x.n+(x.n > 1 ? ' kertaa (' : ' kerran (')+(x.n > 1 ? fmtT(x.first)+'–'+fmtT(x.last) : fmtT(x.first))+')' : null;
   const works = [N.works.salt && N.works.salt.n && N.works.salt.laaja === false ? pistTxt(N.works.salt) : w(N.works.salt,'suolaus'), w(N.works.plow,'auraus'), w(N.works.sand,'hiekoitus')].filter(Boolean);
-  const D = N.tv === 'D' || N.tv === 'DS', DS = N.tv === 'DS', tK = s => D ? s.needT : s.slipFirst;
+  const DS = /^DS\d*$/.test(N.tv || ''), D = N.tv === 'D' || DS, tK = s => D ? s.needT : s.slipFirst;
   const slip = N.stations.filter(s=>D ? s.need : s.slipFirst).sort((a,b)=>String(tK(a)).localeCompare(String(tK(b))));
   let nb = null; try{ nb = neighborsHtml(N); }catch(e){ console.error(e); }
   let h = '<p class="muted" style="margin:8px 0 6px;font-size:13px"><b>Yö '+day+' klo 18–08</b>'+(N.complete ? '' : ' <span class="pill p-warn">käynnissä</span>')+' · '+S.stations+' asemaa · päivitetty '+fmtT(N.updated)+'</p><ul class="night-l night-sum">'
