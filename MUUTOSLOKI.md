@@ -2,6 +2,40 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 19.12.2026: Tilanteen vanhat kokeilut pois (vk2)
+Samulin päätös 19.12.2026. Ei sääntömuutosta: indeksi, sivun tasot, varjokomennon oma päätös ja puhelin ennallaan.
+
+**Mitä muuttui**
+- **Säätökierroksen 2 varjot lopetettu.** Keruu ei enää laske eikä tallenna niitä varjokomentoon (komento.json, klo 18/22 tallennukset ja aamuvertailu).
+  - **p1 "Klo 22 rajaus, uusi tarkistus klo 00/02":** ei hyötyä (Coworkin vertailu, 33 yhteistä yötä). Klo 00 ja 02 tallennukset lopetettiin samalla, koska niitä käytti vain p1.
+  - **tm "Indeksi oman tienpintamallin ennusteella":** oma malli on ollut sivun indeksissä 1.12. alkaen, joten varjo oli sama kuin sivu.
+  - **km "Kuura opitusta erotuksesta":** kuurapistemalli lopetettiin 8.12.
+- **Tilanne, Varjokomento-osio:** "Säätökierroksen 2 varjot (v18, vertailua varten)" -kappale on poistettu. Tulostaulusta on poistettu p1-, tm- ja km-rivit; varjokomennon oma rivi jää.
+- **Osion kuvaus korjattu.** Ennen: "Kokeilu: … · ei ohjaa mitään". Nyt: "Sivu ehdottaa illan toimenpiteet liukkausindeksin perusteella (tallennus klo 18 ja 22). Puhelimen toimenpideviesti tulee tästä. Aamulla ehdotusta verrataan asemien mittauksiin ja urakan toteumiin."
+- **Päivystyskirja:**
+  - "Järjestelmän arvio tältä yöltä" ei enää näytä Varjo v18 -rivejä.
+  - Yön yhteenveto (yht) ja yöpaketin aamuvertailu eivät enää sisällä varjojen tuloksia.
+  - Aamuajon kehote ei muuttunut.
+- **Ennallaan:**
+  - Vanha k2-historia (komento.json history[].k2 ja data/komennot/) jää dataan, mutta sitä ei näytetä.
+  - Dt-ero-rivi ("oma tienpintamalli ennustaa yli +1,0 °C") käyttää edelleen aseman alinta oman mallin tienpintaa. Arvo lasketaan nyt suoraan sivun indeksistä, kun se ennen tuli tm-varjosta.
+
+**Tarkistus**
+- Keruu ajettiin rinnakkain vanhalla ja uudella koodilla samoilla tiedoilla (19.12. klo 16.47):
+  - varjokomennon ehdotus, historia, aamuvertailu ja sivupaatos täsmälleen samat;
+  - alin oman mallin tienpinta kaikilla 12 asemalla sama (esim. Brobölentie +0,7 °C, Vantaankoski +1,0 °C).
+- Sivu: Varjokomento-osiossa ei varjoja; tulostaulussa vain "Varjokomento (nykyiset säännöt) 8 / 1 / 11 / 40".
+- Päivystyskirja: vanhalla yöllä 14.12. Varjo v18 -rivit eivät näy.
+- Testit:
+  - totuus.test: 4 uutta tarkistusta;
+  - säännöt 1 512 tapausta ennallaan;
+  - suola, tilanne, tm ja ilmoitus: ok;
+  - näkymätesti 34/34.
+
+**Palautus**
+- Revertoi vk2-muutos Vantaakeli-laskennassa (collect.mjs, laskenta.html, kirja/kirja.html ja kirja/rakenna.py).
+- Varjot alkavat taas laskeutua seuraavasta keruuajosta. Väliltä puuttuvia öitä ei lasketa jälkikäteen.
+
 ## 19.12.2026: Oman tienpintamallin yöversio Tilanteeseen (ty2, säännöt v26)
 Samulin päätös 19.12.2026, sääntömuutos ilman kierrosta. Coworkin taustatiedostoa `claude/ty2_yoversio_pyynto_2026-12-19.md` ei löytynyt mistään säilöstä; toteutettu Samulin viestin mukaan.
 
