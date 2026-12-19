@@ -2,6 +2,58 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 19.12.2026: Oman tienpintamallin yöversio Tilanteeseen (ty2, säännöt v26)
+Samulin päätös 19.12.2026, sääntömuutos ilman kierrosta. Coworkin taustatiedostoa `claude/ty2_yoversio_pyynto_2026-12-19.md` ei löytynyt mistään säilöstä; toteutettu Samulin viestin mukaan.
+
+**Mitä muuttui**
+- Klo 14–22 Tilanne katsoo seuraavaan klo 08:aan asti. Yli 12 h päässä olevilla tunneilla ei ole ollut tienpintaennustetta: tienpinta arvioitiin ilman lämpötilasta.
+- Nyt nämä tunnit saavat tienpinnan oman tienpintamallin yöennusteesta (Tiesää-arkisto tm/yo/latest.json). Se päivittyy arkistoajossa :11 ja :41 kuten tm/latest.json.
+- **Käyttö asemittain:** oman mallin +12 h ennusteesta yöennusteen +15 h ja +18 h arvoihin, tunneittain suoraan viivaan.
+  - Säännöt ovat samat kuin oman mallin tunneilla: kuura 4 / 8 °C·h, märkä tie -vara +1,5 °C.
+- **Taso ennallaan:** yli 12 h tunneista enintään seuranta ja raidoitus nauhassa kuten ennen. Raja arvioidaan tammikuun kierroksella.
+  - Myöhemmin-rivi ja riskin alku voivat nyt näyttää tienpintaan perustuvan riskin.
+- **Varaketju asemittain (yli 12 h tunnit kuten ennen, ilman lämpötilasta):**
+  - yöennustetta ei ole tai se on yli 75 min vanha;
+  - asema puuttuu yöennusteesta;
+  - asema on oman mallin varaketjulla. Nyt näin on Pirkkolalla (1034, ei mallissa) ja Keimolalla (1041, tienpinta pois hälytyksistä). Keimola on yöennusteessa, mutta sivu ei käytä sitä.
+- **Lähteet-rivi** "Oma tienpintamalli" kertoo myös yöennusteen iän, esimerkiksi "päivitetty 24 min sitten · 10/12 asemaa · yöennuste 24 min sitten". Uutta riviä ei tullut.
+- Miksi?-teksti ja ennustetaulukon tienpinta kertovat yöennusteen tunnit ("oman mallin yöennuste").
+- Koskee myös Herttoniemeä (1004 ja 1115 ovat mallissa). Salo ennallaan, koska siellä ei ole mallin asemia.
+- **Ennallaan:** puhelin, varjokomento, aamuvertailu ja klo 18/22 tallennukset. Keruu ei käytä yöennustetta, ja sivupaatoksen 10 h ikkuna ei ulotu yli 12 h:n.
+
+**Sääntötesti ennen käyttöönottoa (5.–18.12., klo 14–21 ajot, Tiesää-arkiston jälkiajo)**
+- Ajoja oli 112 ja asemalaskentoja 1 120. Ajossa olivat 11 sivun asemaa (Pirkkola puuttuu jälkiajosta; sillä ei ole mallia, joten se ei muuttuisi).
+- **Riskin alku, Myöhemmin-rivi ja taso eivät muuttuneet yhdessäkään ajossa.**
+  - Taso: toimenpide 80, seuranta 14 ja ei 18, sama ilman yöennustetta ja sen kanssa.
+  - Toimenpideajoissa riski alkoi jo 12 h sisällä.
+  - Seuranta-ajoissa ensimmäinen riskitunti oli sama molemmilla.
+- **Asematasolla** yöennusteen tunteja oli 6 720. Indeksi ≥ 50 ilman yöennustetta 1 753 tunnissa, yöennusteella 1 948:
+  - nousi 50:een tai yli 236 tunnissa (lähes kaikki kuura aamulla klo 06–10);
+  - laski alle 50:n 41 tunnissa.
+- **Aseman oma riskin alku** muuttui 6 laskennassa, kaikki 6.12. illan ajoja:
+  - Jakomäki, Kytömaa, Ilola ja Porttipuisto: ei riskiä → kuuraa 7.12. klo 06–08.
+  - Olosuhdetta ei toteutunut Jakomäellä, Kytömaalla eikä Ilolalla.
+  - Porttipuistossa märkä tie pakkasella alkoi klo 05.47, ennen ennustettua riskin alkua.
+  - Sivun taso oli jo toimenpide muiden asemien vuoksi.
+- **Yöennusteen osuvuus (klo 14–20 laaditut):**
+  - +15 h: MAE 0,52 °C; Digitraffic +12 h 1,15 °C.
+  - +18 h: MAE 0,58 °C; Digitraffic +12 h 1,50 °C.
+  - Tapauksia, joissa tie ≤ 0 °C ja ennuste ≥ +1 °C: +15 h yksi (Keimola 17.12., jota sivu ei käytä); +18 h kaksi (Sipoonlahti 6.12. ennuste +1,5 / mitattu −0,1; Porttipuisto 17.12. +1,0 / −0,1).
+- Toisto: Vantaakeli-laskenta testit/ehdotukset/ty2-saantotesti.md.
+
+**Testit**
+- tm.test.mjs:
+  - yöennusteen tunnit lineaarisesti +12 → +15 → +18 h;
+  - yöennusteen tunnit pysyvät suuntaa-antavina;
+  - tunnit +12 h asti ennallaan;
+  - vanha tai puuttuva yöennuste ja asema ilman tm:ää → vanha arvio.
+- saannot.test: 1 512 tapausta ennallaan (vertailukohta päivitetty v26:een).
+- Muut testit ok: suola, tilanne, ilmoitus, totuus ja näkymätesti 34 näkymää.
+
+**Palautus**
+- Vantaakeli-laskenta: laskenta.html `tmArg(slip.tm, st.id, slip.tmYo)` → `tmArg(slip.tm, st.id)`. Tämä yksin poistaa yöennusteen käytöstä.
+- Kokonaan: revertoi ty2-muutos (saannot.js `RULES_VERSION = 'v25'`, laskenta.html, testit/tm.test.mjs ja odotettu.json).
+
 ## 18.12.2026: Keimolan lumi/jää anturilla pois totuudesta (kt6b) ja yksi totuusversio (tv1)
 Samulin päätös, kt6:n jatko. Ei sääntömuutosta: indeksi, sivun tasot, hälytysrajat ja puhelinviestit ennallaan.
 
