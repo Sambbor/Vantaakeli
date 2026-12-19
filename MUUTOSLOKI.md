@@ -2,6 +2,63 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 19.12.2026: Päivystyskirjan kuittaukseen "Tarvittiinko toimenpide?" (kt7)
+Samulin päätös 19.12.2026. Ei sääntömuutosta: aamuvertailun totuus, kelisivu, varjokomento ja puhelin ennallaan.
+
+**Miksi**
+- Samuli on kirjoittanut viiden yön kuittaukseen, ettei ennakkosuolausta olisi tarvittu (23.11., 26.11., 6.12., 7.12. ja 8.12.).
+- Aamuvertailu arvioi neljä näistä aiheelliseksi, koska olosuhde täyttyi 1–2 asemalla.
+- Kuittauksen totuus lukee vain yleiskelin, joten Samulin oma arvio ei ole näkynyt missään.
+
+**Mitä muuttui**
+- **Kuittauslomake:** uusi kysymys "Tarvittiinko toimenpide?", vastauksena kyllä, ei tai en osaa sanoa.
+  - Vastaukseen riittää yksi napautus, eikä kysymys ole pakollinen. Muut kentät ennallaan.
+  - Sanelussa Claude täyttää vastauksen, jos se sanotaan kuvauksessa. Tarkistat sen ennen tallennusta.
+- **Kuitatun yön kortti:** uusi rivi, esim. "Järjestelmä: aiheellinen · Samuli: ei tarvittu".
+  - Jos arviot eroavat, rivillä lukee "eri mieltä".
+  - Jos vastaus puuttuu, kortissa on valinta yhdellä napautuksella.
+- **Tulostaulu:** uusi kortti "Järjestelmä ja Samuli". Siinä näkyvät määrät ja päivät öistä, joilla oltiin eri mieltä.
+  - Järjestelmän mukaan olosuhde toteutui (aiheellinen tai ohi), mutta Samulin mukaan toimenpidettä ei tarvittu.
+  - Järjestelmän mukaan ei tarvetta (turha tai oikein), mutta Samulin mukaan toimenpide tarvittiin.
+- **Vanhat kuitatut yöt ilman vastausta:** sivu näyttää ehdotuksen yön kortissa ja tulostaulussa.
+  - Ehdotus perustuu Coworkin tulkintaan Samulin tekstikentistä:
+    - "ei tarvittu": 5.11., 23.11., 26.11., 29.11., 30.11., 4.12., 6.12., 7.12., 8.12. ja 9.12.
+    - "tarvittiin": 6.11., 20.11. ja 22.11.
+  - Ehdotus hyväksytään yhdellä napautuksella. Mitään ei tallenneta ilman hyväksyntää.
+  - Hyväksytty ehdotus merkitään tietoon (tarveLahde "ehdotus").
+  - Muille öille ehdotusta ei näytetä.
+- **Kenttä kulkee koko ketjun läpi:**
+  - Päivystyskirjan tietokanta (kuittaukset, `tarve`).
+  - Viikoittainen vienti säilöön: vie_kuittaukset.py vie `tarve`- ja `tarveLahde`-kentät tiedostoon om/kuittaukset.json.
+  - Keruu: kuittauksen totuudessa on mukana `tarve` tietona. Se näkyy komento.json-historiassa ja yöpaketin aamuvertailussa.
+    - Jälkikäteen lisätty vastaus päivittyy vanhoille öille.
+  - Yöpaketti: yön yhteenvetoon (yht) tulee aamuvertailun tulos (`res`) ja vanhojen öiden tulokset (`resHist`). Niistä Päivystyskirja näyttää järjestelmän arvion.
+  - Aamuajon varmuuskopio vie kentät muuttamattomina.
+  - Myös CSV-vienti, kierrosraportti, Claude-analyysi ja Kysy Claudelta saavat arvion.
+- **Totuus ei muutu.** Tulostaulun osui/turha/ohi/oikein lasketaan kuten ennen.
+  - Tammikuun säätökierroksella päätetään, saako Samulin "ei" muuttaa aiheellisen turhaksi (yhdessä yksittäisen lukeman kanssa).
+- Aamuajon kehote ei muuttunut, joten Coworkille ei tarvitse ilmoittaa.
+
+**Tarkistus**
+- Testiyöpaketti 18.12.:
+  - `res` = oikein;
+  - `resHist` kattaa 46 yötä;
+  - 23.11., 26.11., 6.12. ja 7.12. ovat aiheellisia ja 8.12. oikein, kuten taustassa.
+- Päivystyskirja selaimessa (puhelimen leveys, tietokanta korvattu testidatalla):
+  - kysymys näkyy lomakkeessa ja tallentuu (`tarve: "eos"`);
+  - yön rivi "Järjestelmä: aiheellinen · Samuli: ei vastausta" ja ehdotus;
+  - hyväksyntä tallentaa vain `{tarve: "ei", tarveLahde: "ehdotus"}`;
+  - tulostaulun kortti laskee eri mieltä olevat yöt oikein;
+  - ei virheitä eikä vaakavieritystä.
+- Testit:
+  - totuus.test: 4 uutta tarkistusta (tarve mukana, totuus ennallaan, jälkikäteinen päivitys, ei turhaa uudelleenkäyntiä);
+  - säännöt 1 512 tapausta ennallaan;
+  - suola, tilanne, tm ja ilmoitus: ok.
+
+**Palautus**
+- Revertoi kt7-muutos Vantaakeli-laskennassa (kirja/kirja.html, kirja/rakenna.py, kirja/vie_kuittaukset.py, collector/collect.mjs ja testit/totuus.test.mjs) ja julkaise Päivystyskirja uudelleen.
+- Tietokantaan jo tallennetut `tarve`-vastaukset jäävät talteen, mutta niitä ei näytetä. Ne eivät vaikuta mihinkään.
+
 ## 19.12.2026: Tilanteen vanhat kokeilut pois (vk2)
 Samulin päätös 19.12.2026. Ei sääntömuutosta: indeksi, sivun tasot, varjokomennon oma päätös ja puhelin ennallaan.
 
