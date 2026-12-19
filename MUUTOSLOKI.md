@@ -2,6 +2,81 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 19.12.2026: Päätöslaatikko vs. varjokomento – selvitys ja sääntötesti (pl1)
+Ei muutosta. Säännöt, kelisivu, puhelin ja aamuajon kehote ennallaan. Samuli päättää muutoksesta tammikuun kierroksella.
+
+**Miksi**
+- Tavoite on paras mahdollinen ennuste siitä, tarvitseeko lähteä töihin.
+- Coworkin taulukon mukaan 24.11.–18.12. sivun päätöslaatikko lähti 9 kertaa, ja 7 lähdöistä oli turhia. Lisäksi laatikolta meni 17.12. ohi.
+- Varjokomento lähti 7 kertaa: 4 turhaa, ei yhtään ohi.
+
+**Miksi laatikko ja varjokomento olivat eri mieltä**
+- **Jäätävä sade (24.11. klo 18, 7.12. klo 22 ja 8.12. klo 18), laatikko lähti turhaan:**
+  - Laatikon kortti syttyy Digitrafficin jäätävän sateen ennusteesta, kun alueen kylmimmän tieosuuden ennuste on alle −1 °C. Ilmatieteen laitoksen ennusteessa ei ollut sadetta yhtenäkään näistä illoista.
+  - Kortti ei katso, onko tie kuiva tai suolattu.
+  - Varjokomento laskee jäätävän sateen vain, kun aseman oma tienpinta on alle −1 °C. Asemilla tienpinta oli plussalla.
+  - Lisäksi kuivan tien rajaus (dk1, 24.11.) ja suolarajaus (7.12. ja 8.12.) pitivät varjon seurannassa.
+- **Liukkaudentorjunta (5.11. klo 22), laatikko lähti turhaan:**
+  - Laatikon kortti nostaa kuurariskin toimenpiteeksi, kun kuuraaminen on alkanut millä tahansa asemalla.
+  - Varjokomento vaatii, että kuuraaminen on alkanut juuri sillä asemalla, jolla riski on. Itäsalmella ja Keimolassa se ei ollut alkanut.
+- **Kuura mahdollinen – seuraa (6.11. ja 17.12. klo 18), varjo lähti oikein:**
+  - Varjokomennon toimenpide tuli Digitrafficin tiesääennusteen liukkausvaroituksesta (6.11. seitsemällä ja 17.12. neljällä asemalla).
+  - Laatikossa ei ole korttia tälle varoitukselle. Laatikko näki vain kuurariskin ilman alkanutta kuuraamista ja jäi seurantaan.
+  - Kuivan tien rajaus (dk1) ei ollut syy: 17.12. tie oli kostea, ja 6.11. rajausta ei vielä ollut.
+  - Nykysäännöillä dk1 olisi kuitenkin todennäköisesti rajannut 6.11., koska tie oli kuiva.
+  - Sama varoitus antoi varjolle turhan lähdön neljänä yönä (3.11., 7.11., 8.11. ja 19.11.), kun se oli vain 1–3 asemalla.
+- Laskenta-ikkuna (10 h tai klo 08 asti) ei selitä yhtäkään eroa.
+
+**Sääntötesti 3.11.–18.12.**
+- Testi kattaa kaikki 2 209 tallennettua ajoa ja 39 yötä (ilman lumijaksoa). Lähtöjä piti tehdä 8 yönä.
+- Muunnelmat:
+  - A = nykyinen laatikko;
+  - B = laatikon taso on varjokomennon taso;
+  - C = kortti ei nosta laatikkoa varjokomennon yläpuolelle.
+- Illan lähtöpäätös klo 22 (toimenpide klo 18 tai 22):
+
+| | Lähtöjä | Oikein | Myöhässä | Turhia | Ohi |
+|---|---|---|---|---|---|
+| Päivystäjä (laaja suolaus klo 18–08) | 15 | 7 | 1 | 7 | 0 |
+| A nykyinen laatikko | 17 | 6 | 1 | 10 | 1 (17.12.) |
+| B = varjokomento | 18 | 7 | 1 | 10 | 0 |
+| C laatikko enintään varjokomento | 13 | 6 | 1 | 6 | 1 (17.12.) |
+
+- Myöhässä on kaikilla 27.11., koska olosuhde alkoi ennen ensimmäistä lähtöä.
+- 24.11.–18.12. (18 yötä, 3 lähtöyötä):
+  - A: 9 lähtöä, 7 turhaa, 1 ohi;
+  - B: 7 lähtöä, 4 turhaa, 0 ohi;
+  - C: 6 lähtöä, 4 turhaa, 1 ohi.
+- **Klo 18 tallennus yksin:**
+  - A: 12 lähtöä, 7 turhaa, 3 ohi;
+  - B: 15 lähtöä, 8 turhaa, 1 ohi;
+  - C: 10 lähtöä, 5 turhaa, 3 ohi.
+- **Lumijakso 10.–16.12. (erikseen):** kaikki muunnelmat samat, 6 lähtöä ja 6 oikein.
+- Luvut ovat samat kuin Coworkin taulukossa, kun Coworkin "oikein" sisältää myöhässä-lähdön ja päivystäjä lasketaan laajasta suolauksesta.
+- **Muuttuvat ajot:**
+  - B muuttaa 491 ajoa ja 13 yön klo 18/22 tallennusta.
+  - C muuttaa 162 ajoa (vain alaspäin) ja 6 yön tallennusta.
+- **C:n riski:** C laskisi myös havaintokortit varjon tasolle, kuten "Asemat hälyttävät nyt", "Lumisadetta nyt" ja Auraus.
+  - Näin olisi käynyt myös kahtena lähtöyönä (14.11. ja 20.11.), mutta ei klo 18 tai 22 päätöksessä.
+- **Mihin muunnelma vaikuttaisi:**
+  - Puhelin ja ruudut eivät muutu missään muunnelmassa.
+  - Tilannerivi muuttuisi: taso, välilehden merkki ja muutospilleri. B:ssä puhelinrivi katoaisi ja tilanneriville tarvittaisiin varjokomennon otsikko.
+  - sivupaatos.json muuttuisi (taso, klo 18/22 tallennukset ja aamuvertailu), ja sen kautta Päivystyskirjan aamuvertailu.
+
+**Tarkistus**
+- Toisto:
+  - `node testit/ehdotukset/pl1/ajot.mjs ../Vantaakeli origin/main ajot.json`
+  - `node testit/ehdotukset/pl1/saantotesti.mjs ../Vantaakeli ajot.json`
+  - Vantaakeli tarvitsee koko git-historian.
+- Totuus tuottaa samat 8 lähtöyötä kuin Coworkilla.
+- Yöpaketin varjokomento ja saman ajon komento.json ovat kaikissa tallennuksissa samat.
+- Täysi raportti: Vantaakeli-laskenta testit/ehdotukset/pl1-saantotesti.md.
+- Testit ennallaan: säännöt 1 512 tapausta, totuus, suola, tilanne, tm ja ilmoitus ok.
+
+**Palautus**
+- Mitään ei muuttunut, joten palautettavaa ei ole.
+- Raportti ja skriptit (testit/ehdotukset/pl1*) voi poistaa tarvittaessa.
+
 ## 19.12.2026: Päivystyskirjan kuittaukseen "Tarvittiinko toimenpide?" (kt7)
 Samulin päätös 19.12.2026. Ei sääntömuutosta: aamuvertailun totuus, kelisivu, varjokomento ja puhelin ennallaan.
 
