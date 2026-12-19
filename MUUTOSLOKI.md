@@ -2,6 +2,43 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 18.12.2026: Keimolan lumi/jää anturilla pois totuudesta (kt6b) ja yksi totuusversio (tv1)
+Samulin päätös, kt6:n jatko. Ei sääntömuutosta: indeksi, sivun tasot, hälytysrajat ja puhelinviestit ennallaan.
+
+**Mitä muuttui**
+1. **Keimola (1041):** lumi/jää anturilla ei ole Keimolalla olosuhde (S′ eikä D).
+   - Ehto käyttää Keimolan tienpintaa ja tienpinnan tilaa, jotka ovat olleet pois hälytyksistä kierroksesta 2 alkaen.
+   - Keimolalla totuutena on nyt vain mitattu liukas (kitka).
+2. **Totuusversio yhtenäistetty:** yötiedostojen tv oli "DS", vaikka sivupaatos ja yön uudelleenlaskenta olivat "DS2".
+   - Nyt kaikki ovat samaa versiota DS3: yötiedosto (tv ja l1), varjokomennon aamuvertailu ja sivupaatos.
+   - Vanha "DS"-yötiedosto kelpaa edelleen, kunnes se on laskettu uudelleen.
+   - Seuraava täysi keruuajo laskee yöt, aamuvertailut ja sivupaatos-historian kerran uudelleen.
+
+**Vaikutus (paikallinen uudelleenlaskenta 3.11.–17.12., 45 yötä)**
+- Muuttuneita asemaöitä on 7, kaikki Keimolaa: 22.11. ja 10.–15.12.
+- Joka yönä olosuhde on edelleen mitattu liukas. Vain "lumi/jää anturilla" poistui olosuhteiden luettelosta.
+- Keimolan olosuhteen alku siirtyi kolmena yönä kitkan alkuun:
+  - 22.11. klo 03.47 → 04.17;
+  - 11.12. klo 18.17 → 00.17;
+  - 12.12. klo 18.17 → 18.47.
+  Yön olosuhde alkoi kaikkina näinä öinä muilla asemilla jo aiemmin tai samaan aikaan.
+- Tulokset eivät muutu:
+  - Sivun päätös S′: oikein 23, aiheellinen 18, ohi 2, turha 2.
+  - D: oikein 20, aiheellinen 16, ohi 7, turha 2.
+  - Yöarvio: oikein 21, jo alkanut 10, ajoissa 8, turha 4, myöhässä 1, ohi 1.
+- Kaikkien 69 yötiedoston tv ja l1 ovat uudelleenlaskennan jälkeen DS3.
+
+**Testit**
+- totuus.test.mjs:
+  - Keimolan lumi/jää ei ole olosuhde;
+  - lumi/jää ja kitka → vain mitattu liukas;
+  - totuusversiot ovat yksi DS3, ja tvDS hyväksyy DS:n ja DS3:n.
+- Muut testit (säännöt 1 512 tapausta ennallaan, tilanne, ilmoitus, suola, tm): ok.
+
+**Palautus**
+- Revertoi kt6b/tv1 Vantaakeli-laskennassa ja keli-data.yml:n pd1-ehto.
+- Totuusversio palaa: yötiedostot DS, uudelleenlaskenta ja sivupaatos DS2. Seuraava täysi ajo laskee historian kerran uudelleen.
+
 ## 18.12.2026: Kierros 3b, Samulin päätökset
 Sääntömuutos vain kohdassa 2 (puhelin). Liukkausindeksi, sivun tasot ja hälytysrajat ennallaan.
 
@@ -58,7 +95,7 @@ Sääntömuutos vain kohdassa 2 (puhelin). Liukkausindeksi, sivun tasot ja häly
 ### 3. Keimolan (1041) tienpinta pois totuudesta (kt6)
 **Mitä muuttui**
 - Keimolalla kuura ja märkä tie pakkasella eivät ole olosuhde (S′ eikä D).
-- Mitattu liukas (kitka) ja lumi/jää anturilla lasketaan edelleen.
+- Mitattu liukas (kitka) ja lumi/jää anturilla lasketaan edelleen (lumi/jää poistettu myöhemmin, kt6b).
 - Yötiedostot, aamuvertailut ja sivupaatos-historia lasketaan uudelleen seuraavassa täydessä ajossa (totuusversio DS2).
 
 **Muuttuneet asemayöt (Keimola, 3.11.–17.12.)**
