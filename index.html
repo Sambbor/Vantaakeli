@@ -139,7 +139,7 @@ footer a{color:var(--accent)}
 .act-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .act h3{font-size:20px}
 .act-when{font-weight:600;margin:4px 0 6px;font-size:14px} .act-where{color:var(--ink,inherit)}
-.status-line{margin:0 0 12px;padding:12px 14px 0;border-radius:8px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--na)}
+.status-line{margin:0 0 14px;padding:13px 15px 0;border-radius:10px;background:var(--panel);border:1.5px solid var(--line);border-left:6px solid var(--na);box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .status-line .sl-main > button{all:unset;cursor:pointer;display:block;line-height:1.35}
 .status-line .sl-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .status-line .sl-title{font:700 21px/1.25 var(--f-display)}
@@ -150,7 +150,7 @@ footer a{color:var(--accent)}
 .sl-mk1{margin-top:6px;max-width:100%} .status-line button.mk1-b{display:inline-block;box-sizing:border-box;font-size:13px;line-height:1.3;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:12px;padding:3px 10px;min-height:0;cursor:pointer;border:1px solid currentColor;background:transparent}
 .status-line button.mk1-b:focus-visible{outline:2px solid currentColor;outline-offset:2px} .status-line button.mk1-up{color:var(--bad)} .status-line button.mk1-down{color:var(--ok)} .mk1-ok{display:inline-block;font-size:12.5px;font-weight:600;color:var(--ok);padding:2px 9px;border-radius:999px;border:1px solid var(--ok);background:var(--ok-bg)} .mk1-det{font-size:13px;color:var(--muted);margin:4px 0 0 4px;overflow-wrap:anywhere} body.wall .mk1-det{display:none}
 .status-line .sl-main{padding-bottom:10px}
-.sl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;margin:0 -14px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 8px 0}
+.sl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;margin:0 -15px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 9px 0}
 .sl-facts:empty{display:none}
 .fact{padding:9px 14px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:inherit;font:inherit;min-height:0;display:flex;flex-direction:column;gap:1px;min-width:0;text-align:left}
 .fact.fact-go{cursor:pointer;transition:background .15s}
@@ -163,7 +163,7 @@ footer a{color:var(--accent)}
 .fact.bad .v{color:var(--bad)} .fact.warn .v{color:var(--warn)}
 .status-line:not([hidden]) ~ .summary{display:none}
 body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-facts{display:none} body.wall .status-line{padding-bottom:0}
-.night-line{margin:-4px 0 12px;padding:10px 12px 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.night-line{margin:0 0 14px;padding:10px 12px 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
 .night-line .nl-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
 .night-line .nl-h b{color:var(--ink);font-weight:700}
 .nl-sw{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -183,7 +183,7 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .night-line .nl-lg{font-size:11.5px;color:var(--muted);margin-top:4px}
 .night-line .nl-c{cursor:pointer} .night-line .nl-c.sel{outline:2px solid var(--accent);outline-offset:-1px;opacity:1} .night-line .nl-c:focus-visible{outline:2px solid var(--accent)}
 .night-line .nl-x{font-size:12.5px;margin-top:6px;padding:6px 9px;border-radius:5px;background:var(--soft);color:var(--ink)}
-.status-line.s-bad{border-left-color:var(--bad);background:var(--bad-bg,var(--panel))} .status-line.s-warn{border-left-color:var(--warn)} .status-line.s-info{border-left-color:var(--accent)} .status-line.s-ok{border-left-color:var(--ok)}
+.status-line.s-bad{border-left-color:var(--bad);border-color:var(--bad);background:var(--bad-bg,var(--panel))} .status-line.s-warn{border-left-color:var(--warn);border-color:var(--warn)} .status-line.s-info{border-left-color:var(--accent)} .status-line.s-ok{border-left-color:var(--ok)}
 .act-calm{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;background:var(--panel);font-size:14px;color:var(--muted)}
 .act-calm .calm-ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font-weight:700}
 .act ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:3px}
@@ -193,6 +193,20 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .link-btn,.status-line .link-btn{all:unset;display:inline;cursor:pointer;color:var(--accent);text-decoration:underline;font-size:13px} .link-btn:focus-visible{outline:2px solid var(--accent)}
 .night-sum{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
 .nb-d,.kmore{margin-top:8px} .nb-d{margin-bottom:8px} .nb-d > summary{cursor:pointer;font-weight:600;margin:4px 0}
+.t3-sec{margin-bottom:10px}
+.t3-det{background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.t3-det[open]{background:var(--panel)}
+.t3-det > summary{cursor:pointer;list-style:none;padding:10px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px 12px;font-size:13.5px;color:var(--muted)}
+.t3-det > summary::-webkit-details-marker{display:none}
+.t3-det > summary:hover{color:var(--ink)}
+.t3-sum-l{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;flex:1}
+.t3-sum-l .t3-k{font:700 14.5px var(--f-display);color:var(--ink);letter-spacing:.01em}
+.t3-sum-r{font-size:12.5px;font-weight:600;color:var(--accent);white-space:nowrap;flex:none;padding-top:1px}
+.t3-det[open] .t3-sum-r::after{content:"Sulje ▴"}
+.t3-det:not([open]) .t3-sum-r::after{content:"Avaa ▸"}
+.t3-body{padding:12px 14px;border-top:1px solid var(--line)}
+.t3-body-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.t3-body-h .note{font-size:12.5px;color:var(--muted)}
 .act-cams{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px} li:has(> .act-cams){list-style:none}
 .act-cams a{width:150px;max-width:31%;color:inherit;text-decoration:none}
 .act-cams img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block;background:var(--soft)}
@@ -235,13 +249,14 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 #map-svg .place{fill:var(--muted);font:600 15px var(--f-body);text-anchor:middle;paint-order:stroke;stroke:var(--mapbg);stroke-width:4px}
 #map-svg .mcam rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.5;cursor:pointer}
 #map-svg .mcam:hover rect,#map-svg .mcam:focus rect{fill:var(--accent)}
-#map-svg .mst circle{stroke-width:4;fill:var(--panel)}
+#map-svg .mst rect{stroke-width:2.5;fill:var(--panel)}
+#map-svg .mst circle{stroke-width:3;fill:var(--panel)}
 #map-svg .mst text{font:700 13px var(--f-mono);text-anchor:middle;fill:var(--ink)}
-#map-svg .t-w circle{stroke:var(--ok)} #map-svg .t-c0 circle{stroke:var(--warn)} #map-svg .t-c1 circle{stroke:var(--cold)}
-#map-svg .t-c2 circle{stroke:var(--deep);fill:var(--deep)} #map-svg .t-c2 text{fill:var(--panel)} #map-svg .t-na circle{stroke:var(--na)}
-#map-svg .mwarn circle{stroke:var(--bad);stroke-dasharray:5 3}
+#map-svg .t-w rect,#map-svg .t-w circle{stroke:var(--ok)} #map-svg .t-c0 rect,#map-svg .t-c0 circle{stroke:var(--warn)} #map-svg .t-c1 rect,#map-svg .t-c1 circle{stroke:var(--cold)}
+#map-svg .t-c2 rect,#map-svg .t-c2 circle{stroke:var(--deep);fill:var(--deep)} #map-svg .t-c2 text{fill:var(--panel)} #map-svg .t-na rect,#map-svg .t-na circle{stroke:var(--na)}
+#map-svg .mwarn rect,#map-svg .mwarn circle{stroke:var(--bad);stroke-dasharray:5 3}
 .map-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);padding:8px 12px}
-.map-legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid;vertical-align:-2px;margin-right:4px}
+.map-legend i{display:inline-block;width:20px;height:13px;border-radius:999px;border:2.5px solid;vertical-align:-2px;margin-right:4px}
 .map-legend i.ln{width:18px;height:5px;border:0;border-radius:2px;vertical-align:middle}
 .u-note{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--warn);background:var(--panel);border-radius:6px;font-size:14px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
@@ -252,6 +267,8 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .list small,.muted{color:var(--muted)}
 .spark{display:block}
 .trend-dn{color:var(--cold);font-weight:600} .trend-up{color:var(--warn);font-weight:600}
+.stc-tr{display:inline-block;font:600 13px/1 var(--f-mono);margin-left:7px;vertical-align:2px}
+.ts-tr{font:600 12px var(--f-mono)}
 #lb-hist span{color:#e6ebf0;font-size:13px;align-self:center}
 .srcbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .src{font:12.5px var(--f-body);padding:4px 10px;min-height:30px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
@@ -260,7 +277,7 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .src b{font-weight:600}
 .src-tg{color:var(--muted)}
 td.name small.fault{color:var(--warn);font-weight:600}
-#map-svg .mfault circle{stroke:var(--na);stroke-dasharray:3 3;fill:var(--panel)} #map-svg .mfault text{fill:var(--na)} #map-svg .moff{opacity:.45}
+#map-svg .mfault rect,#map-svg .mfault circle{stroke:var(--na);stroke-dasharray:3 3;fill:var(--panel)} #map-svg .mfault text{fill:var(--na)} #map-svg .moff{opacity:.45}
 #map-svg .rd-t-w{stroke:var(--ok)} #map-svg .rd-t-c0{stroke:var(--warn)} #map-svg .rd-t-c1{stroke:var(--cold)} #map-svg .rd-t-c2{stroke:var(--deep)} #map-svg .rd-t-na{stroke:var(--na)}
 #map-svg .rd.br{stroke-width:13;stroke-linecap:butt}
 .map-legend .lg-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px} .map-legend .lg-g b{color:var(--ink);font-weight:600;margin-right:2px} .map-legend .lg-g i{margin-right:0}
@@ -268,7 +285,8 @@ td.name small.fault{color:var(--warn);font-weight:600}
 #radar-legend{display:inline-flex;flex-wrap:wrap;gap:4px 12px}
 td.coldest{white-space:normal;min-width:180px;font-size:13px}
 td.coldest b{font-family:var(--f-mono)}
-#map-svg .wk{fill:none;stroke-width:3;stroke-linecap:round}
+#map-svg .wk{fill:none;stroke-width:2.5;stroke-linecap:round}
+#map-svg .wk.wk-fresh{stroke-width:3.6px}
 #map-svg circle.wk{stroke:none}
 #map-svg .wk-salt{stroke:var(--salt)} #map-svg circle.wk-salt{fill:var(--salt)}
 #map-svg .wk-plow{stroke:var(--plow)} #map-svg circle.wk-plow{fill:var(--plow)}
@@ -302,12 +320,12 @@ body.wall .tabs{display:none}
 .map-zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
 .map-zoom button{width:42px;height:42px;min-height:42px;padding:0;font:700 20px/1 var(--f-body);box-shadow:0 1px 4px rgba(0,0,0,.22)}
 .map-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:var(--panel);padding:2px 8px;border-radius:4px;opacity:.9;pointer-events:none;z-index:2}
-#map-svg .rd,#map-svg .wk,#map-svg .mst circle,#map-svg .mcam rect{vector-effect:non-scaling-stroke}
-#map-svg .rd{stroke-width:6px} #map-svg .rd.br{stroke-width:11px} #map-svg .rd-other{stroke-width:3.5px} #map-svg .wk{stroke-width:2.5px}
-#map-svg .mst circle{stroke-width:3px} #map-svg .mst{cursor:pointer}
+#map-svg .rd,#map-svg .wk,#map-svg .mst rect,#map-svg .mst circle,#map-svg .mcam rect{vector-effect:non-scaling-stroke}
+#map-svg .rd{stroke-width:6px} #map-svg .rd.br{stroke-width:11px} #map-svg .rd-other{stroke-width:3.5px} #map-svg .wk{stroke-width:2.4px}
+#map-svg .mst rect{stroke-width:2.5px} #map-svg .mst circle{stroke-width:2.5px} #map-svg .mst{cursor:pointer}
 #map-svg .mst text,#map-svg .place{font-size:inherit}
 @media (max-width:700px){
-  body{padding:0 12px calc(78px + env(safe-area-inset-bottom));font-size:15px}
+  body{padding:0 12px calc(82px + env(safe-area-inset-bottom));font-size:15px}
   header.top{padding:10px 0 8px;margin-bottom:8px;gap:6px}
   header h1{font-size:20px;overflow-wrap:anywhere} .plate{font-size:13px;padding:3px 7px} header .sub{display:none}
   .brand{min-width:0}
@@ -316,19 +334,19 @@ body.wall .tabs{display:none}
   .srcbar{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 10px;padding:0 12px;scrollbar-width:none}
   .srcbar::-webkit-scrollbar{display:none}
   .src{flex:none}
-  .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;padding:4px 2px env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -2px 10px rgba(0,0,0,.12);justify-content:space-around;overflow:visible;gap:0}
-  .tab{flex:1 1 0;min-width:0;min-height:54px;flex-direction:column;gap:2px;font-size:11px;padding:5px 1px 6px;border-radius:0;border-bottom:0;border-top:3px solid transparent;margin:0}
+  .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:8;margin:0;padding:2px 2px calc(4px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -3px 14px rgba(0,0,0,.14);justify-content:space-around;overflow:visible;gap:0}
+  .tab{flex:1 1 0;min-width:0;min-height:56px;flex-direction:column;gap:2px;font-size:11.5px;padding:5px 1px 6px;border-radius:0;border-bottom:0;border-top:3px solid transparent;margin:0}
   .tab:hover{border-bottom:0}
-  .tab[aria-selected=true]{border-top-color:var(--accent);border-bottom:0}
+  .tab[aria-selected=true]{border-top-color:var(--accent);border-bottom:0;background:var(--soft)}
   .tab svg{width:21px;height:21px}
   .tab .l{display:none} .tab .s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .tab .dot{top:5px;right:calc(50% - 17px)}
-  section{margin-bottom:20px}
+  section{margin-bottom:18px}
   .sec-h h2{font-size:19px} .sec-h .note,.act-settings{display:none}
   .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
   .tile{padding:7px 10px} .tile .k{font-size:10.5px;letter-spacing:.05em} .tile .v{font-size:19px} .tile .d{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .act{padding:10px 12px} .act h3{font-size:18px} .actions{gap:8px}
-  .status-line{padding:10px 12px 0} .status-line .sl-title{font-size:18px} .status-line .sl-sub{font-size:14px}
+  .status-line{padding:11px 12px 0} .status-line .sl-title{font-size:18px} .status-line .sl-sub{font-size:14px}
   .sl-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -12px -1px}
   .fact{padding:8px 12px;border-bottom:1px solid var(--line)} .fact:nth-child(2n){border-right:0} .fact .v{font-size:17px} .fact .d{font-size:12px} .fact:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
   .map-box::before{padding-top:0!important}
@@ -408,7 +426,9 @@ body.wall .tabs{display:none}
 .mg-pill .mp-ix{font:700 11.5px var(--f-mono);padding:1px 5px;border-radius:4px}
 .mg-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
 .mg-bar-l,.mg-bar-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.mg-bar select{font-weight:600;max-width:100%}
+.mg-nav{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.mg-step{width:36px;min-width:36px;height:36px;min-height:36px;padding:0;font:700 20px/1 var(--f-body);display:inline-flex;align-items:center;justify-content:center;background:var(--soft)}
+.mg-bar select{font-weight:600;max-width:100%;min-width:0}
 .mg-win{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .mg-win button{border:0;border-radius:0;min-height:34px;padding:4px 10px;font-size:12.5px;background:var(--panel);color:var(--muted)}
 .mg-win button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
@@ -418,7 +438,11 @@ body.wall .tabs{display:none}
 .mg-now .mg-cam img{width:100%;height:100%;object-fit:cover;display:block;background:var(--soft)}
 .mg-now b{font:600 16px var(--f-mono)} .mg-now .hot b{color:var(--bad)} .mg-now .ok b{color:var(--ok)}
 @media (max-width:700px){
-  .mg-pills{padding:6px 10px} .mg-bar{padding:6px 10px;gap:6px}
+  .mg-pills{display:none} .mg-bar{padding:8px 10px;gap:8px}
+  .mg-bar-l{width:100%} .mg-nav{display:flex;width:100%;gap:6px}
+  .mg-nav select{flex:1;min-width:0;min-height:44px;font-size:14.5px}
+  .mg-step{width:44px;min-width:44px;height:44px;min-height:44px;font-size:22px}
+  .mg-bar-r{width:100%;justify-content:space-between}
   .mg-now{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px;padding:7px 10px}
   .mg-now span{font-size:10px} .mg-now b{font-size:13.5px} .mg-readout{padding:6px 10px;font-size:12px}
 }
@@ -584,14 +608,24 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <div class="panel top-st hide-wall" id="top-stations" hidden></div>
   </section>
 
-  <section id="night" class="hide-wall" data-tab="tilanne" hidden>
-    <div class="sec-h"><h2>Viime yö</h2><span class="note">Klo 18–08: mitä asemat mittasivat, varoittiko oma ennuste ajoissa ja mitä tehtiin</span></div>
-    <div class="panel" id="night-body"></div>
+  <section id="komento" class="hide-wall t3-sec" data-tab="tilanne" hidden>
+    <details class="t3-det" id="komento-det">
+      <summary><span class="t3-sum-l"><span class="t3-k">Varjokomento</span><span id="komento-sum"></span></span><span class="t3-sum-r"></span></summary>
+      <div class="t3-body">
+        <div class="sec-h t3-body-h"><h2>Varjokomento</h2><span class="note">Sivu ehdottaa illan toimenpiteet liukkausindeksin perusteella (tallennus klo 18 ja 22). Puhelimen toimenpideviesti tulee tästä. Aamulla ehdotusta verrataan asemien mittauksiin ja urakan toteumiin.</span></div>
+        <div id="komento-body"></div>
+      </div>
+    </details>
   </section>
 
-  <section id="komento" class="hide-wall" data-tab="tilanne" hidden>
-    <div class="sec-h"><h2>Varjokomento</h2><span class="note">Sivu ehdottaa illan toimenpiteet liukkausindeksin perusteella (tallennus klo 18 ja 22). Puhelimen toimenpideviesti tulee tästä. Aamulla ehdotusta verrataan asemien mittauksiin ja urakan toteumiin.</span></div>
-    <div class="panel" id="komento-body"></div>
+  <section id="night" class="hide-wall t3-sec" data-tab="tilanne" hidden>
+    <details class="t3-det" id="night-det">
+      <summary><span class="t3-sum-l"><span class="t3-k">Viime yö</span><span id="night-sum"></span></span><span class="t3-sum-r"></span></summary>
+      <div class="t3-body">
+        <div class="sec-h t3-body-h"><h2>Viime yö</h2><span class="note">Klo 18–08: mitä asemat mittasivat, varoittiko oma ennuste ajoissa ja mitä tehtiin</span></div>
+        <div id="night-body"></div>
+      </div>
+    </details>
   </section>
 
   <section id="slip" data-tab="liukkaus">
@@ -622,7 +656,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
       <details class="lgd" id="map-lgd" open><summary>Selite</summary><div class="map-legend">
         <span class="lg-g"><b>Asemat, tie nyt</b> <i style="border-color:var(--ok)"></i>yli +2 <i style="border-color:var(--warn)"></i>0…+2 <i style="border-color:var(--cold)"></i>−2…0 <i style="border-color:var(--cold);background:var(--cold)"></i>alle −2 °C <i style="border-color:var(--bad);border-style:dashed"></i>varoitus <i style="border-color:var(--na);border-style:dashed"></i>vika</span>
         <span class="lg-g"><b>Tiet</b> <span id="lg-road"></span></span>
-        <span class="lg-g"><b>Työt</b> <i class="ln" style="background:var(--salt)"></i>suolaus <i class="ln" style="background:var(--plow)"></i>auraus <i class="ln" style="background:repeating-linear-gradient(90deg,var(--sand) 0 5px,transparent 5px 8px)"></i>hiekoitus <i class="ln" style="background:var(--level)"></i>tasaus <span class="muted">(haalea = vanhempi)</span></span>
+        <span class="lg-g"><b>Työt</b> <i class="ln" style="background:var(--salt)"></i>suolaus <i class="ln" style="background:var(--plow)"></i>auraus <i class="ln" style="background:repeating-linear-gradient(90deg,var(--sand) 0 5px,transparent 5px 8px)"></i>hiekoitus <i class="ln" style="background:var(--level)"></i>tasaus <span class="muted">(kirkas &lt; 2 h · haalea 2–6 h+)</span></span>
         <span class="lg-g">▭ kelikamera – näkyy lähennettäessä <span id="radar-legend"></span></span>
       </div></details>
     </div>
@@ -649,7 +683,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <div class="panel mg">
       <div class="mg-pills" id="mg-pills" aria-label="Valitse asema"></div>
       <div class="mg-bar">
-        <div class="mg-bar-l"><label for="mg-st" class="lg">Asema</label><select id="mg-st"></select><span class="muted" id="mg-info"></span></div>
+        <div class="mg-bar-l"><label for="mg-st" class="lg">Asema</label><div class="mg-nav"><button type="button" id="mg-prev" class="mg-step" aria-label="Edellinen asema" title="Edellinen asema">‹</button><select id="mg-st" aria-label="Valitse asema"></select><button type="button" id="mg-next" class="mg-step" aria-label="Seuraava asema" title="Seuraava asema">›</button></div><span class="muted" id="mg-info"></span></div>
         <div class="mg-bar-r">
           <div class="mg-win" id="mg-win" role="group" aria-label="Aikaikkuna">
             <button type="button" data-w="24" aria-pressed="false">−6…+18 h</button>
@@ -876,10 +910,30 @@ async function loadFMI(){
   return [...byT.values()].sort((a,b)=>a.t<b.t?-1:1).map(r => ({...r, risk: isRisk(r)}));
 }
 
+function roadTrend(s){
+  const d = s && s.values && s.values.TIE_1_DERIVAATTA;
+  if(d && d.value != null && isFinite(d.value)) return d.value;
+  const pts = state.hist && state.hist[s.id] && state.hist[s.id].pts;
+  if(!pts || pts.length < 2) return null;
+  const last = pts[pts.length - 1]; if(last[1] == null) return null;
+  let ref = null;
+  for(let i = pts.length - 2; i >= 0; i--){
+    const dt = (last[0] - pts[i][0]) / 36e5;
+    if(dt >= 0.75 && dt <= 3.5 && pts[i][1] != null){ ref = pts[i]; if(dt >= 1) break; }
+  }
+  return ref ? (last[1] - ref[1]) / ((last[0] - ref[0]) / 36e5) : null;
+}
+function trendHtml(d, compact){
+  if(d == null || !isFinite(d)) return compact ? '' : '–';
+  const cls = d <= -0.3 ? 'trend-dn' : d >= 0.3 ? 'trend-up' : 'muted';
+  const sym = d <= -0.3 ? '↘' : d >= 0.3 ? '↗' : '→';
+  if(compact) return '<span class="ts-tr '+cls+'" title="Tienpinnan suunta '+n1(d)+' °C/h">'+sym+'</span>';
+  return '<span class="'+cls+'">'+sym+' '+n1(d)+'°/h</span>';
+}
 function renderStations(){
   const el = $('#stations-body');
   if(!state.stations.length){ el.innerHTML='<div class="status">Ei asemia.</div>'; return; }
-  let h = '<table><thead><tr><th>Asema</th><th>Mitattu</th><th>Tie °C</th><th>Trendi</th><th>24 h</th><th>Ilma °C</th><th>Kastep. °C</th><th>Tie–kastep.</th><th title="Kuurakertymä °C·h: tienpinta kastepistettä kylmempi × tunnit. 4 °C·h ≈ mahdollisesti liukas">Kuura °C·h</th><th>Keli</th><th>Varoitus</th><th>Kitka</th><th>Sade</th><th title="Aseman mittaama sademäärä viimeisen 12 tunnin aikana (sateen intensiteetistä)">Sade 12 h mm</th><th>Tuuli m/s</th><th>Näk. km</th></tr></thead><tbody>';
+  let h = '<table><thead><tr><th>Asema</th><th>Mitattu</th><th>Tie °C</th><th>Suunta</th><th>24 h</th><th>Ilma °C</th><th>Kastep. °C</th><th>Tie–kastep.</th><th title="Kuurakertymä °C·h: tienpinta kastepistettä kylmempi × tunnit. 4 °C·h ≈ mahdollisesti liukas">Kuura °C·h</th><th>Keli</th><th>Varoitus</th><th>Kitka</th><th>Sade</th><th title="Aseman mittaama sademäärä viimeisen 12 tunnin aikana (sateen intensiteetistä)">Sade 12 h mm</th><th>Tuuli m/s</th><th>Näk. km</th></tr></thead><tbody>';
   for(const s of state.stations){
     const v = k => s.values && s.values[k];
     const num = k => v(k) ? n1(v(k).value) : '–';
@@ -891,10 +945,11 @@ function renderStations(){
     const fr = v('KITKA1_LUKU') || v('KITKA1');
     const t = s.measured ? ageMin(s.measured) : null;
     const iss = stationIssues(s);
+    const trd = roadTrend(s);
     h += '<tr><td class="name"><button type="button" class="linkbtn" data-mg="'+s.id+'" title="Avaa meteogrammi">'+esc(s.name)+'</button><small>'+esc(s.municipality||'')+' · asema '+s.id+'</small>'+(iss.off?'<small class="muted">Pois käytöstä: '+esc(offTxt(iss.off))+'</small>':iss.crit.length||iss.minor.length?'<small class="fault">Tarkista: '+esc(iss.crit.concat(iss.minor).join(', '))+'</small>':'')+'</td>'
       + '<td class="num'+(t>30?' age-old':'')+'">'+(s.measured?fmtT(s.measured):'–')+'</td>'
       + '<td class="num"><b>'+num('TIE_1')+'</b>'+(v('TIE_1') && v('TIE_1').lane && v('TIE_1').lane!==1 ? '<small class="muted" title="Kaistan 1 anturi puuttuu tai on vikana: tienpinta kaistalta '+v('TIE_1').lane+'"> kaista '+v('TIE_1').lane+'</small>' : '')+'</td>'
-      + (()=>{ const d = v('TIE_1_DERIVAATTA'); if(!d) return '<td class="num">–</td>'; const x = d.value; return '<td class="num '+(x<=-0.3?'trend-dn':x>=0.3?'trend-up':'')+'">'+(x<=-0.3?'↓ ':x>=0.3?'↑ ':'→ ')+n1(x)+'</td>'; })()
+      + '<td class="num">'+trendHtml(trd)+'</td>'
       + '<td>'+spark(state.hist[s.id] && state.hist[s.id].pts)+'</td>'
       + '<td class="num">'+num('ILMA')+'</td><td class="num">'+num('KASTEPISTE')+'</td>'
       + '<td class="num"'+diffCls+'>'+n1(diff)+'</td>'
@@ -923,7 +978,7 @@ function renderStations(){
   for(const k of sorted){ const st = k.st, s = st;
     const val = kk => s.values && s.values[kk] ? s.values[kk].value : null;
     const dsc = kk => s.values && s.values[kk] ? (s.values[kk].sensorValueDescriptionFi || '') : '';
-    const r = val('TIE_1'), d = val('TIE_1_DERIVAATTA'), wv = val('VAROITUS_1'), iss = k.iss;
+    const r = val('TIE_1'), d = roadTrend(s), wv = val('VAROITUS_1'), iss = k.iss;
     const dew = val('KASTEPISTE'), diff = (r!=null && dew!=null) ? r-dew : null, old = s.measured && ageMin(s.measured) > 30;
     const kv = (lbl, v, cls) => '<div'+(cls?' class="'+cls+'"':'')+'><span>'+lbl+'</span><b>'+v+'</b></div>';
     const fa = r!=null && iss.ok ? stationFrostAcc(s) : null;
@@ -932,7 +987,7 @@ function renderStations(){
     c += '<article class="stc rb-'+(k.risk >= 50 ? ixc : 'lo')+(old ? ' old' : '')+(iss.ok ? '' : iss.off ? ' off' : ' flt')+'" data-mg="'+s.id+'" title="Avaa meteogrammi">'
       + '<div class="stc-h"><div><b>'+esc(String(s.name).replace(/^Tie \d+,?\s*/,''))+'</b><small>tie '+esc(String(s.road||'–'))+' · '+(s.measured ? '<span'+(old ? ' class="age-old"' : '')+'>mitattu '+fmtT(s.measured)+(old ? ' ('+ageTxt(ageMin(s.measured))+')' : '')+'</span>' : 'ei mittausta')+'</small></div>'
       + '<div class="stc-ix '+ixc+'" title="Liukkausindeksi: suurin seuraavan 12 h aikana">'+ixTxt+'</div></div>'
-      + '<div class="stc-t t-'+tempCls(iss.ok?r:null)+'">'+(iss.ok?n1(r):'?')+'<small>°C tie · kaista '+((s.values.TIE_1||{}).lane||1)+(d!=null?' '+(d<=-0.3?'↓':d>=0.3?'↑':'→')+' '+n1(d)+'/h':'')+'</small></div>'
+      + '<div class="stc-t t-'+tempCls(iss.ok?r:null)+'">'+(iss.ok?n1(r):'?')+(d!=null?'<span class="stc-tr">'+trendHtml(d)+'</span>':'')+'<small>°C tie · kaista '+((s.values.TIE_1||{}).lane||1)+'</small></div>'
       + '<div class="stc-sp">'+stSpark(state.hist[s.id] && state.hist[s.id].pts, k.rows)+'</div>'
       + '<div class="stc-k">'+(dsc('KELI_1') ? '<span class="pill p-'+(/kuiva/i.test(dsc('KELI_1'))?'ok':/jää|kuura|lumi|sohjo/i.test(dsc('KELI_1'))?'bad':'warn')+'">'+esc(dsc('KELI_1'))+'</span>' : '')
       + (wv>0 ? ' <span class="pill p-'+(warnBad(wv)?'bad':'warn')+'">'+esc(dsc('VAROITUS_1')||'varoitus')+'</span>' : '')+'</div>'
@@ -1017,12 +1072,28 @@ function mgRiskOf(st){
   let m = -1; for(const c of r.rows) if((c.lead == null || c.lead <= 12.01) && c.idx != null && c.idx > m) m = c.idx;
   return m;
 }
-function renderMgPills(){
-  const box = $('#mg-pills'); if(!box) return;
-  const list = mgStations().map(st=>{
+function mgOrdered(){
+  return mgStations().map(st=>{
     const iss = stationIssues(st), tr = iss.ok ? svv(st,'TIE_1') : null, ix = iss.off ? -1 : mgRiskOf(st);
     return {st, iss, tr, ix};
   }).sort((a,b)=>!!a.iss.off - !!b.iss.off || b.ix - a.ix || (a.tr ?? 99) - (b.tr ?? 99));
+}
+function syncMgSelect(list){
+  const sel = $('#mg-st'); if(!sel || !list.length) return;
+  const n = list.length;
+  sel.innerHTML = list.map((o, i)=>{
+    const nm = String(o.st.name).replace(/^Tie \d+,?\s*/,'');
+    return '<option value="'+o.st.id+'">'+(i+1)+'/'+n+' · '+esc(nm)+(o.tr!=null?' · '+n1(o.tr)+' °C':'')+'</option>';
+  }).join('');
+  if(mg.id && list.some(o=>String(o.st.id)===String(mg.id))) sel.value = String(mg.id);
+  const dis = n <= 1;
+  if($('#mg-prev')) $('#mg-prev').disabled = dis;
+  if($('#mg-next')) $('#mg-next').disabled = dis;
+}
+function renderMgPills(){
+  const list = mgOrdered();
+  syncMgSelect(list);
+  const box = $('#mg-pills'); if(!box) return;
   if(!list.length){ box.innerHTML = ''; return; }
   box.innerHTML = list.map(o=>{
     const on = String(o.st.id) === String(mg.id), nm = String(o.st.name).replace(/^Tie \d+,?\s*/,'');
@@ -1031,16 +1102,31 @@ function renderMgPills(){
   }).join('');
 }
 function fillMgSelect(){
-  const sel = $('#mg-st'); const list = mgStations();
+  const list = mgOrdered();
   const cur = mg.id || (()=>{ try{ return localStorage.getItem(U.key+'-mg'); }catch(e){ return null; } })();
-  sel.innerHTML = list.map(s=>'<option value="'+s.id+'">'+esc(s.name)+' ('+s.id+')</option>').join('');
-  let id = list.some(s=>String(s.id)===String(cur)) ? String(cur) : null;
-  if(!id){ const c = okStations().filter(s=>s.lon && svv(s,'TIE_1')!=null).sort((a,b)=>svv(a,'TIE_1')-svv(b,'TIE_1'))[0]; id = c ? String(c.id) : (list[0] && String(list[0].id)); }
-  sel.value = id || ''; mg.id = id;
+  let id = list.some(o=>String(o.st.id)===String(cur)) ? String(cur) : null;
+  if(!id){ const c = list.find(o=>!o.iss.off && o.tr!=null) || list[0]; id = c ? String(c.st.id) : ''; }
+  mg.id = id;
   renderMgPills();
 }
-$('#mg-st').addEventListener('change', e=>{ mg.id = e.target.value; try{ localStorage.setItem(U.key+'-mg', mg.id); }catch(_){} renderMgPills(); ensureMg(); });
-if($('#mg-pills')) $('#mg-pills').addEventListener('click', e=>{ const b = e.target.closest('button[data-id]'); if(!b) return; mg.id = b.dataset.id; try{ localStorage.setItem(U.key+'-mg', mg.id); }catch(_){} if($('#mg-st').options.length) $('#mg-st').value = mg.id; renderMgPills(); ensureMg(); });
+function selectMg(id){
+  if(!id) return;
+  mg.id = String(id);
+  try{ localStorage.setItem(U.key+'-mg', mg.id); }catch(_){}
+  if($('#mg-st') && $('#mg-st').options.length) $('#mg-st').value = mg.id;
+  renderMgPills();
+  ensureMg();
+}
+function stepMg(delta){
+  const list = mgOrdered(); if(list.length < 2) return;
+  const i = list.findIndex(o=>String(o.st.id) === String(mg.id));
+  const nxt = list[((i < 0 ? 0 : i) + delta + list.length) % list.length];
+  if(nxt) selectMg(nxt.st.id);
+}
+$('#mg-st').addEventListener('change', e=>{ selectMg(e.target.value); });
+if($('#mg-prev')) $('#mg-prev').addEventListener('click', ()=>stepMg(-1));
+if($('#mg-next')) $('#mg-next').addEventListener('click', ()=>stepMg(1));
+if($('#mg-pills')) $('#mg-pills').addEventListener('click', e=>{ const b = e.target.closest('button[data-id]'); if(b) selectMg(b.dataset.id); });
 function syncMgWinUi(){
   document.querySelectorAll('#mg-win button[data-w]').forEach(b=>b.setAttribute('aria-pressed', String(Number(b.dataset.w) === mg.win)));
 }
@@ -1581,6 +1667,8 @@ function renderKomento(){
     H.length ? 'kaikki yöt: samaa mieltä '+agreeN+'/'+H.length : ''].filter(Boolean).join(' · ');
   x = x.slice(0, cut) + '<details class="kmore"'+(komOpen ? ' open' : '')+'><summary>Näytä ehdotus asemittain, aamuvertailu ja kaikki yöt</summary>'
     + jkRow + (ksum ? '<p class="muted" style="margin:0 0 6px">'+esc(ksum)+'</p>' : '') + x.slice(cut) + '</details>';
+  const ksumEl = $('#komento-sum');
+  if(ksumEl) ksumEl.innerHTML = '<span class="pill '+lv[0]+'">'+lv[1]+'</span> <span>'+esc(C.headline)+'</span>';
   el.innerHTML = x + '<p class="muted help" style="margin-top:8px">Ehdotus syntyy, kun liukkausindeksi nousee asemalla 50:een ennen klo 08: toimenpide valmiiksi ennen riskin alkua. Alle −6 °C ehdotetaan hiekoitusta rampeille ja liittymiin, koska suola ei tehoa. Seuranta = indeksi 30–49. Turha = ehdotettiin, mutta liukasta ei mitattu eikä lähellä suolattu. <b>Olosuhde toteutui</b> arvioi tarpeen mittauksista suolauksesta riippumatta: asema mittasi liukasta, aseman kuurakertymä nousi vähintään 4 °C·h:iin tai tie oli märkä, lunta tai jäässä tienpinnan ollessa enintään 0 °C vähintään kahdessa peräkkäisessä mittauksessa (märkyyttä ei lasketa, jos lähellä suolattiin 6 h sisällä eikä satanut, koska se on suolaliuosta). Kostea tie pakkasella ja kuurakertymä 2–4 °C·h näytetään lähellä rajaa olevina, mutta niitä ei lasketa tarpeeksi.</p>';
 }
 const nightOpen = {slip:false, nb:false};
@@ -1595,6 +1683,11 @@ function renderNight(){
   const works = [N.works.salt && N.works.salt.n && N.works.salt.laaja === false ? pistTxt(N.works.salt) : w(N.works.salt,'suolaus'), w(N.works.plow,'auraus'), w(N.works.sand,'hiekoitus')].filter(Boolean);
   const DS = /^DS\d*$/.test(N.tv || ''), D = N.tv === 'D' || DS, tK = s => D ? s.needT : s.slipFirst;
   const slip = N.stations.filter(s=>D ? s.need : s.slipFirst).sort((a,b)=>String(tK(a)).localeCompare(String(tK(b))));
+  const nsumEl = $('#night-sum');
+  if(nsumEl){
+    const parts = ['Yö '+day, S.coldest ? 'alin '+n1(S.coldest.tr)+' °C' : '', D ? (S.needStations ? 'olosuhde '+S.needStations+'/'+S.stations : 'ei liukkausolosuhdetta') : (S.slipStations ? 'liukasta '+S.slipStations+'/'+S.stations : 'ei liukasta')].filter(Boolean);
+    nsumEl.innerHTML = esc(parts.join(' · ')) + (N.complete ? '' : ' <span class="pill p-warn">käynnissä</span>');
+  }
   let nb = null; try{ nb = neighborsHtml(N); }catch(e){ console.error(e); }
   let h = '<p class="muted" style="margin:8px 0 6px;font-size:13px"><b>Yö '+day+' klo 18–08</b>'+(N.complete ? '' : ' <span class="pill p-warn">käynnissä</span>')+' · '+S.stations+' asemaa · päivitetty '+fmtT(N.updated)+'</p><ul class="night-l night-sum">'
     + '<li><b>Alin mitattu tienpinta:</b> '+(S.coldest ? n1(S.coldest.tr)+' °C, '+esc(S.coldest.name)+' klo '+fmtT(S.coldest.t) : '–')+'</li>'
@@ -1852,7 +1945,7 @@ function renderTopStations(){
   const list = (state.stations||[]).filter(s=>s.lon && !stationIssues(s).off).map(st=>{
     const iss = stationIssues(st), tr = iss.ok ? svv(st,'TIE_1') : null, ix = mgRiskOf(st);
     const keli = svd(st,'KELI_1') || '';
-    return {st, iss, tr, ix, keli};
+    return {st, iss, tr, ix, keli, trd: roadTrend(st)};
   }).sort((a,b)=>b.ix - a.ix || (a.tr ?? 99) - (b.tr ?? 99));
   if(!list.length){ el.hidden = true; return; }
   const top = list.slice(0, Math.min(6, list.length));
@@ -1863,7 +1956,7 @@ function renderTopStations(){
       const ixHtml = o.ix >= 0 ? '<span class="ts-i sc '+slipCls(o.ix)+'" title="Suurin liukkausindeksi 12 h">'+o.ix+'</span>' : '';
       return '<button type="button" class="top-st-item" data-mg="'+esc(o.st.id)+'" title="Avaa aseman meteogrammi">'
         + '<span style="min-width:0"><span class="ts-n">'+esc(nm)+'</span><span class="ts-s">Tie '+esc(String(o.st.road||'–'))+(o.keli?' · '+esc(o.keli.toLowerCase()):'')+'</span></span>'
-        + '<span class="ts-r"><span class="ts-t" style="color:'+(o.tr!=null&&o.tr<=0?'var(--cold)':'var(--ink)')+'">'+(o.tr!=null?n1(o.tr)+'°':'–')+'</span>'+ixHtml+'</span></button>';
+        + '<span class="ts-r"><span class="ts-t" style="color:'+(o.tr!=null&&o.tr<=0?'var(--cold)':'var(--ink)')+'">'+(o.tr!=null?n1(o.tr)+'°':'–')+'</span>'+trendHtml(o.trd, true)+ixHtml+'</span></button>';
     }).join('') + '</div>';
 }
 if($('#top-stations')) $('#top-stations').addEventListener('click', e=>{
@@ -2314,10 +2407,11 @@ function renderMap(){
   s += worksSvg();
   $('#lg-road').innerHTML = '<i class="ln" style="background:var(--ok)"></i><i class="ln" style="background:var(--warn)"></i><i class="ln" style="background:var(--cold)"></i><i class="ln" style="background:var(--deep)"></i>tienpinta, alin 12 h: yli +2 / 0…+2 / −2…0 / alle −2 °C';
   if(netS.d) $('#lg-road').innerHTML += ' · <i class="ln" style="background:var(--muted);opacity:.5;height:2px"></i><span title="Muut urakan tiet: arvio lähimmästä ennustekohdasta; harmaa = yli 4 km, ei arviota">ohut = muut tiet (arvio)</span>';
+  const PW = (phone ? 42 : 50) * u, PH = (phone ? 21 : 25) * u, TFS = (phone ? 11.5 : 13.5) * u;
   const stPts = state.stations.filter(st=>st.lon).map(st=>[px(st.lon), py(st.lat)]);
-  for(const [n,lon,lat] of PLACES) if(inMap([lon,lat])){ const x = px(lon); let y = py(lat); const hw = n.length*PF*0.3 + R;
-    const hit = stPts.filter(([sx,sy])=>Math.abs(sx-x) <= hw && Math.abs(sy-(y-PF*0.35)) <= PF*0.6 + R);
-    if(hit.length) y = Math.min(...hit.map(q=>q[1])) - R*1.35;
+  for(const [n,lon,lat] of PLACES) if(inMap([lon,lat])){ const x = px(lon); let y = py(lat); const hw = n.length*PF*0.3 + PW*0.55;
+    const hit = stPts.filter(([sx,sy])=>Math.abs(sx-x) <= hw && Math.abs(sy-(y-PF*0.35)) <= PF*0.6 + PH*0.65);
+    if(hit.length) y = Math.min(...hit.map(q=>q[1])) - PH*0.95;
     s += '<text class="place" style="font-size:'+PF.toFixed(2)+'px;stroke-width:'+(4*u).toFixed(2)+'px" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(n)+'</text>'; }
   const cl = [], CR = (phone ? 30 : 26) * u, camsOn = view.w <= (phone ? Math.min(MAP_W*0.62, MAP_H*0.95/boxRatio())*0.75 : MAP_W*0.5);
   for(const c of (camsOn ? state.cams : [])){ if(!c.lon) continue; const x = px(c.lon), y = py(c.lat);
@@ -2332,24 +2426,25 @@ function renderMap(){
     }
   }
   const stNodes = state.stations.filter(st=>st.lon).map(st=>({st, ox:px(st.lon), oy:py(st.lat), x:px(st.lon), y:py(st.lat)}));
-  const minD = R * 2.15;
-  for(let pass = 0; pass < 5; pass++){
+  const minDx = PW * 1.06, minDy = PH * 1.18;
+  for(let pass = 0; pass < 6; pass++){
     for(let i = 0; i < stNodes.length; i++) for(let j = i + 1; j < stNodes.length; j++){
       const a = stNodes[i], b = stNodes[j];
-      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
-      if(d >= minD) continue;
-      if(d < 0.01){ dx = 1; dy = 0; d = 1; }
-      const push = (minD - d) * 0.52;
-      a.x -= dx/d * push; a.y -= dy/d * push;
-      b.x += dx/d * push; b.y += dy/d * push;
+      const dx = b.x - a.x, dy = b.y - a.y, ox = minDx - Math.abs(dx), oy = minDy - Math.abs(dy);
+      if(ox <= 0 || oy <= 0) continue;
+      if(ox < oy){ const p = ox * 0.52 * (dx < 0 ? -1 : 1); a.x -= p; b.x += p; }
+      else { const p = oy * 0.52 * (dy < 0 ? -1 : 1); a.y -= p; b.y += p; }
     }
   }
   for(const n of stNodes){
     const st = n.st, r = svv(st,'TIE_1'), x = n.x, y = n.y, warn = warnOn(svv(st,'VAROITUS_1'), r), iss = stationIssues(st);
+    const lbl = !iss.ok ? '?' : r == null ? '–' : (r > 0.05 ? '+' : '') + n1(r) + '°';
+    const tw = Math.max(PW, (lbl.length * TFS * 0.64) + 10 * u), th = PH;
     const shift = Math.hypot(x - n.ox, y - n.oy);
-    const lead = shift > R * 0.45 ? '<line x1="'+n.ox.toFixed(1)+'" y1="'+n.oy.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(1.5*u).toFixed(2)+'" opacity=".7"/><circle cx="'+n.ox.toFixed(1)+'" cy="'+n.oy.toFixed(1)+'" r="'+(2.4*u).toFixed(2)+'" fill="var(--muted)" opacity=".7"/>' : '';
-    s += '<g class="mst t-'+tempCls(r)+(warn?' mwarn':'')+(iss.ok?'':' mfault')+(iss.off?' moff':'')+'" data-st="'+st.id+'">'+lead+'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+R.toFixed(2)+'"/>'
-      + '<text style="font-size:'+FS.toFixed(2)+'px" x="'+x.toFixed(1)+'" y="'+(y+FS*0.36).toFixed(2)+'">'+(!iss.ok?'?':r==null?'–':n1(r))+'</text>'
+    const lead = shift > PH * 0.45 ? '<line x1="'+n.ox.toFixed(1)+'" y1="'+n.oy.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(1.5*u).toFixed(2)+'" opacity=".7"/><circle cx="'+n.ox.toFixed(1)+'" cy="'+n.oy.toFixed(1)+'" r="'+(2.6*u).toFixed(2)+'" fill="var(--muted)" opacity=".75"/>' : '';
+    s += '<g class="mst t-'+tempCls(r)+(warn?' mwarn':'')+(iss.ok?'':' mfault')+(iss.off?' moff':'')+'" data-st="'+st.id+'">'+lead
+      + '<rect x="'+(x-tw/2).toFixed(1)+'" y="'+(y-th/2).toFixed(1)+'" width="'+tw.toFixed(1)+'" height="'+th.toFixed(1)+'" rx="'+(th*0.46).toFixed(1)+'"/>'
+      + '<text style="font-size:'+TFS.toFixed(2)+'px" x="'+x.toFixed(1)+'" y="'+(y+TFS*0.36).toFixed(2)+'">'+lbl+'</text>'
       + '<title>'+esc(st.name)+'\nTie '+n1(r)+' °C · ilma '+n1(svv(st,'ILMA'))+' °C · kastepiste '+n1(svv(st,'KASTEPISTE'))+' °C\n'+esc(svd(st,'KELI_1'))+(warn?' · '+esc(svd(st,'VAROITUS_1')):'')+(iss.off?'\nPois käytöstä: '+esc(offTxt(iss.off)):iss.ok?'':'\nTarkista: '+esc(iss.crit.join(', ')))+'</title></g>';
   }
   svg.innerHTML = s;
@@ -2755,14 +2850,17 @@ function netSvg(){
 }
 function worksSvg(){
   if(!state.works || settings.worksMap === false) return '';
-  const hrs = state.works.hrs; let s = '';
+  let s = '';
   const sorted = state.works.routes.filter(r=>!r.stationary && r.cats.some(c=>c==='salt'||c==='plow'||c==='sand'||c==='level')).sort((a,b)=>String(a.end).localeCompare(String(b.end)));
   for(const r of sorted){
     const cat = r.cats.includes('salt') ? 'salt' : r.cats.includes('plow') ? 'plow' : r.cats.includes('sand') ? 'sand' : 'level';
-    const age = (Date.now()-new Date(r.end))/36e5, op = Math.max(0.25, 1 - age/hrs*0.75);
+    const age = Math.max(0, (Date.now()-new Date(r.end))/36e5);
+    const op = age < 2 ? 0.95 : age < 4 ? 0.52 : age < 6 ? 0.26 : 0.14;
+    const fcls = age < 2 ? ' wk-fresh' : '';
+    const ageLbl = age < 1 ? Math.round(age*60)+' min sitten' : n1(age)+' h sitten';
     for(const l of r.lines){
-      if(l.length < 2) { s += '<circle class="wk wk-'+cat+'" cx="'+px(l[0][0]).toFixed(1)+'" cy="'+py(l[0][1]).toFixed(1)+'" r="'+(3*mapScreen().u).toFixed(2)+'" opacity="'+op.toFixed(2)+'"/>'; continue; }
-      s += '<path class="wk wk-'+cat+'" opacity="'+op.toFixed(2)+'" d="'+l.map((c,i)=>(i?'L':'M')+px(c[0]).toFixed(1)+' '+py(c[1]).toFixed(1)).join(' ')+'"><title>'+esc(r.tasks.map(taskFi).join(', '))+' – päättyi '+fmtDT(r.end)+'</title></path>';
+      if(l.length < 2) { s += '<circle class="wk wk-'+cat+'" cx="'+px(l[0][0]).toFixed(1)+'" cy="'+py(l[0][1]).toFixed(1)+'" r="'+((age<2?3.6:3)*mapScreen().u).toFixed(2)+'" opacity="'+op.toFixed(2)+'"/>'; continue; }
+      s += '<path class="wk wk-'+cat+fcls+'" opacity="'+op.toFixed(2)+'" d="'+l.map((c,i)=>(i?'L':'M')+px(c[0]).toFixed(1)+' '+py(c[1]).toFixed(1)).join(' ')+'"><title>'+esc(r.tasks.map(taskFi).join(', '))+' – '+ageLbl+' (päättyi '+fmtDT(r.end)+')</title></path>';
     }
   }
   return s;
