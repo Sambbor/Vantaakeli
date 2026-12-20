@@ -2,6 +2,17 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 21.12.2026: Ennusteet luvuin piiloon ja tiivis 7-sarakkeinen asemataulukko (ks3)
+Samulin päätös 21.12.2026 ("vähemmän on enemmän" -periaate; toteutus Antigravity, tiedote Claudelle `Vantaakeli-laskenta/claude/handoff-2026-12-21-ks3.md`). **Ei sääntö-, taso- eikä keruumuutosta:** säännöt (v26), päätöslaatikon taso, keruu, puhelinviestit, totuus ja aamuvertailu ovat täysin ennallaan.
+
+**Mitä muuttui**
+- **Ennusteet luvuin (24 h) piiloon:** Meteogrammin alla ollut 24 rivin numerotaulukko on nyt oletuksena kiinni yhtenä siistinä palkkina (`Ennusteet luvuin (24 h) · Avaa taulukko ▸`), joten `Tiesääasemat nyt` nousee heti meteogrammin alle. Koko laskenta (17 saraketta) aukeaa edelleen yhdellä klikkauksella (ja automaattisesti Liukkausennusteen linkistä).
+- **Tiesääasemat nyt -taulukon tiivistys ja elävöitys:** 16 saraketta tiivistetty **7 selkeään sarakkeeseen** (ilman 24 h -käyrää): Asema (tienumeromerkillä ja mittausajalla), 12 h Indeksi, värikoodattu Tie °C + suuntanuoli, Ilma / Kastep. + erotus, Keli & kitka (varoitus vain kun päällä, ei 12× vihreää OK-merkkiä), Kuura / Sade (nollat vaimennettu) sekä Tuuli · Näkyvyys (sumu `< 1 km` korostettuna).
+- **Järjestys ja klikkaus:** Taulukko tottelee nyt `Riski ensin / Tiejärjestys` -kytkintä ja koko aseman rivi avaa meteogrammin.
+
+**Peruutus**
+- Yksi `git revert` `Vantaakeli-laskenta`-säilössä; seuraava 10 min keruuajo palauttaa edellisen sivun automaattisesti.
+
 ## 20.12.2026: Kelisivun rauhoitus, kartan lämpötilatagit ja puhelimen selaus (ks2)
 Samulin päätös 20.12.2026 ("vähemmän on enemmän" -periaate; toteutus Antigravity, tiedote Claudelle `Vantaakeli-laskenta/claude/handoff-2026-12-20-ks2.md`). **Ei sääntö-, taso- eikä keruumuutosta:** säännöt (v26), päätöslaatikon taso, keruu, puhelinviestit, totuus ja aamuvertailu ovat täysin ennallaan.
 
