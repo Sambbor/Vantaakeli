@@ -1,0 +1,37 @@
+name: Aamukyselyn testi
+# ak1 (20.12.2026, Samuli): käsin käynnistettävä testikysely puhelimeen. Otsikko alkaa "TESTI" ja napit lähettävät rungon
+# "TESTI YYYY-MM-DD kylla|paikoin|ei", jota keruu ei vie totuuteen (tallentuu vain data/kirja/vastaukset.json → testi).
+# Käyttää viimeisimmän aamuvertailun yötä (data/komento.json), ohittaa kyselyn ehdot eikä kerää, tallenna eikä julkaise mitään.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            data/komento.json
+            data/komennot/
+          sparse-checkout-cone-mode: false
+      - name: Hae laskentakoodi (yksityinen säilö)
+        uses: actions/checkout@v5
+        with:
+          repository: Sambbor/Vantaakeli-laskenta
+          token: ${{ secrets.CODE_TOKEN }}
+          path: .laskenta
+          sparse-checkout: |
+            collector
+            om
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Testikysely
+        run: node .laskenta/collector/collect.mjs
+        env:
+          AK_TESTI: '1'
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_VASTAUS: ${{ secrets.NTFY_VASTAUS }}
