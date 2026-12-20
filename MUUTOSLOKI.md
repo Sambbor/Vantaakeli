@@ -2,6 +2,18 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 20.12.2026: Kelisivun visuaalisuus, mobiili, jättimeteogrammi ja nopeutus (ks1)
+Samulin päätös 20.12.2026 (moniagenttityöpajan pohjalta; toteutus Antigravity, tiedote Claudelle `Vantaakeli-laskenta/claude/handoff-2026-12-20-ks1.md`). **Ei sääntömuutosta:** säännöt (v26), liukkausindeksi, päätöskynnykset, puhelinhälytykset ja aamuvertailu ovat täysin ennallaan.
+
+**Mitä muuttui**
+- **Tiesääaseman meteogrammi isommaksi ja tarkemmaksi:** täysleveä työpöydällä (1520 px ruudulla n. 1394 px), korkeampi piirtoalue + **Laajenna**-painike, 1-rivinen pikavalintapalkki kaikille asemille yläpuolella, aikaikkunan valinta (`−6…+18 h` / `−12…+24 h` / `−24…+48 h`), selkeä `0 °C`-jäätymisraja ja pakkasvyöhyke, selitteet pois värikaistaleen päältä, Harja-työmerkit (`S`/`A`/`H`) menneisyyskaistalle, kiinteä lukupalkki (mukana MET Norjan lämpötilahajonta ja sadetodennäköisyys) sekä puhelimessa vieritettävä tarkkuuskanvas ja `Asemat nyt | Meteogrammi` -valitsin.
+- **Tilanne-välilehti:** kaikki 4 yläfaktaa klikattavia (hyppy aseman meteogrammiin, liukkausennusteeseen tai karttaan), `Tie alin klo 08 asti` näyttää myös oman mallin yöennusteen (`≈`), yhdistelmäaikajana (`Seuraavat 12 h | Yö 18–08`) alimmalla tienpinnalla (°C), sateella ja `▲`/`◆`-merkeillä, **Kriittisimmät asemat nyt** -pikahyppylista, pääteiden tilapillerit + selkeä `Merkitse suola` -nappi, `✓ Ennuste ennallaan` -pilleri kun ennuste ei muuttunut klo 18/22 jälkeen, puhelinhälytyksen tilapilleri, yölläkin ajantasainen Varjokomento (`K.now`), puhelimessa `Miksi?` oletuksena kiinni sekä korttien kamerakuvat aukeavat Lightboxiin.
+- **Päivä-/yötila, Liukkaus, Kamerat ja Kartta:** manuaalinen `Yötila / Päivä` -kytkin yläriviin, korjattu tumman tilan kontrasti, puhelimen liukkausmatriisissa vieritettävät 34×34 px ruudut numeroineen, 2-sarakkeinen kameraruudukko riski-/kylmyysjärjestyksellä ja Lightboxin `← Edellinen / Seuraava →` -selaus, kartan alakulman zoom-napit sekä lähekkäisten asemien (esim. Suutarila) erottelu.
+- **Pinnan alta:** MET Norjan ennuste haetaan keruussa ennen liukkausindeksin laskentaa (poistaa 60 min viiveen tasatunnilla), yön tiedostot haetaan rinnakkain, turhat haut ja kuollut koodi poistettu, aikakatkaisujumit estetty, julkinen tilannekuva avautuu heti ilman "Pohdinta puuttuu" -välähdystä ja yläreuna näyttää tuoreuden sekä mahdollisen verkkokatkon.
+
+**Peruutus**
+- Yksi `git revert` `Vantaakeli-laskenta`-säilössä (PR #89); seuraava 10 min keruuajo palauttaa edellisen sivun automaattisesti.
+
 ## 20.12.2026: Aamukysely – lyhyt auraus ei enää estä kyselyä (ak1b)
 Samulin päätös 20.12.2026. Ei sääntömuutosta. Muu aamukysely (ak1) on ennallaan.
 
