@@ -246,13 +246,24 @@ function nearCell(c, tol){
 }
 
 /* ---------- toteumat ---------- */
-async function getJSON(u){ const r = await fetch(u, {headers:{'Accept':'application/json'}}); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
+// dt1 (20.12.2026): Digitraffic rajoittaa hakuja ilman Digitraffic-User-otsaketta (HTTP 429). Otsake mukaan ja 429:llä uusi yritys.
+const DT_HDR = {'Accept':'application/json', 'Digitraffic-User':'Sambbor-toimenpidekartta'};
+const sleep = ms => new Promise(r=>setTimeout(r, ms));
+async function getJSON(u){
+  for(let k = 0; ; k++){
+    const r = await fetch(u, {headers: DT_HDR});
+    if(r.ok) return r.json();
+    if(r.status !== 429 || k >= 3) throw new Error('HTTP '+r.status);
+    const ra = Number(r.headers.get('Retry-After'));
+    await sleep(ra > 0 ? Math.min(ra, 30)*1000 : 2000*(k+1)*(k+1));
+  }
+}
 function geoLines(g){ if(!g) return []; if(g.type === 'LineString') return [g.coordinates]; if(g.type === 'MultiLineString') return g.coordinates; if(g.type === 'Point') return [[g.coordinates]]; return []; }
 async function fetchRoutes(from, to){
   const b = S.box, base = DT+'/api/maintenance/v1/tracking/routes?domain=state-roads&xMin='+b.w.toFixed(3)+'&yMin='+b.s.toFixed(3)+'&xMax='+b.e.toFixed(3)+'&yMax='+b.n.toFixed(3)
     + Object.keys(CATS).map(t=>'&taskId='+t).join('');
   const parts = []; for(let t = from; t < to; t += 12*36e5) parts.push([t, Math.min(to, t + 12*36e5)]);
-  const res = await Promise.all(parts.map(([a, z])=>getJSON(base+'&endFrom='+isoZ(a)+'&endBefore='+isoZ(z + 60e3))));
+  const res = []; for(const [a, z] of parts) res.push(await getJSON(base+'&endFrom='+isoZ(a)+'&endBefore='+isoZ(z + 60e3)));   // peräkkäin, ei rinnakkain (dt1)
   const seen = new Set(), out = [];
   for(const d of res) for(const f of (d.features||[])){ const p = f.properties||{}; if(p.id != null){ if(seen.has(p.id)) continue; seen.add(p.id); } out.push(f); }
   return out;
