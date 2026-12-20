@@ -10,49 +10,61 @@
 <meta name="apple-mobile-web-app-title" content="Urakan keli">
 <title>Vantaan urakan keli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
 <style>
 :root{
   color-scheme: light;
-  --bg:#eef1f4; --panel:#ffffff; --ink:#15202b; --muted:#5b6876; --line:#d5dbe2; --soft:#e4e9ee;
+  --bg:#eef1f4; --panel:#ffffff; --ink:#15202b; --muted:#52606e; --line:#d5dbe2; --soft:#e4e9ee;
   --accent:#0b5aa6; --accent-ink:#ffffff;
-  --ok:#2f8f4e; --ok-bg:#e3f3e8; --warn:#c45f12; --warn-bg:#fdecd8; --warn-ink:#ffffff; --bad:#c0392b; --bad-bg:#fbe3e0; --na:#8a96a3; --na-bg:#eceff2;
-  --cold:#2a6fdb; --dew:#7a5cc4; --rain:#2c9fb3; --risk:rgba(192,57,43,.10);
-  --road:#178a3c; --road-band:rgba(23,138,60,.16); --mapbg:#e8ecef; --deep:#0b2e6e; --salt:#8e44ad; --plow:#1f6fd1; --sand:#9a6b2f; --frz:#d6249f; --snow:#8fc3ea; --level:#0f8a8a;
+  --ok:#1e7a3d; --ok-bg:#e3f3e8; --warn:#b8540a; --warn-bg:#fdecd8; --warn-ink:#ffffff; --bad:#c0392b; --bad-bg:#fbe3e0; --na:#5c6875; --na-bg:#eceff2;
+  --cold:#2563eb; --dew:#7a5cc4; --rain:#1d8fa3; --risk:rgba(192,57,43,.10); --zero:#1e293b; --ice-zone:rgba(14,116,180,.07);
+  --road:#178a3c; --road-band:rgba(23,138,60,.16); --mapbg:#e8ecef; --deep:#0b2e6e; --salt:#8e44ad; --plow:#1f6fd1; --sand:#9a6b2f; --frz:#d6249f; --snow:#7cb8e4; --level:#0f8a8a;
   --f-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
   --f-body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
     color-scheme: dark;
-    --bg:#0f151c; --panel:#17202a; --ink:#e6ebf0; --muted:#98a5b3; --line:#2a3642; --soft:#1f2a35;
-    --accent:#4b9be8; --accent-ink:#0f151c;
-    --ok:#5cc47c; --ok-bg:#16301f; --warn:#f0954a; --warn-bg:#3a2412; --warn-ink:#1b1407; --bad:#ef6b5c; --bad-bg:#3a1a17; --na:#7c8894; --na-bg:#222c36;
-    --cold:#6aa3ff; --dew:#b39cf0; --rain:#49c2d6; --risk:rgba(239,107,92,.14);
-    --road:#4fca73; --road-band:rgba(79,202,115,.20); --mapbg:#121a22; --deep:#c9dcff; --salt:#c58af0; --plow:#5aa2ff; --sand:#d2a064; --frz:#ff6ad5; --snow:#b9dcf7; --level:#3fd0c9;
+    --bg:#0d131a; --panel:#151e28; --ink:#e6ebf0; --muted:#97a6b5; --line:#293645; --soft:#1d2834;
+    --accent:#5aa5f0; --accent-ink:#0b121a;
+    --ok:#4bc274; --ok-bg:#143020; --warn:#f0954a; --warn-bg:#382311; --warn-ink:#1a1206; --bad:#dc3b2f; --bad-bg:#3b1815; --na:#7f8c99; --na-bg:#222c36;
+    --cold:#6aa3ff; --dew:#b39cf0; --rain:#49c2d6; --risk:rgba(239,107,92,.14); --zero:#e2e8f0; --ice-zone:rgba(56,189,248,.10);
+    --road:#4fca73; --road-band:rgba(79,202,115,.20); --mapbg:#111921; --deep:#38bdf8; --salt:#c58af0; --plow:#5aa2ff; --sand:#d2a064; --frz:#ff6ad5; --snow:#9ed0f5; --level:#3fd0c9;
   }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d131a; --panel:#151e28; --ink:#e6ebf0; --muted:#97a6b5; --line:#293645; --soft:#1d2834;
+  --accent:#5aa5f0; --accent-ink:#0b121a;
+  --ok:#4bc274; --ok-bg:#143020; --warn:#f0954a; --warn-bg:#382311; --warn-ink:#1a1206; --bad:#dc3b2f; --bad-bg:#3b1815; --na:#7f8c99; --na-bg:#222c36;
+  --cold:#6aa3ff; --dew:#b39cf0; --rain:#49c2d6; --risk:rgba(239,107,92,.14); --zero:#e2e8f0; --ice-zone:rgba(56,189,248,.10);
+  --road:#4fca73; --road-band:rgba(79,202,115,.20); --mapbg:#111921; --deep:#38bdf8; --salt:#c58af0; --plow:#5aa2ff; --sand:#d2a064; --frz:#ff6ad5; --snow:#9ed0f5; --level:#3fd0c9;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 img{max-width:100%}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body);padding:0 16px 48px}
-.wrap{max-width:1280px;margin:0 auto}
+.wrap{max-width:1520px;margin:0 auto}
 h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:.01em}
 .mono,td.num,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 0 14px;border-bottom:3px solid var(--accent);margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:12px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:14px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px}
 .plate{background:var(--accent);color:var(--accent-ink);font-family:var(--f-display);font-weight:700;font-size:15px;padding:4px 10px;border-radius:4px;letter-spacing:.06em;white-space:nowrap}
-header h1{font-size:30px;line-height:1.1}
-header .sub{color:var(--muted);font-size:14px}
-.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:var(--muted);font-size:13px}
-button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+header h1{font-size:28px;line-height:1.1}
+header .sub{color:var(--muted);font-size:13.5px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:7px 12px;min-height:38px;cursor:pointer}
 button:hover{border-color:var(--accent)}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-select{font:14px var(--f-body);padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-label.chk{display:inline-flex;gap:6px;align-items:center}
+select{font:14px var(--f-body);padding:6px 8px;min-height:36px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+label.chk{display:inline-flex;gap:6px;align-items:center;min-height:34px;cursor:pointer}
+#updated.age-warn{color:var(--warn);font-weight:600}
+.offline-bar{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn);color:var(--ink);font-size:13.5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:22px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
@@ -61,14 +73,13 @@ label.chk{display:inline-flex;gap:6px;align-items:center}
 .tile .d{font-size:13px;color:var(--muted)}
 .tile.bad{border-left:5px solid var(--bad)} .tile.warn{border-left:5px solid var(--warn)} .tile.ok{border-left:5px solid var(--ok)}
 
-section{margin-bottom:30px}
+section{margin-bottom:26px;scroll-margin-top:56px}
 .sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .sec-h h2{font-size:22px}
 .sec-h .note{color:var(--muted);font-size:13px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
-#retro-body{padding:4px 0 0} #retro-body h3{font-size:16px;margin:14px 0 6px} #retro-body .tbl-wrap{overflow-x:auto} #retro-body td,#retro-body th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left} #retro-body td.num{text-align:right;font-family:var(--f-mono)} #retro-body th.num{text-align:right}
 th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--soft)}
 tr:last-child td{border-bottom:0}
@@ -81,36 +92,33 @@ td.name small{display:block;font-weight:400;color:var(--muted)}
 .c-warn{background:var(--warn-bg);box-shadow:inset 3px 0 0 var(--warn)}
 .c-bad{background:var(--bad-bg);box-shadow:inset 3px 0 0 var(--bad)}
 .c-na{background:var(--na-bg);box-shadow:inset 3px 0 0 var(--na)}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid currentColor}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
 .p-ok{color:var(--ok)} .p-warn{color:var(--warn)} .p-bad{color:var(--bad)} .p-na{color:var(--na)}
-.salt-strip{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0 0 10px;font-size:14px}
-.salt-strip a.salt-btn{font-weight:400;font-size:12px;white-space:nowrap}
+.salt-strip{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px;font-size:13.5px}
+.salt-strip a.salt-btn{display:inline-flex;align-items:center;font-weight:600;font-size:13px;white-space:nowrap;padding:5px 11px;min-height:36px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+.salt-strip a.salt-btn:hover{border-color:var(--accent);color:var(--accent)}
+.road-pill{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.road-pill.rp-ok{border-color:var(--ok);background:var(--ok-bg)} .road-pill.rp-warn{border-color:var(--warn);background:var(--warn-bg)} .road-pill.rp-bad{border-color:var(--bad);background:var(--bad-bg)}
 
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);padding:0 4px 8px}
 .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
 .rule{margin:0 4px 8px;font-size:12.5px;color:var(--muted);max-width:90ch}
 .rule,.help{display:none} section.help-on .rule,section.help-on .help{display:block}
-.help-btn{margin-left:8px;width:24px;height:24px;padding:0;border-radius:50%;font:700 13px/1 var(--f-body);color:var(--muted);vertical-align:3px}
+.help-btn{margin-left:8px;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;font:700 13px/1 var(--f-body);color:var(--muted);vertical-align:2px}
 .help-btn[aria-expanded=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-svg.chart{width:100%;min-width:640px;height:auto;display:block;touch-action:pan-x pan-y}
-svg.chart text{fill:var(--muted);font:11px var(--f-mono)}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:12px/1.4 var(--f-mono);padding:6px 8px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-100%);z-index:3}
-.hourly td,.hourly th{text-align:center;padding:6px 7px}
-.hourly th:first-child,.hourly td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
-.hourly tr.day th{background:var(--soft)}
-.hourly td.risk{background:var(--risk)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:12px/1.4 var(--f-mono);padding:6px 8px;border-radius:5px;white-space:normal;max-width:min(300px,86vw);transform:translate(-50%,-100%);z-index:3}
 
 .cams-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .cams{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .cam{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.cam button.img{padding:0;border:0;border-radius:0;background:var(--soft);display:block;width:100%;aspect-ratio:16/9;max-width:100%}
+.cam button.img{padding:0;border:0;border-radius:0;min-height:0;background:var(--soft);display:block;width:100%;aspect-ratio:16/9;max-width:100%}
 .cam img{width:100%;height:100%;object-fit:cover;display:block}
 .cam .meta{padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-.cam .meta b{font-size:14px} .cam .meta b .ctr{font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap} .cam .meta b .ctr.cold{color:var(--warn)}
+.cam .meta b{font-size:14px} .cam .meta b .ctr{font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap} .cam .meta b .ctr.cold{color:var(--cold)} .cam .meta b .ctr.hot{color:var(--bad)}
 .cam .meta span{font-size:12.5px;color:var(--muted)}
 .age-old{color:var(--warn)!important;font-weight:600}
-.lightbox{position:fixed;inset:0;background:rgba(5,10,15,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;z-index:10;gap:10px}
-.lightbox img{max-height:78vh;max-width:100%;border-radius:6px}
+.lightbox{position:fixed;inset:0;background:rgba(5,10,15,.90);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;z-index:10;gap:10px}
+.lightbox img{max-height:76vh;max-width:100%;border-radius:6px}
 .lightbox .cap{color:#e6ebf0;font-size:14px;text-align:center}
 .lightbox .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .lightbox button{background:#17202a;color:#e6ebf0;border-color:#3a4652}
@@ -120,9 +128,10 @@ svg.chart text{fill:var(--muted);font:11px var(--f-mono)}
 .err{color:var(--bad)}
 footer{color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
 footer a{color:var(--accent)}
-.act-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start}
-.act-top:not(:has(.brief)){grid-template-columns:1fr}
+.act-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+.act-top:not(:has(.brief)),.act-top:has(#actions-body:empty){grid-template-columns:1fr}
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.actions:empty{display:none}
 .act{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;border-top:5px solid var(--na)}
 .act.a-bad{border-top-color:var(--bad);background:linear-gradient(var(--bad-bg),var(--panel) 70px)}
 .act.a-warn{border-top-color:var(--warn);background:linear-gradient(var(--warn-bg),var(--panel) 70px)}
@@ -131,66 +140,93 @@ footer a{color:var(--accent)}
 .act h3{font-size:20px}
 .act-when{font-weight:600;margin:4px 0 6px;font-size:14px} .act-where{color:var(--ink,inherit)}
 .status-line{margin:0 0 12px;padding:12px 14px 0;border-radius:8px;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--na)}
-.status-line button{all:unset;cursor:pointer;display:block;line-height:1.35}
+.status-line .sl-main > button{all:unset;cursor:pointer;display:block;line-height:1.35}
 .status-line .sl-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .status-line .sl-title{font:700 21px/1.25 var(--f-display)}
 .status-line .sl-sub{display:block;font-size:15px;font-weight:600;margin-top:4px}
-.status-line .sl-next{font-size:13px;color:var(--muted);margin-top:4px}
-.sl-mk1{margin-top:6px;max-width:100%} .status-line button.mk1-b{display:inline-block;box-sizing:border-box;font-size:13px;line-height:1.3;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:12px;padding:3px 10px;cursor:pointer;border:1px solid currentColor;background:transparent}
-.status-line button.mk1-b:focus-visible{outline:2px solid currentColor;outline-offset:2px} .status-line button.mk1-up{color:var(--bad)} .status-line button.mk1-down{color:var(--ok)} .mk1-det{font-size:13px;color:var(--muted);margin:4px 0 0 4px;overflow-wrap:anywhere} body.wall .mk1-det{display:none}
+.status-line .sl-next{font-size:13px;color:var(--muted);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.sl-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.sl-phone{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.sl-mk1{margin-top:6px;max-width:100%} .status-line button.mk1-b{display:inline-block;box-sizing:border-box;font-size:13px;line-height:1.3;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:12px;padding:3px 10px;min-height:0;cursor:pointer;border:1px solid currentColor;background:transparent}
+.status-line button.mk1-b:focus-visible{outline:2px solid currentColor;outline-offset:2px} .status-line button.mk1-up{color:var(--bad)} .status-line button.mk1-down{color:var(--ok)} .mk1-ok{display:inline-block;font-size:12.5px;font-weight:600;color:var(--ok);padding:2px 9px;border-radius:999px;border:1px solid var(--ok);background:var(--ok-bg)} .mk1-det{font-size:13px;color:var(--muted);margin:4px 0 0 4px;overflow-wrap:anywhere} body.wall .mk1-det{display:none}
 .status-line .sl-main{padding-bottom:10px}
-.sl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:0 -14px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 8px 0}
+.sl-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;margin:0 -14px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 8px 0}
 .sl-facts:empty{display:none}
-.fact{padding:8px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:1px;min-width:0}
+.fact{padding:9px 14px;border:0;border-right:1px solid var(--line);border-radius:0;background:transparent;color:inherit;font:inherit;min-height:0;display:flex;flex-direction:column;gap:1px;min-width:0;text-align:left}
+.fact.fact-go{cursor:pointer;transition:background .15s}
+.fact.fact-go:hover{background:var(--soft)}
+.fact.fact-go .d::after{content:" ›";color:var(--accent);font-weight:700}
 .fact:last-child{border-right:0}
-.fact .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-.fact .v{font:700 19px/1.2 var(--f-display)}
+.fact .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.fact .v{font:700 20px/1.2 var(--f-display)}
 .fact .d{font-size:12.5px;color:var(--muted)}
 .fact.bad .v{color:var(--bad)} .fact.warn .v{color:var(--warn)}
 .status-line:not([hidden]) ~ .summary{display:none}
 body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-facts{display:none} body.wall .status-line{padding-bottom:0}
-.night-line{margin:-4px 0 12px;padding:8px 10px 6px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
-.night-line .nl-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:12px;color:var(--muted);margin-bottom:4px} .night-line .nl-h b{color:var(--ink);font-weight:600}
-.night-line .nl-row{display:grid;grid-template-columns:repeat(14,1fr);gap:2px}
-.night-line .nl-c{position:relative;height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font:600 11px var(--f-mono);color:var(--ink)}
+.night-line{margin:-4px 0 12px;padding:10px 12px 8px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.night-line .nl-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.night-line .nl-h b{color:var(--ink);font-weight:700}
+.nl-sw{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.nl-sw button{border:0;border-radius:0;min-height:30px;padding:3px 9px;font-size:12px;background:var(--panel);color:var(--muted)}
+.nl-sw button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.nl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.night-line .nl-row{display:grid;grid-template-columns:repeat(var(--nl-cols,14),minmax(32px,1fr));gap:3px}
+.night-line .nl-c{position:relative;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center;font:700 11.5px var(--f-mono);color:var(--ink)}
 .night-line .nl-c.s3{color:#fff} .night-line .nl-c.s2{color:#1b1407} .night-line .nl-c.na{background:var(--na-bg)}
 .night-line .nl-c.past{opacity:.55} .night-line .nl-c.now{outline:2px solid var(--ink);outline-offset:-1px;opacity:1}
-.night-line .nl-c .sl{position:absolute;top:1px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 1px #fff}
-.night-line .nl-w{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;font:600 10px var(--f-mono);color:var(--accent);text-align:center;min-height:12px}
-.night-line .nl-t{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;font:10px var(--f-mono);color:var(--muted);text-align:center}
-.night-line .nl-lg{font-size:11px;color:var(--muted);margin-top:3px}
+.night-line .nl-c .sl{position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 1px #fff}
+.night-line .nl-tr{display:grid;grid-template-columns:repeat(var(--nl-cols,14),minmax(32px,1fr));gap:3px;font:600 11px var(--f-mono);text-align:center;margin-top:3px}
+.night-line .nl-tr span.frz{color:var(--cold)} .night-line .nl-tr span.warm{color:var(--muted)}
+.night-line .nl-pr{display:grid;grid-template-columns:repeat(var(--nl-cols,14),minmax(32px,1fr));gap:3px;font:10.5px var(--f-mono);color:var(--rain);text-align:center;min-height:13px}
+.night-line .nl-w{display:grid;grid-template-columns:repeat(var(--nl-cols,14),minmax(32px,1fr));gap:3px;font:700 11px var(--f-mono);color:var(--accent);text-align:center;min-height:14px}
+.night-line .nl-t{display:grid;grid-template-columns:repeat(var(--nl-cols,14),minmax(32px,1fr));gap:3px;font:11px var(--f-mono);color:var(--muted);text-align:center;margin-top:1px}
+.night-line .nl-lg{font-size:11.5px;color:var(--muted);margin-top:4px}
 .night-line .nl-c{cursor:pointer} .night-line .nl-c.sel{outline:2px solid var(--accent);outline-offset:-1px;opacity:1} .night-line .nl-c:focus-visible{outline:2px solid var(--accent)}
-.night-line .nl-x{font-size:12px;margin-top:4px;padding:4px 6px;border-radius:4px;background:var(--bg,rgba(0,0,0,.04))}
+.night-line .nl-x{font-size:12.5px;margin-top:6px;padding:6px 9px;border-radius:5px;background:var(--soft);color:var(--ink)}
 .status-line.s-bad{border-left-color:var(--bad);background:var(--bad-bg,var(--panel))} .status-line.s-warn{border-left-color:var(--warn)} .status-line.s-info{border-left-color:var(--accent)} .status-line.s-ok{border-left-color:var(--ok)}
 .act-calm{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:8px;background:var(--panel);font-size:14px;color:var(--muted)}
 .act-calm .calm-ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font-weight:700}
 .act ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:3px}
-.act-why-d{margin-top:4px} .act-why-d > summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);width:max-content;padding:2px 0}
+.act-why-d{margin-top:4px} .act-why-d > summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--accent);width:max-content;padding:4px 0}
 .act-why-d[open] > summary{margin-bottom:4px} .act .act-when{margin-bottom:0}
-.sl-why{margin:2px 0 0} .sl-why ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.sl-why{margin:4px 0 6px} .sl-why ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:3px}
 .link-btn,.status-line .link-btn{all:unset;display:inline;cursor:pointer;color:var(--accent);text-decoration:underline;font-size:13px} .link-btn:focus-visible{outline:2px solid var(--accent)}
 .night-sum{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
 .nb-d,.kmore{margin-top:8px} .nb-d{margin-bottom:8px} .nb-d > summary{cursor:pointer;font-weight:600;margin:4px 0}
-.act-cams{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px} li:has(> .act-cams){list-style:none}
+.act-cams{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px} li:has(> .act-cams){list-style:none}
 .act-cams a{width:150px;max-width:31%;color:inherit;text-decoration:none}
 .act-cams img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block;background:var(--soft)}
 .act-cams span{display:block;font-size:11.5px;color:var(--muted);line-height:1.25;margin-top:2px}
-.badge{display:inline-block;font:700 11px/1 var(--f-body);letter-spacing:.08em;padding:4px 7px;border-radius:4px;color:#fff;background:var(--na);vertical-align:middle}
-.b-bad{background:var(--bad)} .b-warn{background:var(--warn);color:var(--warn-ink)} .b-info{background:var(--accent);color:var(--accent-ink)} .b-ok{background:var(--ok);color:#06140b} .b-na{background:var(--na)}
+.badge{display:inline-block;font:700 11.5px/1 var(--f-body);letter-spacing:.07em;padding:4px 8px;border-radius:4px;color:#fff;background:var(--na);vertical-align:middle}
+.b-bad{background:var(--bad);color:#fff} .b-warn{background:var(--warn);color:var(--warn-ink)} .b-info{background:var(--accent);color:var(--accent-ink)} .b-ok{background:var(--ok);color:#fff} .b-na{background:var(--na);color:#fff}
+:root[data-theme="dark"] .b-ok{color:#05140b}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .b-ok{color:#05140b} }
 .act-settings{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
 .act-settings input{width:64px;font:14px var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
 .brief{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .brief-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brief-h h3{font-size:18px}
 #brief{margin:0;white-space:pre-wrap;font:12.5px/1.5 var(--f-mono);background:var(--soft);border-radius:6px;padding:10px;max-height:340px;overflow:auto}
-.map-ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.top-st{margin-top:12px;padding:10px 12px}
+.top-st-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.top-st-h h3{font-size:17px}
+.top-st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}
+.top-st-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);text-align:left;width:100%;min-height:48px}
+.top-st-item:hover{border-color:var(--accent)}
+.top-st-item .ts-n{font-weight:700;font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-st-item .ts-s{font-size:12px;color:var(--muted);display:block}
+.top-st-item .ts-r{display:flex;align-items:center;gap:6px;flex:none}
+.top-st-item .ts-t{font:700 15px var(--f-mono)}
+.top-st-item .ts-i{font:700 12px var(--f-mono);padding:2px 6px;border-radius:4px;min-width:28px;text-align:center}
+.map-ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
 .map-ctrl input[type=range]{width:180px;max-width:40vw}
 #radar-time{font-family:var(--f-mono);color:var(--muted)}
-.map-box{position:relative;background:var(--mapbg);overflow:hidden;border-radius:0 0 8px 8px}
+.map-box{position:relative;background:var(--mapbg);overflow:hidden;border-radius:0 0 8px 8px;max-height:min(74vh,760px)}
 .map-box svg,.map-box img{position:absolute;inset:0;width:100%;height:100%}
 .map-box img{opacity:.75;object-fit:fill;max-width:none}
 #map-bg{pointer-events:none;opacity:.85} .map-attr{position:absolute;right:6px;bottom:3px;font-size:10.5px;color:var(--muted);background:var(--panel);opacity:.8;padding:0 4px;border-radius:3px;pointer-events:none}
-@media (prefers-color-scheme: dark){ #map-bg{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9);opacity:.7} }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #map-bg{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9);opacity:.7} }
+:root[data-theme="dark"] #map-bg{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9);opacity:.7}
 .map-box::before{content:"";display:block;padding-top:var(--map-ratio,75%)}
 #map-svg .rd{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:7}
 #map-svg .rd-other{stroke:var(--line);stroke-width:4}
@@ -202,7 +238,7 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 #map-svg .mst circle{stroke-width:4;fill:var(--panel)}
 #map-svg .mst text{font:700 13px var(--f-mono);text-anchor:middle;fill:var(--ink)}
 #map-svg .t-w circle{stroke:var(--ok)} #map-svg .t-c0 circle{stroke:var(--warn)} #map-svg .t-c1 circle{stroke:var(--cold)}
-#map-svg .t-c2 circle{stroke:var(--cold);fill:var(--cold)} #map-svg .t-c2 text{fill:var(--panel)} #map-svg .t-na circle{stroke:var(--na)}
+#map-svg .t-c2 circle{stroke:var(--deep);fill:var(--deep)} #map-svg .t-c2 text{fill:var(--panel)} #map-svg .t-na circle{stroke:var(--na)}
 #map-svg .mwarn circle{stroke:var(--bad);stroke-dasharray:5 3}
 .map-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);padding:8px 12px}
 .map-legend i{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid;vertical-align:-2px;margin-right:4px}
@@ -217,8 +253,8 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .spark{display:block}
 .trend-dn{color:var(--cold);font-weight:600} .trend-up{color:var(--warn);font-weight:600}
 #lb-hist span{color:#e6ebf0;font-size:13px;align-self:center}
-.srcbar{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
-.src{font:12.5px var(--f-body);padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.srcbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.src{font:12.5px var(--f-body);padding:4px 10px;min-height:30px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .src i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
 .src.warn i{background:var(--warn)} .src.bad i{background:var(--bad)} .src.bad{border-color:var(--bad)}
 .src b{font-weight:600}
@@ -247,8 +283,7 @@ body.wall .hide-wall{display:none!important}
 body.wall .wrap{max-width:none}
 body.wall .cams{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
 body.wall .act h3{font-size:24px}
-@media (max-width:900px){ .act-top{grid-template-columns:1fr} }
-@media (max-width:600px){ header h1{font-size:24px} .tile .v{font-size:22px} }
+@media (max-width:960px){ .act-top{grid-template-columns:1fr} }
 @media (prefers-reduced-motion:no-preference){ .cam img{transition:opacity .3s} }
 .tabs{position:sticky;top:0;z-index:6;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line);margin:0 0 18px;padding-top:4px}
 .tabs::-webkit-scrollbar{display:none}
@@ -264,8 +299,8 @@ body.wall .tabs{display:none}
 .map-box.zoomed{touch-action:none;cursor:grab}
 .map-box.dragging{cursor:grabbing}
 .map-box img{inset:auto}
-.map-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
-.map-zoom button{width:38px;height:38px;padding:0;font:700 20px/1 var(--f-body);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.map-zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.map-zoom button{width:42px;height:42px;min-height:42px;padding:0;font:700 20px/1 var(--f-body);box-shadow:0 1px 4px rgba(0,0,0,.22)}
 .map-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:var(--panel);padding:2px 8px;border-radius:4px;opacity:.9;pointer-events:none;z-index:2}
 #map-svg .rd,#map-svg .wk,#map-svg .mst circle,#map-svg .mcam rect{vector-effect:non-scaling-stroke}
 #map-svg .rd{stroke-width:6px} #map-svg .rd.br{stroke-width:11px} #map-svg .rd-other{stroke-width:3.5px} #map-svg .wk{stroke-width:2.5px}
@@ -273,114 +308,133 @@ body.wall .tabs{display:none}
 #map-svg .mst text,#map-svg .place{font-size:inherit}
 @media (max-width:700px){
   body{padding:0 12px calc(78px + env(safe-area-inset-bottom));font-size:15px}
-  header.top{padding:12px 0 10px;margin-bottom:10px;gap:8px}
-  header h1{font-size:20px} .plate{font-size:13px;padding:3px 7px} header .sub{display:none}
-  .controls{gap:8px;font-size:12.5px;width:100%;justify-content:space-between}
+  header.top{padding:10px 0 8px;margin-bottom:8px;gap:6px}
+  header h1{font-size:20px;overflow-wrap:anywhere} .plate{font-size:13px;padding:3px 7px} header .sub{display:none}
+  .brand{min-width:0}
+  .controls{gap:6px;font-size:12.5px;width:100%;justify-content:space-between}
   #wallbtn{display:none}
-  .srcbar{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 12px;padding:0 12px;scrollbar-width:none}
+  .srcbar{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 10px;padding:0 12px;scrollbar-width:none}
   .srcbar::-webkit-scrollbar{display:none}
   .src{flex:none}
   .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;padding:4px 2px env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -2px 10px rgba(0,0,0,.12);justify-content:space-around;overflow:visible;gap:0}
-  .tab{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;font-size:11px;padding:6px 1px 7px;border-radius:0;border-bottom:0;border-top:3px solid transparent;margin:0}
+  .tab{flex:1 1 0;min-width:0;min-height:54px;flex-direction:column;gap:2px;font-size:11px;padding:5px 1px 6px;border-radius:0;border-bottom:0;border-top:3px solid transparent;margin:0}
   .tab:hover{border-bottom:0}
   .tab[aria-selected=true]{border-top-color:var(--accent);border-bottom:0}
-  .tab svg{width:22px;height:22px}
+  .tab svg{width:21px;height:21px}
   .tab .l{display:none} .tab .s{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .tab .dot{top:5px;right:calc(50% - 17px)}
-  section{margin-bottom:22px}
-  .sec-h h2{font-size:19px} .sec-h .note{font-size:12px}
-  .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .tile{padding:9px 10px} .tile .v{font-size:20px} .tile .d{font-size:12px}
-  .act{padding:10px 12px} .act h3{font-size:18px}
-  .status-line{padding:10px 12px 0} .status-line .sl-title{font-size:18px} .status-line .sl-sub{font-size:14px} .sl-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -12px} .fact{padding:7px 12px;border-bottom:1px solid var(--line)} .fact:nth-child(2n){border-right:0} .fact .v{font-size:17px} .fact .d{font-size:12px} .fact:last-child:nth-child(odd){grid-column:1/-1;border-right:0} .sl-facts{margin-bottom:-1px}
-  .map-ctrl{gap:8px;padding:8px 10px;font-size:12.5px}
-  .map-ctrl input[type=range]{width:110px}
+  section{margin-bottom:20px}
+  .sec-h h2{font-size:19px} .sec-h .note,.act-settings{display:none}
+  .summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+  .tile{padding:7px 10px} .tile .k{font-size:10.5px;letter-spacing:.05em} .tile .v{font-size:19px} .tile .d{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .act{padding:10px 12px} .act h3{font-size:18px} .actions{gap:8px}
+  .status-line{padding:10px 12px 0} .status-line .sl-title{font-size:18px} .status-line .sl-sub{font-size:14px}
+  .sl-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -12px -1px}
+  .fact{padding:8px 12px;border-bottom:1px solid var(--line)} .fact:nth-child(2n){border-right:0} .fact .v{font-size:17px} .fact .d{font-size:12px} .fact:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
+  .map-box::before{padding-top:0!important}
+  .map-box{height:max(360px,calc(100svh - 310px));max-height:none}
+  .map-ctrl{display:flex;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;font-size:12.5px}
+  .map-ctrl input[type=range]{flex:1 1 120px;min-width:110px;max-width:100%}
+  #radar-time{flex:1 1 100%;font-size:12px}
   .map-legend{gap:6px 10px;font-size:11.5px}
   #map-svg .rd{stroke-width:4.5px} #map-svg .rd.br{stroke-width:8px}
-  .cams{grid-template-columns:1fr}
+  .cams{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cam .meta{padding:6px 8px} .cam .meta b{font-size:13px} .cam .meta span{font-size:11.5px}
   #stations-body td.name,#stations-body th:first-child{position:sticky;left:0;background:var(--panel);z-index:1;min-width:140px;max-width:160px}
   #stations-body th:first-child{background:var(--soft)}
   th,td{padding:7px 8px}
   footer{font-size:11.5px}
   .lg{display:none} .sm{display:inline!important}
-  .sec-h .note,.act-settings{display:none}
-  .brand{min-width:0} header h1{overflow-wrap:anywhere}   /* nt1: pitkä nimi (Herttoniemen katu-urakka) rivittyy eikä levennä sivua */
-  #refresh{padding:6px 12px}
+  #refresh,#themebtn{padding:6px 10px;min-height:38px}
   .st-table{display:none!important} .st-cards{display:grid!important;grid-template-columns:1fr} .st-vsel{display:none!important}
-  .map-box::before{padding-top:0!important}
-  .map-box{height:max(360px,calc(100svh - 290px))}
-  .map-ctrl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-  .map-ctrl::-webkit-scrollbar{display:none}
-  .map-ctrl > *{flex:none}
   .lgd summary{display:list-item}
-  .tile .d{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .tile{padding:7px 10px} .tile .k{font-size:10.5px;letter-spacing:.05em} .tile .v{font-size:19px} .summary{margin-bottom:14px}
-  .actions{gap:8px}
   .rule{display:none} .legend{gap:4px 12px;font-size:12px}
   .mg-now{grid-template-columns:repeat(3,minmax(0,1fr))} .mg-lg{font-size:11.5px}
   #stations-body.panel{background:none;border:0}
+  .asema-mob-bar:not([hidden]){display:flex}
+  body.mob-as-list #stmg{display:none}
+  body.mob-as-mg #stations{display:none}
 }
 .sm{display:none}
+.asema-mob-bar{display:none;gap:6px;margin-bottom:10px}
+.asema-mob-bar button{flex:1;min-height:42px;font-size:14px}
+.asema-mob-bar button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
 .road.est{font-style:italic;font-weight:400;opacity:.85;white-space:nowrap}
 .night-l{margin:4px 0 8px;padding-left:18px} .night-l li{margin:3px 0}
 .msum{padding:12px 14px;border-bottom:1px solid var(--line)} .msum h3{margin:0 0 6px;font:700 16px var(--f-display)} .msum ul{margin:0;padding-left:18px} .msum li{margin:3px 0}
 
 :root{--s0:#e9efea;--s1:#e9e2cc;--s2:#ef8d34;--s3:#c0392b;--s1-ink:#6b6352}
-@media (prefers-color-scheme: dark){ :root{--s0:#1c262b;--s1:#3a3628;--s2:#c46a22;--s3:#d0473a;--s1-ink:#b9b09a} }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--s0:#1c262b;--s1:#3a3628;--s2:#d97724;--s3:#dc3b2f;--s1-ink:#d0c7b2} }
+:root[data-theme="dark"]{--s0:#1c262b;--s1:#3a3628;--s2:#d97724;--s3:#dc3b2f;--s1-ink:#d0c7b2}
 .slip-panel{padding:10px 12px}
 .slip-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-bottom:10px;align-items:center}
 .kmore>summary{cursor:pointer;font-weight:600;margin:4px 0;color:var(--accent)}
-.mgt-tg{float:right;font-size:12.5px;padding:4px 10px;margin:-30px 0 6px 8px} .mgt .mgt-wrap{clear:both}
-@media (max-width:700px){ .mgt-tg{float:none;margin:0 0 8px} .mgt-c .c-sade{display:none} .mgt-c th,.mgt-c td{padding:6px 5px} }
+.mgt-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mgt-tg{font-size:12.5px;padding:5px 10px;min-height:34px}
+@media (max-width:700px){ .mgt-c th,.mgt-c td{padding:6px 5px} }
 .slip-cal{font-size:12px;color:var(--muted);margin:-4px 0 10px}
 .slip-lg i.sc{display:inline-block;width:16px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
 .sc.s0{background:var(--s0)} .sc.s1{background:var(--s1)} .sc.s2{background:var(--s2)} .sc.s3{background:var(--s3)}
 .sc.ext{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 3px,transparent 3px 6px)}
-.slip-grid{display:grid;grid-template-columns:minmax(120px,210px) repeat(24,minmax(9px,1fr));gap:2px;font-size:12px;align-items:stretch}
-.slip-grid .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px;align-self:center}
+.slip-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.slip-grid{display:grid;grid-template-columns:minmax(120px,210px) repeat(24,minmax(22px,1fr));gap:2px;font-size:12px;align-items:stretch}
+.slip-grid > .status{grid-column:1/-1;white-space:normal}
+.slip-grid .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px 0 2px;align-self:center;position:sticky;left:0;background:var(--panel);z-index:2}
 .slip-grid .nm small{color:var(--muted)}
-.slip-grid .hh{font:10.5px var(--f-mono);color:var(--muted);text-align:center;overflow:visible;white-space:nowrap}
-.slip-grid .sc{min-height:24px;border-radius:2px;display:flex;align-items:center;justify-content:center;font:600 10px var(--f-mono);color:var(--ink);cursor:pointer;border:0;padding:0}
-.slip-grid .sc.s3{color:#fff} .slip-grid .sc.s2{color:#1b1407} .slip-grid .sc.s1{color:var(--s1-ink);font-weight:500}
+.slip-grid .hh{font:11px var(--f-mono);color:var(--muted);text-align:center;overflow:visible;white-space:nowrap}
+.slip-grid .sc{min-height:28px;border-radius:3px;display:flex;align-items:center;justify-content:center;font:600 10.5px var(--f-mono);color:var(--ink);cursor:pointer;border:0;padding:0}
+.slip-grid .sc.s3{color:#fff} .slip-grid .sc.s2{color:#1b1407} .slip-grid .sc.s1{color:var(--s1-ink);font-weight:600}
 .slip-grid .sc.unsure{outline:2px dashed var(--ink);outline-offset:-3px}
 .slip-grid .sc.mrisk{outline:2px dotted var(--s3);outline-offset:-3px}
 .slip-grid .sc.na{background:var(--na-bg)}
 .slip-grid .sc:focus-visible{outline:2px solid var(--accent)}
 .slip-grid .sc.sel{outline:2px solid var(--ink);outline-offset:-1px}
-.slip-why{grid-column:1/-1;background:var(--soft);border-radius:6px;padding:8px 10px;font-size:13px;margin:2px 0 4px}
+.slip-why{grid-column:1/-1;background:var(--soft);border-radius:6px;padding:8px 10px;font-size:13px;margin:2px 0 4px;position:sticky;left:0;max-width:min(980px,calc(100vw - 56px))}
 .slip-first{padding:10px 14px;margin-top:10px;font-size:14px}
 .slip-first h3{font-size:17px;margin-bottom:6px}
 .slip-first ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
-.slip-model{padding:12px 14px;font-size:14px}
-.slip-model table{margin-top:8px}
 .slip-road{margin-top:10px;padding:10px 14px;font-size:14px}
 .slip-road summary{cursor:pointer;font-weight:600}
 .slip-road ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.slip-model pre{white-space:pre-wrap;background:var(--soft);padding:8px;border-radius:6px;font:12px var(--f-mono)}
 @media (max-width:700px){
-  .slip-grid{grid-template-columns:92px repeat(24,minmax(8px,1fr));gap:1px}
-  .slip-grid .sc span{display:none}
-  .slip-grid .sc{min-height:22px}
-  .slip-grid .nm{font-size:11.5px}
-  .tab{font-size:10px!important}
+  .slip-grid{grid-template-columns:116px repeat(24,34px);gap:2px}
+  .slip-grid .sc{min-height:34px;font-size:11px}
+  .slip-grid .nm{font-size:12px}
 }
-.mg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.mg-pills{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.mg-pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;min-height:36px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:600;white-space:nowrap}
+.mg-pill[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mg-pill .mp-ix{font:700 11.5px var(--f-mono);padding:1px 5px;border-radius:4px}
+.mg-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.mg-bar-l,.mg-bar-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mg-bar select{font-weight:600;max-width:100%}
+.mg-win{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mg-win button{border:0;border-radius:0;min-height:34px;padding:4px 10px;font-size:12.5px;background:var(--panel);color:var(--muted)}
+.mg-win button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .mg-now{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px 14px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .mg-now div{display:flex;flex-direction:column} .mg-now span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.mg-now .mg-cam button{padding:0;border:0;background:none;cursor:zoom-in;width:64px;height:36px;margin-top:3px;border-radius:4px;overflow:hidden}
+.mg-now .mg-cam button{padding:0;border:0;min-height:0;background:none;cursor:zoom-in;width:64px;height:36px;margin-top:3px;border-radius:4px;overflow:hidden}
 .mg-now .mg-cam img{width:100%;height:100%;object-fit:cover;display:block;background:var(--soft)}
 .mg-now b{font:600 16px var(--f-mono)} .mg-now .hot b{color:var(--bad)} .mg-now .ok b{color:var(--ok)}
-.mg-wrap{position:relative;padding:6px 4px 0}
-.mg-wrap svg{display:block;width:100%;height:auto;touch-action:pan-y}
-.mg-wrap svg text{fill:var(--muted);font:11px var(--f-mono)}
+@media (max-width:700px){
+  .mg-pills{padding:6px 10px} .mg-bar{padding:6px 10px;gap:6px}
+  .mg-now{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px;padding:7px 10px}
+  .mg-now span{font-size:10px} .mg-now b{font-size:13.5px} .mg-readout{padding:6px 10px;font-size:12px}
+}
+.mg-readout{padding:7px 12px;border-bottom:1px solid var(--line);background:var(--soft);font:12.5px/1.4 var(--f-mono);color:var(--ink);min-height:36px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.mg-wrap{position:relative;padding:6px 6px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mg-wrap svg{display:block;height:auto;touch-action:pan-x pan-y}
+.mg-wrap svg text{fill:var(--muted);font:11.5px var(--f-mono)}
+#stmg.mg-full{position:relative;z-index:5}
+#stmg.mg-full .panel.mg{box-shadow:0 4px 20px rgba(0,0,0,.18)}
 .mg-lg{padding:8px 12px 10px}
 .mg-lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
 .mgt{border-top:1px solid var(--line);padding:10px 12px 12px}
-.mgt h3{font-size:15px;margin:0 0 4px} .mgt .pin{font-size:13px;margin:0 0 8px;white-space:normal}
+.mgt h3{font-size:15px;margin:0} .mgt .pin{font-size:13px;margin:0 0 8px;white-space:normal}
 .mgt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:6px}
 .mgt table{font-size:12.5px;width:auto;min-width:100%}
-.mgt th,.mgt td{padding:4px 5px}
+.mgt th,.mgt td{padding:5px 6px}
 .mgt thead th{font-size:11px;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom;text-align:right;min-width:44px}
 .mgt thead tr.grp th{text-align:center;color:var(--ink);font-size:11.5px;border-bottom:1px solid var(--line)}
 .mgt td.num{text-align:right;font-family:var(--f-mono)} .mgt td.num small{font-family:var(--f-body);font-size:10.5px}
@@ -388,7 +442,7 @@ body.wall .tabs{display:none}
 .mgt .g{border-left:1px solid var(--line)}
 .mgt tr.mgt-r{cursor:pointer} .mgt tr.mgt-r:hover td,.mgt tr.mgt-r.sel td{background:var(--soft)}
 .mgt td.ix{font-weight:600} .mgt tr td.ix.s0{background:var(--s0)} .mgt tr td.ix.s1{background:var(--s1)} .mgt tr td.ix.s2{background:var(--s2);color:#1b1407} .mgt tr td.ix.s3{background:var(--s3);color:#fff}
-.mgt td.why{font-family:var(--f-body);text-align:left;font-size:11px;color:var(--muted);white-space:normal;min-width:90px;max-width:120px;line-height:1.2}
+.mgt td.why{font-family:var(--f-body);text-align:left;font-size:11.5px;color:var(--muted);white-space:normal;min-width:90px;max-width:130px;line-height:1.25}
 .mgt .bad{color:var(--bad)} .mgt td.ext{font-style:italic;color:var(--muted)}
 .mgt tr.mgt-x td{white-space:normal;background:var(--soft);font-size:13px;position:static;font-weight:400;padding:8px 0}
 .mgt tr.mgt-x td>div{position:sticky;left:0;padding:0 10px;max-width:min(980px, calc(100vw - 58px));box-sizing:border-box}
@@ -396,7 +450,7 @@ body.wall .tabs{display:none}
 ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules li.win{font-weight:600} ol.rules li.muted{color:var(--muted)}
 .slip-why .mg-open{margin-top:6px;font-size:13px;padding:5px 10px}
 .wx text{font:10.5px var(--f-mono)!important}
-.linkbtn{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.linkbtn{border:0;min-height:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .linkbtn:hover{color:var(--accent)}
 .stc{cursor:pointer}
 .lgd summary{display:none;cursor:pointer;font-size:13px;color:var(--muted);padding:8px 12px;font-weight:600}
@@ -412,12 +466,12 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
 .stc-ix{text-align:right;min-width:62px;padding:3px 7px;border-radius:6px;background:var(--s0)} .stc-ix b{display:block;font:700 18px/1.1 var(--f-mono)} .stc-ix small{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
 .stc-ix.s1{background:var(--s1)} .stc-ix.s2{background:var(--s2)} .stc-ix.s2 small,.stc-ix.s2 b{color:#1b1407} .stc-ix.s3{background:var(--s3)} .stc-ix.s3 b,.stc-ix.s3 small{color:#fff} .stc-ix.na{background:var(--na-bg)}
 .st-cards .stc-t{text-align:left;margin-top:4px} .st-cards .stc-t small{display:inline;margin-left:6px}
-.stc-sp .stsp{width:100%;height:74px;display:block} .stsp .sp-l{font:9px var(--f-mono);fill:var(--muted)}
+.stc-sp .stsp{width:100%;height:auto;max-height:82px;display:block} .stsp .sp-l{font:10.5px var(--f-mono);fill:var(--muted)}
 .st-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
 .st-sum{font-size:14px} .st-opts{display:flex;gap:8px;flex-wrap:wrap}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden} .seg .st-opt{border:0;border-radius:0;padding:4px 10px;font-size:12.5px;background:var(--panel)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden} .seg .st-opt{border:0;border-radius:0;min-height:36px;padding:5px 11px;font-size:12.5px;background:var(--panel)}
 .seg .st-opt[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
-.mg-agree{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;margin:6px 0 2px}
+.mg-agree{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12.5px;padding:6px 12px 2px}
 .mga{padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap} .mga b{font-weight:600}
 .mga.ok{border-color:var(--ok);background:var(--ok-bg)} .mga.warn{border-color:var(--warn);background:var(--warn-bg)} .mga.bad{border-color:var(--bad);background:var(--bad-bg)} .mga.na{color:var(--muted)}
 .mga-h{color:var(--muted)}
@@ -425,12 +479,6 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
 .wk-det > summary .status{padding:0;display:inline}
 .wk-det[open] > summary{border-bottom:1px solid var(--line)}
 .wk-s{color:var(--muted)} .wk-s b{color:var(--ink)}
-.sg-panel{padding:12px 14px} .sg-panel > div > .scroll{margin:0}
-.sg-verif{margin-top:10px} .sg-verif:empty{display:none}
-.sg-det{border-top:1px solid var(--line);margin-top:12px;padding-top:8px} .sg-det > summary{cursor:pointer;font-weight:600;padding:4px 0}
-.sg-det > summary .muted{font-weight:400;font-size:13px}
-.sg-more{margin-top:10px} .sg-more > .sg-det:first-child{border-top:0;margin-top:0;padding-top:0}
-#sc-learned:empty{display:none}
 .rp-keys{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .rp-key{font:12.5px var(--f-body);padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left;line-height:1.35}
 .rp-key b{font-family:var(--f-mono);margin-right:2px} .rp-key.fut{opacity:.55} .rp-key.on{outline:2px solid var(--accent);outline-offset:1px}
@@ -503,10 +551,12 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <div class="controls">
       <span id="updated">Ladataan…</span>
       <label class="chk"><input type="checkbox" id="auto" checked> <span class="lg">Päivitä 5 min välein</span><span class="sm">Auto 5 min</span></label>
+      <button id="themebtn" type="button" title="Vaihda päivä- tai yötila" aria-label="Vaihda päivä- tai yötila">☾ <span class="lg">Yötila</span></button>
       <button id="wallbtn" type="button" aria-pressed="false">Seinänäyttö</button>
       <button class="primary" id="refresh" type="button">Päivitä nyt</button>
     </div>
   </header>
+  <div class="offline-bar" id="offline-bar" hidden></div>
   <div class="srcbar" id="srcbar" aria-label="Tietolähteiden tila"></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Näkymät">
     <button type="button" class="tab" role="tab" id="tab-tilanne" data-tab="tilanne" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17.5v.01"/></svg><span class="l">Tilanne</span><span class="s">Tilanne</span></button>
@@ -531,6 +581,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
         <details id="brief-d"><summary class="muted" style="cursor:pointer;font-size:13px">Teksti</summary><pre id="brief">Ladataan…</pre></details>
       </div>
     </div>
+    <div class="panel top-st hide-wall" id="top-stations" hidden></div>
   </section>
 
   <section id="night" class="hide-wall" data-tab="tilanne" hidden>
@@ -548,7 +599,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <div class="panel slip-panel">
       <div class="slip-lg"><span><i class="sc s0"></i>0–19 ei riskiä</span><span><i class="sc s1"></i>20–49 seuraa</span><span><i class="sc s2"></i>50–79 mahdollinen liukkaus</span><span><i class="sc s3"></i>80–100 todennäköinen liukkaus</span><span><i class="sc s1 ext"></i>12–24 h tai asema ilman tieennustetta: suuntaa-antava</span><span id="slip-learn-note" class="muted"></span></div>
       <p class="slip-cal">Indeksi kertoo liukkauden olosuhteesta, ei todennäköisyydestä: koko maan jälkitarkistuksessa asema mittasi liukasta 2–6 h myöhemmin noin 5–15 %:ssa tunneista, joilla indeksi oli vähintään 50 (indeksillä 0 noin 0,2 %).</p>
-      <div class="slip-grid" id="slip-grid"><div class="status">Lasketaan…</div></div>
+      <div class="slip-scroll"><div class="slip-grid" id="slip-grid"><div class="status">Lasketaan…</div></div></div>
       <p class="rule"><b>Mallien yksimielisyys:</b> indeksi lasketaan myös MEPS-, ECMWF- ja MET Norway -ennusteella. Katkoviivareunus = indeksi ≥ 50, mutta enintään puolet malleista on samaa mieltä (epävarma). Pisteviivareunus = indeksi alle 50, mutta useimmat muut mallit näkevät riskin. Napauta ruutua nähdäksesi mallien arvot.</p>
       <p class="rule" id="slip-rule">Indeksi yhdistää aseman nykytilan (tienpinta, kosteus, lumi ja jää tiellä, suolan jäätymispiste), lähimmän tiekohdan tienpintaennusteen (Digitraffic, 12 h) ja Ilmatieteen laitoksen ennusteen (kastepiste, sade, lumi, tuuli). Riskityypit: kuura (kertymä: tienpinta kastepistettä kylmempi useamman tunnin ajan), märän tien jäätyminen, lumi ja sohjo, jäätävä sade sekä aseman jo mittaama liukkaus, joka laimenee ennusteessa muutamassa tunnissa. Napauta ruutua nähdäksesi perusteet.</p>
     </div>
@@ -588,17 +639,35 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <div><div class="sec-h"><h2>Liikennetiedotteet</h2><span class="note">Voimassa olevat, kartan alueella · Fintraffic</span></div><div class="panel" id="tm-body"><div class="status">Ladataan…</div></div></div>
   </section>
 
+  <div class="asema-mob-bar hide-wall" id="asema-mob-bar" data-tab="asemat">
+    <button type="button" data-as="list" aria-pressed="true">Asemat nyt</button>
+    <button type="button" data-as="mg" aria-pressed="false">Meteogrammi</button>
+  </div>
+
   <section id="stmg" class="hide-wall" data-tab="asemat">
     <div class="sec-h"><h2>Asemakohtainen meteogrammi</h2><span class="note">Mittaukset 24 h ← nyt → sääennuste 48 h aseman kohdalle (FMI) · tienpinnan ennuste 12 h: lähimmän tiekohdan Digitraffic-ennuste kiinnitettynä aseman mittaukseen ja opitulla korjauksella (sama kuin liukkausindeksissä), sen jälkeen arvio malleista 48 h asti · raita: mitattu keli ja liukkausindeksi</span></div>
     <div class="panel mg">
-      <div class="mg-bar"><label for="mg-st" class="lg">Asema</label><select id="mg-st"></select><span class="muted" id="mg-info"></span></div>
+      <div class="mg-pills" id="mg-pills" aria-label="Valitse asema"></div>
+      <div class="mg-bar">
+        <div class="mg-bar-l"><label for="mg-st" class="lg">Asema</label><select id="mg-st"></select><span class="muted" id="mg-info"></span></div>
+        <div class="mg-bar-r">
+          <div class="mg-win" id="mg-win" role="group" aria-label="Aikaikkuna">
+            <button type="button" data-w="24" aria-pressed="false">−6…+18 h</button>
+            <button type="button" data-w="36" aria-pressed="false">−12…+24 h</button>
+            <button type="button" data-w="72" aria-pressed="true">−24…+48 h</button>
+          </div>
+          <button type="button" id="mg-expand" class="lg" aria-pressed="false" title="Suurenna meteogrammia">⤢ Laajenna</button>
+        </div>
+      </div>
       <div class="mg-now" id="mg-now"></div>
+      <div class="mg-readout" id="mg-readout">Osoita tai napauta kuvaajaa nähdäksesi tarkat mittaus- ja ennustelukemat.</div>
       <div class="mg-wrap" id="mg-wrap"><div id="mg-body"><div class="status">Valitse asema.</div></div></div>
       <div class="mg-agree" id="mg-agree"></div>
       <div class="legend mg-lg">
         <span><i style="background:var(--road);height:4px"></i>Tienpinta</span>
         <span><i style="background:var(--road);height:0;border-top:3px dashed var(--road)"></i>Tienpinnan ennuste 12 h (opittu korjaus mukana) · <b style="color:var(--road)">○</b> Digitrafficin raaka ennuste</span>
         <span><i style="background:var(--road);opacity:.35;height:8px"></i>≈ Tienpinnan arvio 48 h (mallien haarukka)</span>
+        <span><i style="background:var(--zero);height:0;border-top:2px dashed var(--zero)"></i>0 °C jäätymisraja</span>
         <span><i style="background:linear-gradient(90deg,var(--s0),var(--s1),var(--s2),var(--s3));height:8px"></i>Raita: mitattu keli · liukkausindeksi</span>
         <span><i style="background:var(--cold)"></i>Ilma</span>
         <span><i style="background:var(--dew)"></i>Kastepiste</span>
@@ -621,8 +690,8 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
   <section id="cams" data-tab="kamerat">
     <div class="sec-h"><h2>Kelikamerat</h2><span class="note">Kuvat päivittyvät n. 10 min välein · klikkaa kuvaa suurentaaksesi</span></div>
     <div class="cams-bar">
-      <label for="roadfilter">Tie:</label>
-      <select id="roadfilter"><option value="">Kaikki</option></select>
+      <span style="display:inline-flex;align-items:center;gap:6px"><label for="roadfilter">Tie:</label><select id="roadfilter"><option value="">Kaikki</option></select></span>
+      <span style="display:inline-flex;align-items:center;gap:6px"><label for="camsort">Järjestys:</label><select id="camsort"><option value="risk">Riski / kylmin ensin</option><option value="road">Tiejärjestys</option></select></span>
       <label class="chk"><input type="checkbox" id="onlyfirst"> Vain yksi kuva / kamera</label>
     </div>
     <div class="cams" id="cams-body"><div class="status">Ladataan…</div></div>
@@ -658,7 +727,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
   <div class="cap" id="lb-cap"></div>
   <div class="row" id="lb-presets"></div>
   <div class="row" id="lb-hist" hidden></div>
-  <div class="row"><button type="button" id="lb-close">Sulje (Esc)</button></div>
+  <div class="row"><button type="button" id="lb-prev" aria-label="Edellinen kamera">← Edellinen</button><button type="button" id="lb-close">Sulje (Esc)</button><button type="button" id="lb-next" aria-label="Seuraava kamera">Seuraava →</button></div>
 </div>
 
 <script>
@@ -879,11 +948,12 @@ function renderStations(){
   el.innerHTML = '<div class="st-bar"><div class="st-sum">'+sumTxt+'</div><div class="st-opts"><span class="seg">'+opt('sort','riski','Riski ensin')+opt('sort','tie','Tiejärjestys')+'</span>'
     + '<span class="seg st-vsel">'+opt('view','kortit','Kortit')+opt('view','taulukko','Taulukko')+'</span></div></div>'
     + '<div class="st-table">'+h+'</tbody></table></div><div class="st-cards">'+c+'</div>'
-    + '<p class="muted" style="font-size:.85em;margin:8px 2px 0">Merkinnät: <b>a3</b>, <b>a4</b> = tienpinta mitataan tällä asemalla kaista-anturilla 3 tai 4 (kylmin toimiva anturi; ilman merkintää anturi 1).'
+    + '<p class="muted" style="font-size:.85em;margin:8px 2px 0">Merkinnät: <b>kaista 2–4</b> = kaistan 1 anturi puuttuu tai on vikana, tienpinta näytetään varakaistalta (ilman merkintää kaista 1).'
     + (()=>{ const nK = state.stations.filter(x=>x.values && x.values.KELI_1 && x.values.KELI_1.ksrc === 'tila').length, nW = state.stations.filter(x=>x.values && x.values.VAROITUS_1 && x.values.VAROITUS_1.wsrc === 'optinen').length;
         return (nK ? ' Keli tulee '+nK+' asemalla tienpinnan tila -anturista, koska vanha kelitieto puuttuu: <b>Liukas (kuura, lumi tai jää)</b> ei erottele näitä, eikä kosteaa tunnisteta (näkyy märkänä).' : '')
           + (nW ? ' Varoitus tulee '+nW+' asemalla optisesta anturista, koska vanha varoitustieto puuttuu.' : ''); })()
     + '</p>';
+  try{ renderMgPills(); }catch(e){}
 }
 function stSpark(pts, rows){
   const W = 300, H = 74, RB = 7, now = Date.now(), t0 = now - 24*36e5, t1 = now + 12*36e5;
@@ -895,7 +965,7 @@ function stSpark(pts, rows){
   const ch = H - RB - 4, x = t => ((t-t0)/(t1-t0)*W).toFixed(1), y = v => (2+(hi-v)/(hi-lo)*(ch-4)).toFixed(1);
   const path = (a, i) => a.filter(p=>p[i]!=null).map((p,j)=>(j?'L':'M')+x(p[0])+' '+y(p[i])).join(' ');
   let g = '<rect x="'+x(now)+'" y="0" width="'+(W-x(now))+'" height="'+ch+'" fill="var(--soft)" opacity=".55"/>'
-    + '<line x1="0" x2="'+W+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--cold)" stroke-dasharray="3 3" stroke-width="1"/>'
+    + '<line x1="0" x2="'+W+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--zero)" stroke-dasharray="3 3" stroke-width="1" opacity=".65"/>'
     + '<text x="2" y="'+(Number(y(0))-2).toFixed(1)+'" class="sp-l">0 °C</text>';
   if(ps.length > 1) g += '<path d="'+path(ps,2)+'" fill="none" stroke="var(--dew)" stroke-width="1.2" stroke-dasharray="3 2"/><path d="'+path(ps,1)+'" fill="none" stroke="var(--road)" stroke-width="2"/>';
   if(fc.length > 1) g += '<path d="'+path(fc,2)+'" fill="none" stroke="var(--dew)" stroke-width="1.2" stroke-dasharray="1 3"/><path d="'+path(fc,1)+'" fill="none" stroke="var(--road)" stroke-width="2" stroke-dasharray="2 3"/>';
@@ -904,12 +974,21 @@ function stSpark(pts, rows){
   const SC = {s0:'var(--s0)', s1:'var(--s1)', s2:'var(--s2)', s3:'var(--s3)'};
   for(const c of fc){ const xa = Math.max(Number(x(now)), Number(x(c[0]-18e5))), xb = Math.min(W, Number(x(c[0]+18e5))); if(xb <= xa) continue;
     g += '<rect x="'+xa.toFixed(1)+'" y="'+(H-RB)+'" width="'+(xb-xa).toFixed(1)+'" height="'+RB+'" fill="'+(SC[slipCls(c[3])]||'var(--line)')+'"><title>'+fmtT(c[0])+' · indeksi '+(c[3] ?? '–')+'</title></rect>'; }
-  return '<svg class="stsp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-label="Tienpinta ja kastepiste 24 h ja ennuste 12 h">'+g+'</svg>';
+  return '<svg class="stsp" viewBox="0 0 '+W+' '+H+'" aria-label="Tienpinta ja kastepiste 24 h ja ennuste 12 h">'+g+'</svg>';
 }
 let stSort = (()=>{ try{ return localStorage.getItem(U.key+'-stsort') || 'riski'; }catch(e){ return 'riski'; } })();
 let stView = (()=>{ try{ return localStorage.getItem(U.key+'-stview') || 'kortit'; }catch(e){ return 'kortit'; } })();
 
-const mg = {id:null, cache:{}, busy:false};
+const mg = {id:null, cache:{}, busy:false, win:(()=>{ try{ const w = Number(localStorage.getItem(U.key+'-mgwin')); return [24,36,72].includes(w) ? w : 72; }catch(e){ return 72; } })(), expand:false};
+function setMobAsema(m){
+  const mode = m === 'mg' ? 'mg' : 'list';
+  document.body.classList.toggle('mob-as-list', mode === 'list');
+  document.body.classList.toggle('mob-as-mg', mode === 'mg');
+  document.querySelectorAll('#asema-mob-bar button[data-as]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.as === mode)));
+  if(mode === 'mg') ensureMg();
+}
+setMobAsema('list');
+if($('#asema-mob-bar')) $('#asema-mob-bar').addEventListener('click', e=>{ const b = e.target.closest('button[data-as]'); if(b) setMobAsema(b.dataset.as); });
 function wxStrip(rows, x, y0, minGapPx){
   let s = '<g class="wx">', lastX = -1e9;
   for(const r of rows){
@@ -932,6 +1011,25 @@ function wxStrip(rows, x, y0, minGapPx){
   return s + '</g>';
 }
 function mgStations(){ return state.stations.filter(s=>s.lon); }
+function mgRiskOf(st){
+  const r = (state.slipList||[]).find(x=>String(x.st.id) === String(st.id));
+  if(!r || !r.rows) return -1;
+  let m = -1; for(const c of r.rows) if((c.lead == null || c.lead <= 12.01) && c.idx != null && c.idx > m) m = c.idx;
+  return m;
+}
+function renderMgPills(){
+  const box = $('#mg-pills'); if(!box) return;
+  const list = mgStations().map(st=>{
+    const iss = stationIssues(st), tr = iss.ok ? svv(st,'TIE_1') : null, ix = iss.off ? -1 : mgRiskOf(st);
+    return {st, iss, tr, ix};
+  }).sort((a,b)=>!!a.iss.off - !!b.iss.off || b.ix - a.ix || (a.tr ?? 99) - (b.tr ?? 99));
+  if(!list.length){ box.innerHTML = ''; return; }
+  box.innerHTML = list.map(o=>{
+    const on = String(o.st.id) === String(mg.id), nm = String(o.st.name).replace(/^Tie \d+,?\s*/,'');
+    const ixHtml = o.ix >= 0 ? '<span class="mp-ix sc '+slipCls(o.ix)+'">'+o.ix+'</span>' : '';
+    return '<button type="button" class="mg-pill" data-id="'+esc(o.st.id)+'" aria-pressed="'+on+'" title="'+esc(o.st.name)+'"><span>'+esc(nm)+'</span><span class="mono">'+(o.tr!=null?n1(o.tr)+'°':'–')+'</span>'+ixHtml+'</button>';
+  }).join('');
+}
 function fillMgSelect(){
   const sel = $('#mg-st'); const list = mgStations();
   const cur = mg.id || (()=>{ try{ return localStorage.getItem(U.key+'-mg'); }catch(e){ return null; } })();
@@ -939,9 +1037,17 @@ function fillMgSelect(){
   let id = list.some(s=>String(s.id)===String(cur)) ? String(cur) : null;
   if(!id){ const c = okStations().filter(s=>s.lon && svv(s,'TIE_1')!=null).sort((a,b)=>svv(a,'TIE_1')-svv(b,'TIE_1'))[0]; id = c ? String(c.id) : (list[0] && String(list[0].id)); }
   sel.value = id || ''; mg.id = id;
+  renderMgPills();
 }
-$('#mg-st').addEventListener('change', e=>{ mg.id = e.target.value; try{ localStorage.setItem(U.key+'-mg', mg.id); }catch(_){} ensureMg(); });
-function openMg(id){ mg.id = String(id); try{ localStorage.setItem(U.key+'-mg', mg.id); }catch(_){} showTab('asemat'); if($('#mg-st').options.length) $('#mg-st').value = mg.id; ensureMg(); $('#stmg').scrollIntoView({behavior:'smooth', block:'start'}); }
+$('#mg-st').addEventListener('change', e=>{ mg.id = e.target.value; try{ localStorage.setItem(U.key+'-mg', mg.id); }catch(_){} renderMgPills(); ensureMg(); });
+if($('#mg-pills')) $('#mg-pills').addEventListener('click', e=>{ const b = e.target.closest('button[data-id]'); if(!b) return; mg.id = b.dataset.id; try{ localStorage.setItem(U.key+'-mg', mg.id); }catch(_){} if($('#mg-st').options.length) $('#mg-st').value = mg.id; renderMgPills(); ensureMg(); });
+function syncMgWinUi(){
+  document.querySelectorAll('#mg-win button[data-w]').forEach(b=>b.setAttribute('aria-pressed', String(Number(b.dataset.w) === mg.win)));
+}
+syncMgWinUi();
+if($('#mg-win')) $('#mg-win').addEventListener('click', e=>{ const b = e.target.closest('button[data-w]'); if(!b) return; mg.win = Number(b.dataset.w) || 72; try{ localStorage.setItem(U.key+'-mgwin', String(mg.win)); }catch(_){} syncMgWinUi(); if(mg.id && mg.cache[mg.id]) renderMg(); });
+if($('#mg-expand')) $('#mg-expand').addEventListener('click', ()=>{ mg.expand = !mg.expand; $('#stmg').classList.toggle('mg-full', mg.expand); $('#mg-expand').setAttribute('aria-pressed', String(mg.expand)); $('#mg-expand').textContent = mg.expand ? '✕ Normaali' : '⤢ Laajenna'; if(mg.id && mg.cache[mg.id]) renderMg(); });
+function openMg(id){ mg.id = String(id); try{ localStorage.setItem(U.key+'-mg', mg.id); }catch(_){} setMobAsema('mg'); showTab('asemat'); if($('#mg-st').options.length) $('#mg-st').value = mg.id; renderMgPills(); ensureMg(); $('#stmg').scrollIntoView({behavior:'smooth', block:'start'}); }
 $('#stations-body').addEventListener('click', e=>{ const o = e.target.closest('.st-opt'); if(o){ if(o.dataset.sort){ stSort = o.dataset.sort; try{ localStorage.setItem(U.key+'-stsort', stSort); }catch(_){} } if(o.dataset.view){ stView = o.dataset.view; try{ localStorage.setItem(U.key+'-stview', stView); }catch(_){} } renderStations(); return; } const b = e.target.closest('[data-mg]'); if(b) openMg(b.dataset.mg); });
 async function fmiAt(lat, lon){
   const url = 'https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::forecast::edited::weather::scandinavia::point::simple&latlon='+lat.toFixed(4)+','+lon.toFixed(4)
@@ -989,16 +1095,36 @@ function mgSeg(st){
 }
 const mgAt = (line, t) => { if(!line || line.length < 2 || t < line[0][0] || t > line[line.length-1][0]) return null;
   for(let i=1;i<line.length;i++) if(t <= line[i][0]){ const a = line[i-1], b = line[i]; return a[1] + (b[1]-a[1])*(t-a[0])/((b[0]-a[0]) || 1); } return null; };
+function metRowAt(t){
+  const met = (state.models||[]).find(m=>m.id === 'met'); if(!met || !met.rows || !met.rows.length) return null;
+  let b = null; for(const r of met.rows){ const d = Math.abs(new Date(r.t).getTime() - t); if(!b || d < b.d) b = {d, r}; }
+  return b && b.d <= 90*60e3 ? b.r : null;
+}
+function mgNearWorks(st, t0, now){
+  if(!st || !st.lon || !state.works || !state.works.routes) return [];
+  const p = [st.lon, st.lat], out = [], seen = {};
+  for(const r of state.works.routes){
+    if(r.stationary) continue;
+    const tt = new Date(r.end).getTime(); if(tt < t0 || tt > now) continue;
+    const cat = r.cats.includes('salt') ? 'salt' : r.cats.includes('plow') ? 'plow' : r.cats.includes('sand') ? 'sand' : null;
+    if(!cat) continue;
+    if(distToLines(p, r.lines) > 1500) continue;
+    if(seen[cat] && Math.abs(tt - seen[cat]) < 45*60e3) continue;
+    seen[cat] = tt;
+    out.push({t:tt, cat, lbl:cat==='salt'?'S':cat==='plow'?'A':'H', title:r.tasks.map(taskFi).join(', ')+' · '+fmtT(r.end)});
+  }
+  return out;
+}
 function renderMg(){
   const st = state.stations.find(s=>String(s.id)===String(mg.id)); const c = st && mg.cache[st.id]; const el = $('#mg-body');
   if(!st || !c){ return; }
+  renderMgPills();
   const S = c.series, lane = (sv(st,'TIE_1')||{}).lane || 1;
   const road = S['TIE_'+lane] || mgPick(S, ['TIE_'], lane), air = S.ILMA, dew = S.KASTEPISTE;
   const frz = S['JÄÄTYMISPISTE_'+lane] || mgPick(S, ['JÄÄTYMISPISTE_'], lane);
   const water = mgPick(S, ['VEDEN_MÄÄRÄ']), snow = mgPick(S, ['LUMEN_MÄÄRÄ']), ice = mgPick(S, ['JÄÄN_MÄÄRÄ']);
   const fr = mgPick(S, ['KITKA1_LUKU','KITKA2_LUKU','KITKA']);
   const wdir = S.TUULENSUUNTA, wsp = S.KESKITUULI, gst = S.MAKSIMITUULI;
-  const fc = c.fc.filter(r=>new Date(r.t).getTime() >= Date.now()-30*60e3);
   const {seg, segD, rfc, rBase} = mgSeg(st);
   const cur = k => { const v = sv(st,k); return v ? v.value : null; };
   const lastOf = a => a && a.length ? a[a.length-1][1] : null;
@@ -1017,41 +1143,69 @@ function renderMg(){
           + '<button type="button" data-cam="'+esc(nc.c.id)+'" data-preset="'+esc(nc.p.id)+'" title="'+esc(nc.c.name+' – '+(nc.p.name||'')+(mt?' · '+fmtT(mt):''))+' – suurenna" aria-label="Kamerakuva: '+esc(nc.c.name)+'">'
           + '<img loading="lazy" alt="" src="'+esc(nc.p.url+'?thumbnail=true&t='+encodeURIComponent(mt||Date.now()))+'"></button></div>'; })();
   $('#mg-info').textContent = (st.measured ? 'mitattu '+fmtT(st.measured) : '') + (seg ? ' · tieennuste: '+segLabel(seg)+(segD>150?' ('+(segD/1000).toFixed(1).replace('.',',')+' km)':'') : ' · ei tieennustetta lähellä') + (c.err.length ? ' · puuttuu: '+c.err.join(', ') : '');
+  const ro = $('#mg-readout');
+  const roDef = '<span><b>Nyt:</b> Tie '+n1(rNow)+' °C · Ilma '+n1(cur('ILMA'))+' °C · Kastep. '+n1(dewNow)+' °C'+(svd(st,'KELI_1')?' · '+esc(svd(st,'KELI_1')):'')+'</span><span class="muted">Osoita tai napauta kuvaajaa tuntiarvoille</span>';
+  if(ro) ro.innerHTML = roDef;
   try{ renderMgTable(st); }catch(e){ console.warn('mt1', e); }
-  const W = Math.max(340, Math.round($('#mg-wrap').clientWidth - 8) || 900), narrow = W < 640;
-  const L = 34, R = 30, stripH = 52, BAND = 16, bandY = stripH + 4, T = bandY + BAND + 8, ih = narrow ? 190 : 230, gap = 16, bh = 70, B = 34;
+  const WIN = {24:[6,18], 36:[12,24], 72:[24,48]}[mg.win] || [24,48];
+  const pastH = WIN[0], futH = WIN[1], totH = pastH + futH;
+  const now = Date.now(), t0 = now - pastH*36e5, t1 = now + futH*36e5;
+  const fc = c.fc.filter(r=>{ const tt = new Date(r.t).getTime(); return tt >= now - 30*60e3 && tt <= t1 + 60*60e3; });
+  const wrap = $('#mg-wrap'), wrapW = Math.round(wrap.clientWidth) || 960, phone = wrapW < 640;
+  const pxPerH = mg.win === 24 ? 24 : mg.win === 36 ? 20 : 18;
+  const W = phone ? Math.max(wrapW - 12, Math.round(totH * pxPerH + 84)) : Math.max(820, wrapW - 12);
+  const L = 42, R = 36, stripH = 54, BAND = 18, bandLblH = 14, bandY = stripH + bandLblH + 2, T = bandY + BAND + 8;
+  const ih = mg.expand ? 380 : (phone ? 235 : 300), gap = 20, bh = mg.expand ? 105 : (phone ? 80 : 90), B = 36;
   const H = T + ih + gap + bh + B, iw = W - L - R;
-  const now = Date.now(), t0 = now - 24*36e5, t1 = now + 48*36e5;
   const x = t => L + iw*(t - t0)/(t1 - t0);
   const clip = a => (a||[]).filter(p=>p[0]>=t0 && p[0]<=now+60e3);
-  const RF = mgRoadFc(st, c.fc, rfc, rBase, rNow), est = RF.est;
-  const temps = [].concat(est.flatMap(e=>[e.lo, e.hi]), RF.line.map(p=>p[1]), clip(road).map(p=>p[1]), clip(air).map(p=>p[1]), clip(dew).map(p=>p[1]), fc.flatMap(r=>[r.Temperature, r.DewPoint]), rfc.map(r=>r.v), clip(frz).map(p=>p[1]).filter(v=>v<-0.05)).filter(v=>v!=null && isFinite(v));
-  let lo = Math.floor(Math.min(...temps, 0) - 1), hi = Math.ceil(Math.max(...temps, 2) + 1);
+  const RF = mgRoadFc(st, c.fc, rfc, rBase, rNow);
+  const rfLine = RF.line.filter(p=>p[0] >= t0 - 36e5 && p[0] <= t1 + 36e5);
+  const est = RF.est.filter(e=>e.t >= t0 - 36e5 && e.t <= t1 + 36e5);
+  const rfcVis = rfc.filter(r=>!r.obs && r.t >= t0 && r.t <= t1);
+  const temps = [].concat(est.flatMap(e=>[e.lo, e.hi]), rfLine.map(p=>p[1]), clip(road).map(p=>p[1]), clip(air).map(p=>p[1]), clip(dew).map(p=>p[1]), fc.flatMap(r=>[r.Temperature, r.DewPoint]), rfcVis.map(r=>r.v), clip(frz).map(p=>p[1]).filter(v=>v<-0.05)).filter(v=>v!=null && isFinite(v));
+  let lo = Math.floor(Math.min(...temps, -1) - 1), hi = Math.ceil(Math.max(...temps, 2) + 1);
   const step = (hi-lo) > 24 ? 6 : (hi-lo) > 12 ? 4 : 2; lo = Math.floor(lo/step)*step; hi = Math.ceil(hi/step)*step;
   const y = v => T + ih*(hi - Math.max(lo, Math.min(hi, v)))/(hi - lo);
   const by0 = T + ih + gap, yb = (v, m) => by0 + bh - bh*Math.min(1, v/m);
-  let s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Meteogrammi: '+esc(st.name)+'">';
+  let s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Meteogrammi: '+esc(st.name)+'">'
+    + '<defs><clipPath id="mg-c"><rect x="'+L+'" y="'+(T-4)+'" width="'+iw+'" height="'+(ih+gap+bh+8)+'"/></clipPath>'
+    + '<clipPath id="mg-bc"><rect x="'+L+'" y="'+bandY+'" width="'+iw+'" height="'+BAND+'"/></clipPath></defs>';
   s += '<rect x="'+L+'" y="'+T+'" width="'+(x(now)-L).toFixed(1)+'" height="'+(ih+gap+bh)+'" fill="var(--soft)" opacity=".55"/>';
-  for(let v = lo; v <= hi; v += step){ s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="'+(v===0?'var(--cold)':'var(--line)')+'" stroke-width="'+(v===0?1.4:1)+'"'+(v===0?' stroke-dasharray="5 4"':'')+'/>'
-    + '<text x="'+(L-5)+'" y="'+(y(v)+4).toFixed(1)+'" text-anchor="end">'+v+'°</text>'; }
-  const hs = narrow ? 12 : 6;
+  if(lo < 0){ const y0c = y(Math.min(hi, 0)), yh0 = Math.max(0, y(lo) - y0c);
+    if(yh0 > 0) s += '<rect x="'+L+'" y="'+y0c.toFixed(1)+'" width="'+iw+'" height="'+yh0.toFixed(1)+'" fill="var(--ice-zone)"/>'; }
+  for(let v = lo; v <= hi; v += step){
+    const yy = y(v).toFixed(1);
+    if(v === 0){
+      s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--zero)" stroke-width="1.8" stroke-dasharray="6 3"/>'
+        + '<rect x="2" y="'+(Number(yy)-8).toFixed(1)+'" width="'+(L-6)+'" height="16" rx="3" fill="var(--zero)"/>'
+        + '<text x="'+(L-8)+'" y="'+(Number(yy)+4).toFixed(1)+'" text-anchor="end" style="fill:var(--panel);font-weight:700;font-size:10.5px">0°</text>';
+    } else {
+      s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)" stroke-width="1"/>'
+        + '<text x="'+(L-6)+'" y="'+(Number(yy)+4).toFixed(1)+'" text-anchor="end">'+v+'°</text>';
+    }
+  }
+  const hs = totH <= 24 ? 2 : totH <= 36 ? 3 : 6;
   for(let t = Math.ceil(t0/36e5)*36e5; t <= t1; t += 36e5){
     const hr = hourOf(t), xx = x(t).toFixed(1);
     if(hr === 0){ s += '<line x1="'+xx+'" x2="'+xx+'" y1="'+T+'" y2="'+(by0+bh)+'" stroke="var(--muted)" opacity=".45"/>';
       s += '<text x="'+(Number(xx)+3)+'" y="'+(H-4)+'">'+esc(new Date(t).toLocaleDateString('fi-FI',{weekday:'short',day:'numeric',month:'numeric',timeZone:TZ}))+'</text>'; }
-    if(hr % hs === 0) s += '<text x="'+xx+'" y="'+(by0+bh+14)+'" text-anchor="middle">'+String(hr).padStart(2,'0')+'</text>';
+    if(hr % hs === 0) s += '<text x="'+xx+'" y="'+(by0+bh+15)+'" text-anchor="middle">'+String(hr).padStart(2,'0')+'</text>';
   }
   const near = (a, t, tol) => { if(!a) return null; let b = null; for(const p of a) if(!b || Math.abs(p[0]-t) < Math.abs(b[0]-t)) b = p; return b && Math.abs(b[0]-t) <= tol ? b[1] : null; };
-  const pastWx = []; for(let t = Math.ceil(t0/(3*36e5))*3*36e5; t < now - 36e5; t += 3*36e5) pastWx.push({t, wd:near(wdir,t,20*60e3), ws:near(wsp,t,20*60e3), gust:near(gst,t,20*60e3), cloud:null});
-  const futWx = fc.filter(r=>hourOf(r.t) % 3 === 0).map(r=>({t:new Date(r.t).getTime(), wd:r.WindDirection, ws:r.WindSpeedMS, gust:r.HourlyMaximumGust, cloud:r.TotalCloudCover}));
-  s += wxStrip(pastWx.concat(futWx), x, 0, narrow ? 26 : 20);
+  const wxStep = totH <= 24 ? 2 : 3;
+  const pastWx = []; for(let t = Math.ceil(t0/(wxStep*36e5))*wxStep*36e5; t < now - 36e5; t += wxStep*36e5) pastWx.push({t, wd:near(wdir,t,20*60e3), ws:near(wsp,t,20*60e3), gust:near(gst,t,20*60e3), cloud:null});
+  const futWx = fc.filter(r=>new Date(r.t).getTime() <= t1 && hourOf(r.t) % wxStep === 0).map(r=>({t:new Date(r.t).getTime(), wd:r.WindDirection, ws:r.WindSpeedMS, gust:r.HourlyMaximumGust, cloud:r.TotalCloudCover}));
+  s += wxStrip(pastWx.concat(futWx), x, 0, 22);
   let keliS = [lane,1,2,3,4].map(n=>S['KELI_'+n]).find(a=>a && a.some(p=>p[1] > 0)) || null, keliSrc = 'keli';
   if(!keliS){ const ts = [lane,1,2,3,4].map(n=>S['TIENPINNAN_TILA_'+n]).find(a=>a && a.some(p=>TILA_TO_KELI[p[1]] != null));
     if(ts){ keliS = ts.filter(p=>TILA_TO_KELI[p[1]] != null).map(p=>[p[0], TILA_TO_KELI[p[1]]]); keliSrc = 'tila'; } }
   if(!keliS) keliS = S['KELI_'+lane] || S.KELI_1 || null;
   const KCOL = k => [5,6,7,9].includes(k) ? 'var(--s3)' : [2,3,4,8].includes(k) ? 'var(--rain)' : k === 1 ? 'var(--s0)' : 'var(--line)';
   const slipS = stationSlipSeries(st), slipRows = slipS ? slipS.rows : [];
-  s += '<rect x="'+L+'" y="'+bandY+'" width="'+iw+'" height="'+BAND+'" fill="var(--soft)" opacity=".5"/>';
+  s += '<text x="'+(L+2)+'" y="'+(bandY-4)+'" style="font-size:10.5px;fill:var(--muted)">keli (mitattu)</text>';
+  if(slipRows.length) s += '<text x="'+(x(now)+4).toFixed(1)+'" y="'+(bandY-4)+'" style="font-size:10.5px;fill:var(--muted)">liukkausindeksi 24 h</text>';
+  s += '<rect x="'+L+'" y="'+bandY+'" width="'+iw+'" height="'+BAND+'" fill="var(--soft)" opacity=".5"/><g clip-path="url(#mg-bc)">';
   const kp = clip(keliS);
   for(let i=0;i<kp.length;){ let j = i;
     while(j+1 < kp.length && kp[j+1][1] === kp[i][1] && kp[j+1][0] - kp[j][0] <= 90*60e3) j++;
@@ -1061,66 +1215,94 @@ function renderMg(){
   const SCOL = {s0:'var(--s0)', s1:'var(--s1)', s2:'var(--s2)', s3:'var(--s3)'};
   for(const r of slipRows){ if(r.idx == null) continue; const a = Math.max(now, r.t), b = r.t + 36e5; if(b <= now || a >= t1) continue;
     s += '<rect x="'+x(a).toFixed(1)+'" y="'+bandY+'" width="'+Math.max(0.5, x(b)-x(a)).toFixed(1)+'" height="'+BAND+'" fill="'+(SCOL[slipCls(r.idx)]||'var(--line)')+'"><title>'+fmtT(r.t)+' · liukkausindeksi '+r.idx+(r.why ? ' ('+esc(r.why)+')' : '')+'</title></rect>'; }
-  s += '<text x="'+(L+4)+'" y="'+(bandY+12)+'" style="font-size:10px;fill:var(--ink);stroke:var(--panel);stroke-width:3;paint-order:stroke">'+(narrow?'keli':'keli (mitattu)')+'</text>';
-  if(slipRows.length) s += '<text x="'+(x(now)+4).toFixed(1)+'" y="'+(bandY+12)+'" style="font-size:10px;fill:var(--ink);stroke:var(--panel);stroke-width:3;paint-order:stroke">'+(narrow?'liukkaus':'liukkausindeksi 24 h')+'</text>';
+  const wks = mgNearWorks(st, t0, now);
+  for(const w of wks){
+    const wx = x(w.t).toFixed(1), col = w.cat==='salt'?'var(--salt)':w.cat==='plow'?'var(--plow)':'var(--sand)';
+    s += '<rect x="'+(Number(wx)-7).toFixed(1)+'" y="'+(bandY+1)+'" width="14" height="'+(BAND-2)+'" rx="3" fill="'+col+'"><title>'+esc(w.title)+'</title></rect>'
+      + '<text x="'+wx+'" y="'+(bandY+13)+'" text-anchor="middle" style="fill:#fff;font-size:10px;font-weight:700;pointer-events:none">'+w.lbl+'</text>';
+  }
+  s += '</g><g clip-path="url(#mg-c)">';
   const fz = clip(frz); const fzOn = fz.some(p=>p[1] < -0.05);
   const line = (pts, col, w, dash) => pts.length > 1 ? '<path d="'+pts.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+' stroke-linejoin="round"/>' : '';
-  if(fzOn) s += line(fz, 'var(--frz)', 2);
-  s += line(clip(dew), 'var(--dew)', 1.5, '4 3') + line(clip(air), 'var(--cold)', 1.8) + line(clip(road), 'var(--road)', 2.8);
+  if(fzOn) s += line(fz, 'var(--frz)', 2.2);
+  s += line(clip(dew), 'var(--dew)', 1.6, '4 3') + line(clip(air), 'var(--cold)', 2) + line(clip(road), 'var(--road)', 3);
   const fcp = k => fc.filter(r=>r[k]!=null && !isNaN(r[k])).map(r=>[new Date(r.t).getTime(), r[k]]);
-  s += line(fcp('DewPoint'), 'var(--dew)', 1.4, '4 3') + line(fcp('Temperature'), 'var(--cold)', 1.8, '7 4');
-  if(rfc.length && RF.line.length){
-    s += line(RF.line, 'var(--road)', 2.6, '7 4');
-    rfc.filter(r=>!r.obs).forEach(r=>{ s += '<circle cx="'+x(r.t).toFixed(1)+'" cy="'+y(r.v).toFixed(1)+'" r="3.4" fill="var(--panel)" stroke="'+(r.v<=0?'var(--bad)':'var(--road)')+'" stroke-width="1.6"><title>Digitrafficin raaka ennuste '+fmtT(r.t)+': '+n1(r.v)+' °C (viiva: sivun ennuste, opittu korjaus mukana'+(mgAt(RF.line, r.t) != null ? ', '+n1(mgAt(RF.line, r.t))+' °C' : '')+')</title></circle>'; });
-    const e = RF.line[RF.line.length-1]; s += '<text x="'+(x(e[0])+6).toFixed(1)+'" y="'+(y(e[1])+4).toFixed(1)+'" style="fill:var(--ink)">tie '+n0(e[1])+'°</text>';
+  s += line(fcp('DewPoint'), 'var(--dew)', 1.5, '4 3') + line(fcp('Temperature'), 'var(--cold)', 2, '7 4');
+  if(rfc.length && rfLine.length){
+    s += line(rfLine, 'var(--road)', 2.8, '7 4');
+    rfcVis.forEach(r=>{ s += '<circle cx="'+x(r.t).toFixed(1)+'" cy="'+y(r.v).toFixed(1)+'" r="3.6" fill="var(--panel)" stroke="'+(r.v<=0?'var(--bad)':'var(--road)')+'" stroke-width="1.6"><title>Digitrafficin raaka ennuste '+fmtT(r.t)+': '+n1(r.v)+' °C (viiva: sivun ennuste, opittu korjaus mukana'+(mgAt(RF.line, r.t) != null ? ', '+n1(mgAt(RF.line, r.t))+' °C' : '')+')</title></circle>'; });
+    const e = rfLine[rfLine.length-1]; if(e[0] <= t1) s += '<text x="'+Math.min(W-R-4, x(e[0])+6).toFixed(1)+'" y="'+(y(e[1])+4).toFixed(1)+'" style="fill:var(--ink)">tie '+n0(e[1])+'°</text>';
   }
-  if(est.length){
+  if(est.length > 1){
     s += '<path d="M'+est.map(e=>x(e.t).toFixed(1)+' '+y(e.hi).toFixed(1)).join(' L')+' L'+est.slice().reverse().map(e=>x(e.t).toFixed(1)+' '+y(e.lo).toFixed(1)).join(' L')+' Z" fill="var(--road)" opacity=".16"><title>Tienpinnan arvio, mallien haarukka</title></path>';
     s += line(est.map(e=>[e.t, e.med]), 'var(--road)', 2, '2 4');
-    const e = est[est.length-1]; s += '<text x="'+Math.min(W-R-30, x(e.t)-4).toFixed(1)+'" y="'+(y(e.med)-6).toFixed(1)+'" text-anchor="end" style="fill:var(--ink)">≈ tie '+n0(e.med)+'°</text>';
+    const e = est[est.length-1]; s += '<text x="'+Math.min(W-R-4, x(e.t)-4).toFixed(1)+'" y="'+(y(e.med)-6).toFixed(1)+'" text-anchor="end" style="fill:var(--ink)">≈ tie '+n0(e.med)+'°</text>';
   }
   if(!fzOn && fz.length) s += '<text x="'+(L+6)+'" y="'+(T+14)+'">jäätymispiste 0 °C – ei suolaa tiellä</text>';
   const wv = clip(water), sv_ = clip(snow), iv = clip(ice);
   const pmax = Math.max(1, Math.ceil(Math.max(0, ...wv.map(p=>p[1]), ...sv_.map(p=>p[1]), ...iv.map(p=>p[1]), ...fc.map(r=>r.Precipitation1h||0))));
-  s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(by0+bh)+'" y2="'+(by0+bh)+'" stroke="var(--line)"/>';
-  s += '<text x="'+(L-5)+'" y="'+(by0+8)+'" text-anchor="end">'+pmax+'</text><text x="'+(L-5)+'" y="'+(by0+bh)+'" text-anchor="end">mm</text>';
   const area = (pts, col, op) => pts.length > 1 ? '<path d="M'+x(pts[0][0]).toFixed(1)+' '+(by0+bh)+' '+pts.map(p=>'L'+x(p[0]).toFixed(1)+' '+yb(p[1],pmax).toFixed(1)).join(' ')+' L'+x(pts[pts.length-1][0]).toFixed(1)+' '+(by0+bh)+' Z" fill="'+col+'" opacity="'+op+'"/>' : '';
   s += area(wv, 'var(--rain)', .55) + area(sv_, 'var(--snow)', .9) + area(iv, 'var(--bad)', .8);
-  const bw = Math.max(2, iw*36e5/(t1-t0)*0.75);
-  fc.forEach(r=>{ const P = r.Precipitation1h || 0; if(P < 0.05) return; const sn = snowOf(r) > 0.05, tt = new Date(r.t).getTime();
+  const bw = Math.max(3, iw*36e5/(t1-t0)*0.72);
+  fc.forEach(r=>{ const P = r.Precipitation1h || 0; if(P < 0.05) return; const sn = snowOf(r) > 0.05, tt = new Date(r.t).getTime(); if(tt > t1) return;
     s += '<rect x="'+(x(tt)-bw/2).toFixed(1)+'" y="'+yb(P,pmax).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(by0+bh-yb(P,pmax)).toFixed(1)+'" fill="'+(sn?'var(--snow)':'var(--rain)')+'"'+(sn?' stroke="var(--cold)" stroke-width=".6"':'')+'><title>'+fmtT(tt)+': '+n1(P)+' mm'+(sn?' (lunta)':'')+'</title></rect>'; });
   const fk = clip(fr);
   if(fk.length > 1){ const yk = v => by0 + bh - bh*Math.max(0, Math.min(1, v));
-    s += '<path d="'+fk.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+yk(p[1]).toFixed(1)).join(' ')+'" fill="none" stroke="var(--ink)" stroke-width="1.2" opacity=".75"/>';
-    s += '<text x="'+(W-R+4)+'" y="'+(by0+8)+'">1,0</text><text x="'+(W-R+4)+'" y="'+(by0+bh)+'">0</text><text x="'+(W-R+4)+'" y="'+(by0+bh/2+4)+'">kit</text>'; }
-  s += '<text x="'+(L+4)+'" y="'+(by0-3)+'">'+(narrow?'tiellä mm':'mitattu tiellä: vesi / lumi / jää')+'</text><text x="'+(x(now)+6).toFixed(1)+'" y="'+(by0-3)+'">'+(narrow?'sade mm/h':'ennuste: sade / lumisade mm/h')+'</text>';
-  s += '<line x1="'+x(now).toFixed(1)+'" x2="'+x(now).toFixed(1)+'" y1="'+(T-4)+'" y2="'+(by0+bh)+'" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/>';
-  s += '<text x="'+(x(now)+4).toFixed(1)+'" y="'+(T+12)+'" style="fill:var(--ink);font-weight:700">nyt</text>';
-  s += '<line class="mg-cur" x1="0" x2="0" y1="'+T+'" y2="'+(by0+bh)+'" stroke="var(--accent)" stroke-width="1" opacity="0"/>';
+    s += '<path d="'+fk.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+yk(p[1]).toFixed(1)).join(' ')+'" fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".8"/>'; }
+  s += '</g>';
+  s += '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(by0+bh)+'" y2="'+(by0+bh)+'" stroke="var(--line)"/>';
+  s += '<text x="'+(L-6)+'" y="'+(by0+8)+'" text-anchor="end">'+pmax+'</text><text x="'+(L-6)+'" y="'+(by0+bh)+'" text-anchor="end">mm</text>';
+  if(fk.length > 1) s += '<text x="'+(W-R+5)+'" y="'+(by0+8)+'">1,0</text><text x="'+(W-R+5)+'" y="'+(by0+bh)+'">0</text><text x="'+(W-R+5)+'" y="'+(by0+bh/2+4)+'">kit</text>';
+  s += '<text x="'+(L+4)+'" y="'+(by0-4)+'">mitattu tiellä: vesi / lumi / jää</text><text x="'+(x(now)+6).toFixed(1)+'" y="'+(by0-4)+'">ennuste: sade / lumisade mm/h</text>';
+  s += '<line x1="'+x(now).toFixed(1)+'" x2="'+x(now).toFixed(1)+'" y1="'+(T-6)+'" y2="'+(by0+bh)+'" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>';
+  s += '<text x="'+(x(now)+5).toFixed(1)+'" y="'+(T+13)+'" style="fill:var(--ink);font-weight:700">NYT</text>';
+  s += '<line class="mg-cur" x1="0" x2="0" y1="'+T+'" y2="'+(by0+bh)+'" stroke="var(--accent)" stroke-width="1.4" opacity="0"/>';
   s += '<rect class="mg-hit" x="'+L+'" y="0" width="'+iw+'" height="'+(by0+bh)+'" fill="transparent"/></svg>';
   el.innerHTML = s;
-  const svg = el.querySelector('svg'), curL = svg.querySelector('.mg-cur'), wrap = $('#mg-wrap');
+  if(phone && W > wrapW){ wrap.scrollLeft = Math.max(0, Math.round(x(now) - wrapW * 0.34)); }
+  const svg = el.querySelector('svg'), curL = svg.querySelector('.mg-cur');
   let tip = wrap.querySelector('.tip'); if(!tip){ tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; wrap.appendChild(tip); }
-  const move = ev => {
-    const r = svg.getBoundingClientRect(), px_ = (ev.clientX - r.left)*W/r.width; if(px_ < L || px_ > W-R){ tip.hidden = true; return; }
-    const t = t0 + (px_ - L)/iw*(t1 - t0); curL.setAttribute('x1', px_); curL.setAttribute('x2', px_); curL.setAttribute('opacity', '.8');
-    let h;
+  let rafId = 0, lastEv = null;
+  const paintAt = ev => {
+    rafId = 0;
+    const r = svg.getBoundingClientRect(), px_ = (ev.clientX - r.left)*W/r.width;
+    if(px_ < L || px_ > W-R){ tip.hidden = true; curL.setAttribute('opacity','0'); return; }
+    const t = t0 + (px_ - L)/iw*(t1 - t0); curL.setAttribute('x1', px_); curL.setAttribute('x2', px_); curL.setAttribute('opacity', '.85');
+    let h, bar;
     if(t <= now){ const g = (a) => near(a, t, 12*60e3); const kk = near(keliS, t, 20*60e3);
+      const wk = wks.find(w=>Math.abs(w.t - t) <= 30*60e3);
       h = '<b>'+esc(fmtDT(t))+' · mitattu</b>'+(kk!=null ? ' · '+esc(keliFi(kk, keliSrc)||kk) : '')+'<br>Tie '+n1(g(road))+' °C · ilma '+n1(g(air))+' · kastep. '+n1(g(dew))
         + (fz.length ? '<br>Jäätymispiste '+n1(g(frz))+' °C' : '') + '<br>Vesi '+n1(g(water))+' · lumi '+n1(g(snow))+' · jää '+n1(g(ice))+' mm'
-        + (fk.length ? ' · kitka '+n1(g(fr)) : '') + (g(wsp)!=null ? '<br>Tuuli '+n1(g(wsp))+' m/s' : '');
+        + (fk.length ? ' · kitka '+n1(g(fr)) : '') + (g(wsp)!=null ? '<br>Tuuli '+n1(g(wsp))+' m/s' : '') + (wk ? '<br>Työ: '+esc(wk.title) : '');
+      bar = '<span><b>'+esc(fmtDT(t))+'</b> (mitattu)</span><span>Tie <b>'+n1(g(road))+' °C</b> · Ilma '+n1(g(air))+' · Kastep. '+n1(g(dew))+'</span>'
+        + (kk!=null ? '<span>'+esc(keliFi(kk, keliSrc)||kk)+'</span>' : '')
+        + (fk.length ? '<span>Kitka '+n1(g(fr))+'</span>' : '') + (wk ? '<span>Työ: '+esc(wk.title)+'</span>' : '');
     } else { let d = null; for(const e of fc){ const tt = new Date(e.t).getTime(); if(!d || Math.abs(tt-t) < Math.abs(new Date(d.t).getTime()-t)) d = e; }
-      const rv = mgAt(RF.line, t);
+      const rv = mgAt(RF.line, t), met = metRowAt(t);
       let ee = null; if(rv == null && est.length){ for(const e of est) if(!ee || Math.abs(e.t-t) < Math.abs(ee.t-t)) ee = e; if(ee && Math.abs(ee.t-t) > 90*60e3) ee = null; }
       let sr = null; for(const r of slipRows) if(t >= r.t && t < r.t + 36e5) sr = r;
+      const metTxt = met && (met.T10 != null || met.pop != null) ? 'MET: '+(met.T10!=null&&met.T90!=null ? 'ilma '+n1(met.T10)+'…'+n1(met.T90)+' °C' : '')+(met.pop!=null ? (met.T10!=null?' · ':'')+'sadetod. '+n0(met.pop)+' %' : '') : '';
       h = '<b>'+esc(fmtDT(d ? d.t : t))+' · ennuste</b>' + (rv!=null ? '<br><b>Tie '+n1(rv)+' °C</b>' : ee ? '<br><b>Tie ≈ '+n1(ee.med)+' °C</b> (arvio '+ee.n+' mallista: '+n1(ee.lo)+' … '+n1(ee.hi)+')' : '')
         + (sr && sr.idx != null ? '<br>Liukkausindeksi <b>'+sr.idx+'</b>'+(sr.why ? ' – '+esc(sr.why) : '') : '')
-        + (d ? '<br>Ilma '+n1(d.Temperature)+' · kastep. '+n1(d.DewPoint)+' °C<br>'+esc(SYM3[Math.round(d.WeatherSymbol3)]||'')+' · pilvisyys '+n0(d.TotalCloudCover)+' %<br>Sade '+n1(d.Precipitation1h)+' mm · tuuli '+n0(d.WindSpeedMS)+' ('+n0(d.HourlyMaximumGust)+') m/s' : ''); }
-    tip.hidden = false; tip.innerHTML = h;
-    const wr = wrap.getBoundingClientRect(); tip.style.left = Math.min(wr.width-110, Math.max(110, ev.clientX - wr.left))+'px'; tip.style.top = (r.top - wr.top + T*r.height/H + 4)+'px';
+        + (d ? '<br>Ilma '+n1(d.Temperature)+' · kastep. '+n1(d.DewPoint)+' °C<br>'+esc(SYM3[Math.round(d.WeatherSymbol3)]||'')+' · pilvisyys '+n0(d.TotalCloudCover)+' %<br>Sade '+n1(d.Precipitation1h)+' mm · tuuli '+n0(d.WindSpeedMS)+' ('+n0(d.HourlyMaximumGust)+') m/s' : '')
+        + (metTxt ? '<br>'+esc(metTxt) : '');
+      bar = '<span><b>'+esc(fmtDT(d ? d.t : t))+'</b> (ennuste)</span>'
+        + (rv!=null ? '<span>Tie <b>'+n1(rv)+' °C</b></span>' : ee ? '<span>Tie ≈ <b>'+n1(ee.med)+' °C</b> ('+n1(ee.lo)+'…'+n1(ee.hi)+')</span>' : '')
+        + (sr && sr.idx != null ? '<span>Indeksi <b>'+sr.idx+'</b>'+(sr.why?' ('+esc(sr.why)+')':'')+'</span>' : '')
+        + (d ? '<span>Ilma '+n1(d.Temperature)+' · Sade '+n1(d.Precipitation1h)+' mm</span>' : '')
+        + (metTxt ? '<span class="muted">'+esc(metTxt)+'</span>' : '');
+    }
+    if(ro) ro.innerHTML = bar;
+    if(ev.pointerType !== 'touch'){
+      tip.hidden = false; tip.innerHTML = h;
+      const wr = wrap.getBoundingClientRect();
+      tip.style.left = Math.min(wr.width + wrap.scrollLeft - 120, Math.max(wrap.scrollLeft + 120, ev.clientX - wr.left + wrap.scrollLeft))+'px';
+      tip.style.top = (r.top - wr.top + T*r.height/H + 4)+'px';
+    } else tip.hidden = true;
   };
-  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
-  svg.addEventListener('pointerleave', ()=>{ tip.hidden = true; curL.setAttribute('opacity','0'); });
+  const sched = ev => { lastEv = ev; if(!rafId) rafId = requestAnimationFrame(()=>paintAt(lastEv)); };
+  svg.addEventListener('pointermove', sched); svg.addEventListener('pointerdown', ev=>{ paintAt(ev); });
+  svg.addEventListener('pointerleave', ()=>{ if(rafId){ cancelAnimationFrame(rafId); rafId = 0; } tip.hidden = true; curL.setAttribute('opacity','0'); if(ro) ro.innerHTML = roDef; });
 }
 { let mw = 0; new ResizeObserver(()=>{ const w = $('#mg-wrap').clientWidth; if(w && Math.abs(w - mw) > 30){ mw = w; if(mg.id && mg.cache[mg.id]) renderMg(); } }).observe($('#mg-wrap')); }
 
@@ -1129,6 +1311,7 @@ async function loadPohdinta(){
   try{ const j = await fetch(U.data+'pohdinta.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null); if(j && j.v){ POH = j; if(j.rules) RULES_VERSION = j.rules; } }catch(e){}
   return POH;
 }
+function restorePoh(p){ if(p && p.v && !POH){ POH = p; if(p.rules) RULES_VERSION = p.rules; } }
 const pohAge = () => POH ? Math.round((Date.now() - new Date(POH.t).getTime())/6e4) : null;
 let RULES_VERSION = '';
 function isRisk(r){ return !!r.risk; }
@@ -1193,7 +1376,26 @@ function renderSaltStrip(){
     const fc = a.map(q=>q.x.endFc ? new Date(q.x.endFc).getTime() : null).filter(v=>v!=null && v <= now);
     items.push('Tieltä '+esc(road)+' suola loppunut'+(fc.length ? ' (arvio klo '+fmtT(Math.max(...fc))+')' : ''));
   }
-  el.innerHTML = items.length ? '<b>Suola:</b> '+items.map(x=>'<span>'+x+'</span>').join('')+link : (link ? '<small>'+link+'</small>' : '');
+  const rPills = [];
+  if(!U.noSalt && state.stations && state.stations.length){
+    const rMap = new Map();
+    for(const s of state.stations){ if(!s.road || stationIssues(s).off) continue; const k = Number(s.road); if(!rMap.has(k)) rMap.set(k, []); rMap.get(k).push(s); }
+    for(const [rd, sts] of [...rMap.entries()].sort((a,b)=>a[0]-b[0]).slice(0, 6)){
+      const salted = sts.map(s=>saltActive(s.id)).filter(Boolean);
+      const slipNow = sts.some(s=>{ const k = svv(s,'KELI_1'); return [5,6,7,9].includes(k) || warnBad(svv(s,'VAROITUS_1')); });
+      const wetNow = sts.some(s=>{ const k = svv(s,'KELI_1'); return [2,3,4,8].includes(k); });
+      const cold = sts.map(s=>svv(s,'TIE_1')).filter(v=>v!=null);
+      const trMin = cold.length ? Math.min(...cold) : null;
+      let lbl = 'kuiva', cls = 'rp-ok';
+      if(slipNow){ lbl = 'liukas'; cls = 'rp-bad'; }
+      else if(salted.length){ const ends = sts.map(saltEnd).filter(Boolean); lbl = 'suolattu'+(ends.length ? ' → '+fmtT(Math.min(...ends)) : ''); cls = 'rp-ok'; }
+      else if(wetNow){ lbl = trMin != null && trMin <= 0.5 ? 'märkä '+n1(trMin)+'°' : 'märkä'; cls = trMin != null && trMin <= 0.5 ? 'rp-warn' : ''; }
+      else if(trMin != null && trMin <= 0){ lbl = 'kuiva '+n1(trMin)+'°'; cls = ''; }
+      rPills.push('<span class="road-pill '+cls+'"><b>Tie '+rd+':</b> '+esc(lbl)+'</span>');
+    }
+  }
+  const saltPart = items.length ? '<b>Suola:</b> '+items.map(x=>'<span class="road-pill rp-warn">'+x+'</span>').join('') : '';
+  el.innerHTML = [saltPart, rPills.join(''), link].filter(Boolean).join('');
   el.style.display = el.innerHTML ? '' : 'none';
 }
 const MODEL_SHORT = {fmi:'FMI', meps:'MEPS', ecmwf:'ECMWF', met:'MET'};
@@ -1220,7 +1422,7 @@ function renderSlip(){
   const firsts = list.map(r=>{ const i = r.rows.findIndex(c=>(c.idx||0) >= 50); return i < 0 ? null : {r, c:r.rows[i], ag:agreeAt(r, i)}; }).filter(Boolean).sort((a,b)=>a.c.t-b.c.t);
   $('#slip-first').innerHTML = '<h3>Ensimmäiset riskit</h3>' + (firsts.length ? '<ul>'+firsts.slice(0,8).map(o=>'<li><b>'+(o.c.lead<1?'nyt':'klo '+String(hourOf(o.c.t)).padStart(2,'0'))+'</b> '+esc(o.r.st.name)+' – '+esc(o.c.why)+' ('+o.c.idx+')'+(o.ag.n >= 2 ? ' · <span'+(o.ag.k*2 <= o.ag.n ? ' class="muted"' : '')+'>mallit '+o.ag.k+'/'+o.ag.n+'</span>' : '')+(o.c.ext?' <span class="muted">suuntaa-antava</span>':'')+'</li>').join('')+'</ul>' : '<p class="muted">Yhdelläkään asemalla indeksi ei nouse 50:een seuraavan vuorokauden aikana.</p>');
   const nb = slip.learn ? Object.entries(slip.learn.bias).filter(([id])=>!U.learnData || state.stations.some(s=>String(s.id) === id)).map(([, b])=>b).filter(b=>(b.night&&b.night.n>=12)||(b.day&&b.day.n>=12)).length : 0;
-  $('#slip-learn-note').textContent = nb ? 'Opittu tienpintakorjaus käytössä '+nb+' asemalla' : 'Opittua korjausta ei vielä käytössä';
+  $('#slip-learn-note').textContent = (typeof POH !== 'undefined' && POH && POH.learnNote != null) ? POH.learnNote : (nb ? 'Opittu tienpintakorjaus käytössä '+nb+' asemalla' : 'Opittua korjausta ei vielä käytössä');
   const top = Math.max(-1, ...list.map(maxOf)); tabDot('liukkaus', top >= 80 ? 'bad' : top >= 50 ? 'warn' : null);
   if(mg.id){ const s0 = state.stations.find(s=>String(s.id)===String(mg.id)); if(s0) try{ renderMgTable(s0); }catch(e){ console.warn('mt1', e); } }
 }
@@ -1240,6 +1442,7 @@ async function loadTm(){
 }
 const tmSource = st => { let r = null; try{ r = stationSlipSeries(st); }catch(e){ r = null; } return r && r.rows && r.rows.some(c=>c.tm) ? 'oma malli' : 'varaketju'; };
 async function loadObsData(){
+  if(typeof POH !== 'undefined' && POH){ slip.dataT = Date.now(); return; }
   await loadTm().catch(()=>null);
   if(slip.dataT && Date.now() - slip.dataT < 30*60e3) return;
   slip.dataT = Date.now();
@@ -1247,119 +1450,28 @@ async function loadObsData(){
     const L = await fetch((U.learnData || U.data)+'learn.json?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
     slip.learn = L; slip.data = true; slip.dataErr = null;
   }catch(e){ slip.learn = null; slip.data = null; slip.dataErr = e.message; }
-  slip.sc = await fetch(U.data+'scorecard.json?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  slip.retro = await fetch(RETRO_URL+'?'+Math.floor(Date.now()/6e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  renderSlipModel(); renderSlip(); renderScorecard(); renderRetro();
-}
-const RETRO_URL = 'https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/retro/summary.json';
-function renderRetro(){
-  const el = $('#retro-body'); if(!el) return;
-  const S = slip.retro;
-  if(!S || !S.days || !S.days.length){ el.innerHTML = '<p class="muted">Jälkitarkistus ei ole vielä valmis. Se laskee päivän vasta, kun seuraava päivä on kokonaan arkistossa (Tiesaa-arkisto, retro/summary.json).</p>'; return; }
-  const pc = (a, b) => b ? Math.round(100*a/b)+' %' : '–';
-  const tb = (head, rows) => '<div class="tbl-wrap"><table><thead><tr>'+head.map((x,i)=>'<th'+(i?' class="num"':'')+'>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i?' class="num"':'')+'>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-  let h = '<p>Säännöt <b>'+esc(S.rv)+'</b>'+(S.rv !== RULES_VERSION ? ' <span class="pill p-warn">sivulla '+RULES_VERSION+'</span>' : '')+' · '+S.days.length+' päivää ('+esc(S.days[0])+' – '+esc(S.days[S.days.length-1])+') · '+S.samples+' asema­tuntia · päivitetty '+fmtDT(S.updated)+'</p>';
-  h += '<h3>Osumatarkkuus</h3>' + tb(['Ennuste','Osumat','Ohi','Turhat','Havaitsemisosuus','Turhien osuus'], [2,6,12].map(L=>{ const c = (S.lead||{})[L] || {}; return ['+'+L+' h', c.hit||0, c.miss||0, c.fa||0, pc(c.hit||0, (c.hit||0)+(c.miss||0)), pc(c.fa||0, (c.hit||0)+(c.fa||0))]; }));
-  const why = Object.entries(S.byWhy||{}).sort((a,b)=>(b[1].hit+b[1].fa)-(a[1].hit+a[1].fa)).slice(0,6);
-  if(why.length) h += '<h3>Hälytyksen syy (+6 h)</h3>' + tb(['Syy','Osui','Turha'], why.map(([w,c])=>[esc(w), c.hit||0, c.fa||0]));
-  const miss = Object.entries(S.missObs||{}).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  if(miss.length) h += '<h3>Ohi menneet: mitä asema mittasi (+6 h)</h3>' + tb(['Havainto','Kpl'], miss.map(([w,n])=>[esc(w), n]));
-  const FB = ['0–0,5','0,5–2','2–4','4–8','yli 8'].filter(b=>S.frost && S.frost[b]);
-  if(FB.length) h += '<h3>Kuura kuurakertymän mukaan</h3><p class="muted">Tienpinta enintään +0,5 °C eikä suolaa. Raja "mahdollisesti liukas" on '+n1(FROST_SLIP)+' °C·h. Kitka = tunnit, joilla asemalla on kitkamittaus, ja niistä liukkaat (kitka alle 0,6).</p>' + tb(['Kertymä °C·h','Tunteja','Kuura tiellä (keli)','Tunteja, joilla kitka','Liukasta (kitka)','Liukasta (vanha)'], FB.map(b=>{ const f = S.frost[b]; return [b, f.n, f.frost+' ('+pc(f.frost, f.n)+')', f.nK ?? '–', f.nK ? (f.slipK||0)+' ('+pc(f.slipK||0, f.nK)+')' : '–', f.slip+' ('+pc(f.slip, f.n)+')']; }));
-  const TB = ['−2…+0,5','−4…−2','−6…−4','−8…−6','alle −8'], sa = (S.salt||{})['suolaa']||{}, ns = (S.salt||{})['ei suolaa']||{};
-  const tr = TB.filter(b=>sa[b] || ns[b]);
-  if(tr.length) h += '<h3>Märkä tie pakkasella: liukasta 6 h sisällä</h3><p class="muted">"Suolaa" = jäätymispiste ≤ −1 °C. Sääntöjen oletus: suola pitää −6 °C:een asti.</p>' + tb(['Tienpinta °C','Suolaa: tunteja','liukasta','Ei suolaa: tunteja','liukasta'], tr.map(b=>[b, sa[b]?sa[b].n:0, sa[b]?pc(sa[b].slip, sa[b].n):'–', ns[b]?ns[b].n:0, ns[b]?pc(ns[b].slip, ns[b].n):'–']));
-  const T = S.toteu;
-  if(T && T.days){
-    h += '<h3>Ennuste vs. urakoiden suolaukset</h3><p class="muted">Harjan suolauskirjaukset 2 km säteellä asemasta, '+(S.toteuDays||[]).length+' päivää, '+T.days+' asemavuorokautta. Hälytys = indeksi ≥ 50 vuorokauden aikana; suolaus = suolauskerta vuorokauden aikana tai 6 h sen jälkeen.</p>'
-      + tb(['','Asemavuorokausia','Asema mittasi liukasta'], [['Ennuste hälytti ja urakka suolasi','both'],['Vain urakka suolasi','salt'],['Vain ennuste hälytti','alarm'],['Kumpikaan ei','none']].map(([n,k])=>[n, T[k]||0, (T.slip||{})[k]||0]))
-      + '<p>Suolauskertoja <b>'+(T.ep||0)+'</b>: ennuste hälytti 0–12 h ennen <b>'+(T.epPred||0)+'</b> kertaa ('+pc(T.epPred||0, T.ep||0)+')'+(T.leadN ? ', keskimäärin '+n1(T.leadSum/T.leadN)+' h ennen suolausta' : '')+'. Asema oli mitannut liukasta jo ennen suolausta '+(T.epReactive||0)+' kertaa ('+pc(T.epReactive||0, T.ep||0)+'). '
-      + 'Liukkaista asemavuorokausista ('+(T.slipDays||0)+') suolattu ennen ensimmäistä liukasta mittausta '+(T.slipSaltedBefore||0)+', vasta sen jälkeen '+(T.slipSaltedAfter||0)+'.</p>';
-    const A = Object.entries(S.toteuArea||{}).filter(([,c])=>c.ep || c.alarm).sort((x,y)=>(y[1].ep+y[1].alarm)-(x[1].ep+x[1].alarm));
-    if(A.length) h += '<details><summary style="cursor:pointer;font-weight:600">Urakoittain ('+A.length+')</summary>' + tb(['Urakka','Asemavrk','Molemmat','Vain suolaus','Vain ennuste','Suolauskertoja','Ennuste ennakoi','Liukasta jo ennen'], A.map(([a,c])=>[esc(a), c.days, c.both, c.salt, c.alarm, c.ep, c.epPred, c.epReactive])) + '</details>';
-  }
-  h += '<p class="muted">Liukas havainto ja indeksi samoilla säännöillä kuin sivulla. Koko raportti maakunnittain: Tiesaa-arkisto, retro/raportti.md.</p>';
-  el.innerHTML = h;
-}
-function renderScorecard(){
-  const el = $('#sc-body'); if(!el) return;
-  const S = slip.sc;
-  if(!S || !S.weeks || !S.weeks.length){ el.innerHTML = '<p class="muted">Tuloskortti ei ole vielä valmis (data/scorecard.json). Keruu laskee sen kerran tunnissa, kun <code>collector/collect.mjs</code> on päivitetty.</p>'; for(const id of ['#sc-models','#sc-learned']){ const e = $(id); if(e) e.innerHTML = ''; } return; }
-  const wk = w => 'vko '+Number(w.split('-W')[1]), mae = x => x ? n1(x.mae)+' °C' : '–';
-  const best = (w, L) => { const e = Object.entries(w.models||{}).map(([k,v])=>[k, v[L]]).filter(([k,v])=>v && v.n >= 5).sort((a,b)=>a[1].mae-b[1].mae); return e.length ? esc(e[0][0])+' '+n1(e[0][1].mae)+' °C' : '–'; };
-  const rows = S.weeks.slice().reverse();
-  let h = '<div class="scroll"><table><thead><tr><th>Viikko</th><th>Yöt</th><th>Liukkaita öitä</th><th>Oma ennuste: ajoissa / ohi / turhat h</th><th>Tieennuste 6 h, virhe</th><th>Paras säämalli 12 h</th></tr></thead><tbody>'
-    + rows.map(w=>'<tr><td class="name">'+wk(w.week)+'</td><td class="num">'+w.nights+'</td><td class="num">'+(w.slipNights ? '<b>'+w.slipNights+'</b> <small class="muted">('+w.stNights+' asemayötä)</small>' : '0')+'</td>'
-      + '<td>'+(w.stNights ? '<span class="pill p-ok">'+w.warned+'</span> / <span class="pill p-'+(w.missed?'bad':'na')+'">'+w.missed+'</span> / '+w.falseHours+(w.leadAvg!=null ? ' <small class="muted">ennakko '+n1(w.leadAvg)+' h</small>' : '') : (w.falseHours ? '– / – / '+w.falseHours : '–'))+'</td>'
-      + '<td class="num">'+mae(w.road && w.road.fc6)+'</td><td>'+best(w, 12)+'</td>'
-      + '</tr>').join('') + '</tbody></table></div>';
-  const agg = {}; for(const w of S.weeks) for(const [m, v] of Object.entries(w.models||{})) for(const [L, x] of Object.entries(v)) if(x){ const a = ((agg[m] = agg[m] || {})[L] = agg[m][L] || {n:0, s:0, b:0}); a.n += x.n; a.s += x.mae*x.n; a.b += x.bias*x.n; }
-  const ms = Object.keys(agg).sort((a,b)=>((agg[a][12]||{s:1e9,n:1}).s/(agg[a][12]||{n:1}).n)-((agg[b][12]||{s:1e9,n:1}).s/(agg[b][12]||{n:1}).n));
-  const cell = a => a && a.n ? n1(a.s/a.n)+' °C <small class="muted">('+(a.b/a.n>0?'+':'')+n1(a.b/a.n)+')</small>' : '–';
-  let hm = ms.length ? '<div class="scroll"><table><thead><tr><th>Malli</th><th>6 h</th><th>12 h</th><th>24 h</th></tr></thead><tbody>'
-    + ms.map(m=>'<tr><td class="name">'+esc(m)+'</td>'+[6,12,24].map(L=>'<td class="num">'+cell(agg[m][L])+'</td>').join('')+'</tr>').join('') + '</tbody></table></div>'
-    + '<p class="muted">Keskimääräinen virhe asemien mittaamaan ilman lämpötilaan; suluissa harha (+ = ennuste liian lämmin). Järjestys 12 h virheen mukaan. Koko keruujakso, ilman lämpötila '+U.ade+'.</p>' : '<p class="muted">Säämallien vertailuaineistoa ei vielä ole.</p>';
-  { const e2 = $('#sc-models'); if(e2) e2.innerHTML = hm; }
-  const L = S.learned || {};
-  let hl = '<h3 style="margin:14px 0 4px;font-size:17px">Opittu tielämpö <span class="pill p-na">koekäyttö</span> <small class="muted">ei vaikuta indeksiin</small></h3>';
-  if(L.status !== 'vertailu') hl += '<p class="muted">'+esc(L.note || 'Aineisto kertyy.')+(L.days ? ' Säteilytietoa nyt '+n1(L.days)+' vrk.' : '')+'</p>';
-  else {
-    hl += '<p>Viimeisin viikko ('+L.testN+' havaintoa, opetus '+L.trainN+' riviä, '+n1(L.days)+' vrk aineistoa): opittu ero <b>'+mae(L.learned)+'</b>, kiinteä sääntö <b>'+mae(L.rule)+'</b> – '
-      + (L.better ? '<span class="pill p-ok">opittu parempi</span>' : '<span class="pill p-na">sääntö parempi tai yhtä hyvä</span>')+(L.minTr!=null && L.minTr > 0 ? ' <span class="muted">· testiviikolla ei pakkasta, tulos ei vielä kerro talvesta</span>' : '')+'</p>'
-      + '<div class="scroll"><table><thead><tr><th>Asema</th><th>Opittu</th><th>Sääntö</th><th>Yöllä opittu</th><th>Yöllä sääntö</th></tr></thead><tbody>'
-      + (L.perSt||[]).map(p=>'<tr><td class="name">'+esc(p.name)+(p.own?'':' <small class="muted">(yhteinen malli)</small>')+'</td><td class="num">'+mae(p.learned)+'</td><td class="num">'+mae(p.rule)+'</td><td class="num">'+mae(p.nightL)+'</td><td class="num">'+mae(p.nightR)+'</td></tr>').join('')
-      + '</tbody></table></div><p class="muted">'+esc(L.note||'')+'</p>';
-  }
-  { const e3 = $('#sc-learned'); if(e3) e3.innerHTML = hl; }
-  el.innerHTML = h + '<p class="muted" style="margin-top:8px">Päivitetty '+fmtDT(S.updated)+'. Liukas yö = jokin asema mittasi liukasta klo 18–08. Ajoissa = liukkausindeksi ≥ 50 jo 2–12 h ennen. Turha = indeksi ≥ 50 ilman liukasta havaintoa tunnin sisällä (asematunteja).</p>';
-}
-
-function renderSlipModel(){
-  const el = $('#slip-data'); if(!el) return;
-  const L = slip.learn;
-  if(!L){
-    el.innerHTML = '<p><b>Opittua aineistoa ei löytynyt</b> (data/learn.json'+(slip.dataErr?': '+esc(slip.dataErr):'')+'). Keruu luo tiedoston ensimmäisellä ajollaan, kun <code>collector/collect.mjs</code> ja <code>.github/workflows/keli-data.yml</code> ovat säilössä.</p>'
-      + '<p class="muted">Siihen asti indeksi toimii sääntöjen varassa ilman opittua korjausta.</p>';
-    { const ve = $('#sg-verif'); if(ve) ve.innerHTML = ''; }
-    return;
-  }
-  const v = L.verif, tot = v.hit+v.miss+v.fa+v.cn;
-  const hrs = L.from ? Math.round((new Date(L.to) - new Date(L.from))/36e5) : 0;
-  const pod = v.hit+v.miss ? Math.round(v.hit/(v.hit+v.miss)*100)+' %' : '–', far = v.hit+v.fa ? Math.round(v.fa/(v.hit+v.fa)*100)+' %' : '–';
-  let h = '<p>Aineistoa <b>'+hrs+' tuntia</b> ('+(L.from?fmtDT(L.from):'–')+' – '+(L.to?fmtDT(L.to):'–')+'), '+L.n+' asemariviä · sääntöversio sivulla '+RULES_VERSION+', keruussa '+esc(L.rv||'–')+(L.rv && RULES_VERSION && L.rv !== RULES_VERSION ? ' <span class="muted">(keruu päivittyy seuraavassa ajossa)</span>' : '')+' · laskettu '+(L.updated?fmtDT(L.updated):'–')+(L.updated && ageMin(L.updated) > 75 ? ' <span class="err">– keruu on myöhässä ('+ageTxt(ageMin(L.updated))+'), ennuste toimii silti säännöillä</span>' : '')+'.</p>';
-  const hv = '<p>Keruun aineisto, urakan asemat, 6 h ennuste: <b>'+tot+'</b> vertailua · osuttu '+v.hit+' · ohi '+v.miss+' · turha hälytys '+v.fa+' · oikein ei riskiä '+v.cn
-    + ' · <b>havaitsemisosuus '+pod+'</b> · väärien hälytysten osuus '+far+'.'+(v.hit+v.miss < 20 ? ' <span class="muted">Liukkaustapahtumia on vielä liian vähän luotettavaan arvioon.</span>' : '')
-    + (v.stored ? ' <span class="muted">('+v.stored+' tallennetusta ennusteesta, '+v.retro+' jälkikäteen laskettuna)</span>' : '')+'</p>'
-    + (v.byRv && Object.keys(v.byRv).length > 1 ? '<p class="muted">Sääntöversioittain (osumat / ohi / turhat / oikein ei riskiä): '+Object.entries(v.byRv).sort((a,b)=>(parseInt(String(a[0]).slice(1))||0)-(parseInt(String(b[0]).slice(1))||0)).map(([k,b])=>'<b>'+esc(k)+'</b> '+b.hit+' / '+b.miss+' / '+b.fa+' / '+b.cn).join(' · ')+'</p>' : '');
-  { const ve = $('#sg-verif'); if(ve) ve.innerHTML = hv; }
-  if(L.cold){ const sg = x => (x>0?'+':'')+n1(x)+' °C', C = L.cold;
-    h += '<p><b>Kylmät yöt</b> (ennustettu tienpinta enintään +3 °C, '+C.nights.length+' yötä, '+C.n+' vertailua): mitattu miinus 6 h ennuste keskimäärin <b>'+sg(C.mean)+'</b> (mediaani '+sg(C.med)+'). Ennuste oli yli 0,5 °C liian kylmä '+C.warm+' %:ssa ja yli 0,5 °C liian lämmin '+C.coldP+' %:ssa vertailuista.'
-      + ' <span class="muted">Korjaus (v17): yöllä, kun ennustettu tienpinta on enintään +3 °C, käytetään kylmien öiden virhettä (vähintään 30 vertailua, muuten ei korjausta); +3…+5 °C liukuva siirtymä koko yön korjaukseen. Korjaus enintään ±1 °C.'+(C.nights.length < 8 ? ' Kylmiä öitä on vielä vähän luotettavaan arvioon.' : '')+'</span></p>'; }
-  h += '<div class="scroll"><table><thead><tr><th>Asema</th><th>Rivejä</th><th>Liukkaita havaintoja</th><th>Tieennusteen virhe 6 h, yö</th><th>päivä</th><th>kylmät yöt</th><th>Korjaus</th><th>Osumat / ohi / turhat</th></tr></thead><tbody>';
-  for(const st of state.stations){ const b = L.bias[st.id]; if(!b) continue; const ps = (L.perSt||{})[st.id] || {hit:0,miss:0,fa:0};
-    const f = x => x ? (x.mean>0?'+':'')+n1(x.mean)+' °C <small class="muted">('+x.n+')</small>' : '–';
-    const on = (b.night && b.night.n >= 12) || (b.day && b.day.n >= 12);
-    h += '<tr><td class="name">'+esc(st.name)+'</td><td class="num">'+b.rows+'</td><td class="num">'+b.slipH+'</td><td class="num">'+f(b.night)+'</td><td class="num">'+f(b.day)+'</td><td class="num">'+f(b.cold)+'</td><td>'+(on?'<span class="pill p-ok">käytössä</span>':'<span class="pill p-na">kertyy</span>')+(on ? ' <small class="muted">kylmä yö: '+(b.cold && b.cold.n >= 30 ? (b.cold.mean>0?'+':'')+n1(Math.max(-1, Math.min(1, b.cold.mean)))+' °C' : 'ei korjausta (alle 30 vertailua)')+'</small>' : '')+'</td><td class="num">'+ps.hit+' / '+ps.miss+' / '+ps.fa+'</td></tr>'; }
-  h += '</tbody></table></div>';
-  if(L.salt && L.salt.some(x=>x.n)){
-    h += '<h3 style="margin:14px 0 4px;font-size:17px">Suolauksen suojavaikutus</h3><p class="muted" style="margin:0 0 6px">Märkä tai kostea tie pakkasella (tienpinta ≤ +0,5 °C): kuinka usein asema mittasi liukkautta sen mukaan, kauanko viimeisestä suolauksesta oli kulunut (500 m säteellä).</p>'
-      + '<div class="scroll"><table><thead><tr><th>Aika suolauksesta</th><th>Havaintoja</th><th>Liukkaana</th><th>Osuus</th></tr></thead><tbody>'
-      + L.salt.map(x=>'<tr><td>'+esc(x.bin)+'</td><td class="num">'+x.n+'</td><td class="num">'+x.slip+'</td><td class="num">'+(x.n?Math.round(x.slip/x.n*100)+' %':'–')+'</td></tr>').join('') + '</tbody></table></div>';
-  }
-  el.innerHTML = h + '<p class="muted" style="margin-top:8px">Virhe = aseman mittaama tienpinta miinus 6 tuntia aiemmin annettu tiesääennuste (positiivinen = ennuste oli liian kylmä). Kylmät yöt = yöt, joina 6 h ennuste oli enintään +3 °C. Liukas havainto = keli kuura, lumi, jää tai sohjo, aseman varoitus häly (Kuura-varoitus kertoo vain kuuraavasta tilanteesta), tai tienpinnan ollessa enintään +1 °C kitka alle 0,45, jäätä vähintään 0,1 mm tai lunta tiellä. Keruu tallentaa 30 min välein asemat ja kerran tunnissa kaikkien urakan tiekohtien ennusteet.</p>';
+  renderSlip();
 }
 
 const nightS = {t:0, d:null};
 async function loadNight(){
   if(nightS.t && Date.now() - nightS.t < 10*60e3){ renderNight(); renderKomento(); return; }
   nightS.t = Date.now();
-  nightS.d = await fetch(U.data+'night.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  nightS.k = U.lite ? null : await fetch(U.data+'komento.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  nightS.p = !U.sivupaatos ? null : await fetch(U.data+'sivupaatos.json?'+Math.floor(Date.now()/6e4), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  if(U.lite){ nightS.nb = nightS.jk = nightS.jki = null; renderNight(); renderKomento(); try{ renderNightLine(); }catch(e){ console.error(e); } try{ if(state.actions) renderStatusLine(state.actions); }catch(e){ console.error(e); } return; }
-  nightS.nb = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/naapurit.json?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  nightS.jk = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/joukko.json?'+Math.floor(Date.now()/36e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
-  nightS.jki = await fetch('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/joukko-ilta.json?'+Math.floor(Date.now()/3e5), {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
+  const q1 = '?'+Math.floor(Date.now()/6e4), q5 = '?'+Math.floor(Date.now()/3e5), q60 = '?'+Math.floor(Date.now()/36e5);
+  const get = u => fetch(u, {cache:'no-store'}).then(r=>r.ok ? r.json() : null).catch(()=>null);
+  if(U.lite){
+    nightS.d = await get(U.data+'night.json'+q1);
+    nightS.k = nightS.p = nightS.nb = nightS.jk = nightS.jki = null;
+    renderNight(); renderKomento(); try{ renderNightLine(); }catch(e){ console.error(e); } try{ if(state.actions) renderStatusLine(state.actions); }catch(e){ console.error(e); } return;
+  }
+  [nightS.d, nightS.k, nightS.p, nightS.nb, nightS.jk, nightS.jki] = await Promise.all([
+    get(U.data+'night.json'+q1),
+    get(U.data+'komento.json'+q1),
+    U.sivupaatos ? get(U.data+'sivupaatos.json'+q1) : Promise.resolve(null),
+    get('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/naapurit.json'+q5),
+    get('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/joukko.json'+q60),
+    get('https://raw.githubusercontent.com/Sambbor/Tiesaa-arkisto/main/data/joukko-ilta.json'+q5)
+  ]);
   renderNight(); renderKomento();
   try{ renderNightLine(); }catch(e){ console.error(e); }
   try{ if(state.actions) renderActions(); }catch(e){ console.error(e); }
@@ -1415,11 +1527,12 @@ function renderKomento(){
   if(!K || !K.now){ setSec(sec, false); return; }
   setSec(sec, true);
   const h = hourHel(Date.now()), inNight = h >= 18 || h < 8, slot = K.slots && (K.slots['22'] || K.slots['18']);
-  const C = inNight && slot ? slot : K.now, lv = KLEVEL[C.level] || KLEVEL.ei;
+  const C = K.now, lv = KLEVEL[C.level] || KLEVEL.ei;
+  const slotNote = inNight && slot && slot.t !== K.now.t ? ' · klo '+esc(slot.slot)+' tallennus: '+esc((KLEVEL[slot.level]||KLEVEL.ei)[1])+' ('+esc(slot.headline)+')' : '';
   const roadName = r => /^\d+$/.test(String(r.road)) ? 'Tie '+r.road : esc(r.road);
   const when = (by, t0) => !by ? '–' : new Date(by) - new Date(t0) < 45*60e3 ? 'heti' : 'ennen klo '+fmtT(by);
   let x = '<p style="margin:0 0 6px"><span class="pill '+lv[0]+'">'+lv[1]+'</span> <b>'+esc(C.headline)+'</b></p>'
-    + '<p class="muted" style="margin:0 0 8px">'+(C === K.now ? 'Ehdotus nyt (päivittyy 30 min välein; tallennetaan vertailua varten klo 18 ja 22)' : 'Klo '+C.slot+' tallennettu ehdotus')+' · tarkastelu klo '+fmtT(C.to)+' asti · laskettu '+fmtT(C.t)+'</p>';
+    + '<p class="muted" style="margin:0 0 8px">Ehdotus nyt · tarkastelu klo '+fmtT(C.to)+' asti · laskettu '+fmtT(C.t)+slotNote+'</p>';
   if(C.roads && C.roads.length) x += '<div class="scroll"><table><thead><tr><th>Tie</th><th>Ehdotus</th><th>Milloin</th><th>Syy</th><th>Tie silloin / min</th><th>Asemat</th></tr></thead><tbody>'
     + C.roads.map(r=>'<tr><td class="name">'+roadName(r)+'</td><td>'+(r.level==='toimenpide' ? esc(r.action) : '<span class="muted">seuranta</span>')+'</td><td>'+(r.level==='toimenpide' ? when(r.by, C.t) : '–')+'</td><td>'+esc(r.why||'–')+(r.weak ? '<br><small class="muted">'+esc(r.weak)+'</small>' : '')+'</td>'
       + '<td class="num">'+(r.trAt!=null ? n1(r.trAt)+' °C' : '–')+' / '+(r.trMin!=null ? (r.trMinExt ? '≈' : '')+n1(r.trMin)+' °C' : '–')+'</td><td><small>'+esc((r.stations||[]).join(', '))+'</small></td></tr>').join('') + '</tbody></table></div>';
@@ -1549,16 +1662,29 @@ function camStation(c){ const S = (state.stations||[]).filter(s=>s.lon && s.lat)
   if(own && dist(own) <= 5000) return {st:own, d:dist(own)};
   const n = S.reduce((a,s)=>{ const d = dist(s); return !a || d < a.d ? {st:s, d} : a; }, null);
   return n && n.d <= 5000 ? n : null; }
-function camRoadTxt(c){ const n = camStation(c); if(!n) return ''; const tr = stRoadNow(n.st); if(tr == null) return '';
-  return ' <span class="ctr'+(tr <= 1 ? ' cold' : '')+'" title="Tienpinta nyt, '+esc(n.st.name)+' ('+(n.d < 1000 ? Math.round(n.d/10)*10+' m' : n1(n.d/1000)+' km')+')">· tie '+n1(tr)+' °C</span>'; }
+function camRoadTxt(c){ const n = camStation(c); if(!n) return ''; const tr = stRoadNow(n.st), keli = svd(n.st,'KELI_1'), fr = svv(n.st,'KITKA1_LUKU'), ix = mgRiskOf(n.st);
+  if(tr == null && !keli) return '';
+  const bits = [tr != null ? 'tie '+n1(tr)+' °C' : '', keli ? keli.toLowerCase() : '', fr != null && fr < 0.6 ? 'kitka '+n1(fr) : ''].filter(Boolean);
+  return ' <span class="ctr'+(ix >= 50 || (tr != null && tr <= 0) ? ' hot' : tr != null && tr <= 1 ? ' cold' : '')+'" title="Lähin asema: '+esc(n.st.name)+' ('+(n.d < 1000 ? Math.round(n.d/10)*10+' m' : n1(n.d/1000)+' km')+')">· '+esc(bits.join(', '))+'</span>'; }
+let lbList = [], lbIdx = -1;
+try{ const cs = localStorage.getItem(U.key+'-camsort'); if(cs && $('#camsort')) $('#camsort').value = cs; }catch(e){}
 function renderCams(){
   const el = $('#cams-body'); const road = $('#roadfilter').value; const only = $('#onlyfirst').checked;
-  const list = state.cams.filter(c => !road || String(c.road)===road);
-  if(!list.length){ el.innerHTML='<div class="status">Ei kameroita.</div>'; return; }
+  const sortMode = ($('#camsort') && $('#camsort').value) || 'risk';
+  let list = state.cams.filter(c => !road || String(c.road)===road);
+  if(!list.length){ lbList = []; el.innerHTML='<div class="status">Ei kameroita.</div>'; return; }
+  if(sortMode === 'risk'){
+    const rank = c => { const n = camStation(c); if(!n) return {ix:-1, tr:99}; const tr = stRoadNow(n.st); return {ix:mgRiskOf(n.st), tr: tr != null ? tr : 99}; };
+    list = list.slice().sort((a,b)=>{ const ra = rank(a), rb = rank(b); return rb.ix - ra.ix || ra.tr - rb.tr || (Number(a.road)||999)-(Number(b.road)||999) || String(a.name).localeCompare(String(b.name),'fi'); });
+  } else {
+    list = list.slice().sort((a,b)=>(Number(a.road)||999)-(Number(b.road)||999) || String(a.name).localeCompare(String(b.name),'fi'));
+  }
+  lbList = [];
   let h = '';
   for(const c of list){
     const presets = only ? c.presets.slice(0,1) : c.presets;
     for(const p of presets){
+      lbList.push({camId: c.id, presetId: p.id});
       const mt = state.camData[p.id]; const age = mt ? ageMin(mt) : null;
       const src = p.url + '?thumbnail=true&t=' + encodeURIComponent(mt||Date.now());
       h += '<article class="cam"><button type="button" class="img" data-cam="'+esc(c.id)+'" data-preset="'+esc(p.id)+'" aria-label="Suurenna: '+esc(c.name+' '+p.name)+'">'
@@ -1582,20 +1708,35 @@ function openLb(camId, presetId){
   const c = state.cams.find(x=>x.id===camId); if(!c) return; lbCam = c;
   const p = c.presets.find(x=>x.id===presetId) || c.presets[0];
   const mt = state.camData[p.id];
+  const navList = lbList.length ? lbList : state.cams.filter(x=>x.presets && x.presets.length).map(x=>({camId:x.id, presetId:x.presets[0].id}));
+  lbIdx = navList.findIndex(x=>x.camId===c.id && x.presetId===p.id);
+  if(lbIdx < 0) lbIdx = navList.findIndex(x=>x.camId===c.id);
   $('#lb-img').src = p.url + '?t=' + encodeURIComponent(mt||Date.now());
   $('#lb-img').alt = c.name+' – '+p.name;
-  $('#lb-cap').textContent = c.name + ' · ' + (p.name||'') + (mt ? ' · ' + fmtDT(mt) : '');
+  $('#lb-cap').textContent = c.name + ' · ' + (p.name||'') + (mt ? ' · ' + fmtDT(mt) : '') + (navList.length > 1 && lbIdx >= 0 ? ' ('+(lbIdx+1)+'/'+navList.length+')' : '');
   $('#lb-presets').innerHTML = c.presets.length>1 ? c.presets.map(x=>'<button type="button" data-preset="'+esc(x.id)+'" class="'+(x.id===p.id?'on':'')+'">'+esc(x.name||x.id)+'</button>').join('') : '';
+  const hasNav = navList.length > 1;
+  if($('#lb-prev')) $('#lb-prev').hidden = !hasNav;
+  if($('#lb-next')) $('#lb-next').hidden = !hasNav;
   $('#lightbox').hidden = false; $('#lb-close').focus();
   loadCamHistory(c, p);
+}
+function stepLb(dir){
+  const navList = lbList.length ? lbList : state.cams.filter(x=>x.presets && x.presets.length).map(x=>({camId:x.id, presetId:x.presets[0].id}));
+  if(navList.length < 2) return;
+  const nxt = navList[((lbIdx < 0 ? 0 : lbIdx) + dir + navList.length) % navList.length];
+  if(nxt) openLb(nxt.camId, nxt.presetId);
 }
 function closeLb(){ $('#lightbox').hidden = true; lbCam = null; }
 $('#cams-body').addEventListener('click', e => { const b = e.target.closest('button.img'); if(b) openLb(b.dataset.cam, b.dataset.preset); });
 $('#lb-presets').addEventListener('click', e => { const b = e.target.closest('button'); if(b && lbCam) openLb(lbCam.id, b.dataset.preset); });
+if($('#lb-prev')) $('#lb-prev').addEventListener('click', () => stepLb(-1));
+if($('#lb-next')) $('#lb-next').addEventListener('click', () => stepLb(1));
 $('#lb-close').addEventListener('click', closeLb);
 $('#lightbox').addEventListener('click', e => { if(e.target.id==='lightbox') closeLb(); });
-document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('#lightbox').hidden) closeLb(); });
+document.addEventListener('keydown', e => { if($('#lightbox').hidden) return; if(e.key==='Escape') closeLb(); else if(e.key==='ArrowLeft') stepLb(-1); else if(e.key==='ArrowRight') stepLb(1); });
 $('#roadfilter').addEventListener('change', () => { renderCams(); try{localStorage.setItem(U.key+'-road',$('#roadfilter').value)}catch(e){} });
+if($('#camsort')) $('#camsort').addEventListener('change', () => { renderCams(); try{localStorage.setItem(U.key+'-camsort',$('#camsort').value)}catch(e){} });
 $('#onlyfirst').addEventListener('change', () => { renderCams(); try{localStorage.setItem(U.key+'-only',$('#onlyfirst').checked?'1':'')}catch(e){} });
 
 let _slipH = null;
@@ -1619,15 +1760,16 @@ function tlWin(){
 }
 { const n = document.getElementById('actions-note'), W = tlWinCalc(Date.now()); if(n) n.textContent = (W.to08 ? 'Klo 08 asti' : 'Seuraavat '+W.h+' h')+' – tarkista asemilta ja kameroista'; }
 const TL_EXT_H = 12;
-function coldRoad12(H = 12){
+function coldRoad12(H = 12, allowYo = false){
   const t1 = Date.now() + H*36e5; let best = null;
   for(const st of (state.stations||[])){
     if(st.lon == null) continue;
     let r = null; try{ r = stationSlipSeries(st); }catch(e){ r = null; }
     for(const c of (r && r.rows) || []){
       const t = typeof c.t === 'number' ? c.t : new Date(c.t).getTime(), tr = c.x ? c.x.tr : null;
-      if(c.ext || tr == null || !isFinite(tr) || t > t1) continue;
-      if(!best || tr < best.road) best = {t: new Date(t).toISOString(), road: tr, roadSec: st.name, corr: true};
+      const extSkip = c.ext && !(allowYo && c.tm && c.yo);
+      if(extSkip || tr == null || !isFinite(tr) || t > t1) continue;
+      if(!best || tr < best.road) best = {t: new Date(t).toISOString(), road: tr, roadSec: st.name, stId: st.id, corr: true, yo: !!(c.ext && c.yo)};
     }
   }
   if(best) return best;
@@ -1639,12 +1781,12 @@ function renderSummary(){
   const tiles = [], TW = tlWin(), W = TW.lbl, tEnd = Date.now() + TW.h*36e5;
   const trCls = v => v<=0?'bad':v<=2?'warn':'ok';
   const meas = okStations().map(s=>({s, v: svv(s,'TIE_1'), m: (sv(s,'TIE_1')||{}).measuredTime})).filter(o=>o.v != null && !slipExcl(o.s.id, 'tr')).sort((a,b)=>a.v-b.v)[0];
-  tiles.push(meas ? {cls: trCls(meas.v), k:'Tienpinta, alin nyt', f:'Tie alin nyt', s: esc(stShort(meas.s))+(meas.m ? ' '+fmtT(meas.m) : ''), v: n1(meas.v)+' °C', d: esc(stShort(meas.s))+' · mitattu'+(meas.m ? ' klo '+fmtT(meas.m) : '')}
-    : {cls:'', k:'Tienpinta, alin nyt', f:'Tie alin nyt', s:'ei tietoa', v:'–', d:'ei tuoretta tienpinnan mittausta'});
-  const om = coldRoad12(TW.h);
-  tiles.push(om ? {cls: trCls(om.road), k:'Tienpinta, alin '+W, f:'Tie alin '+W, s: esc((om.roadSec ? String(om.roadSec).split(':')[0]+' ' : '')+'klo '+fmtT(om.t)), v: n1(om.road)+' °C',
-      d: esc((om.roadSec ? String(om.roadSec).split(':')[0]+' · ' : '')+'ennuste klo '+fmtT(om.t)+(om.corr ? ', asemiin kiinnitetty, opittu korjaus mukana' : ''))}
-    : {cls:'', k:'Tienpinta, alin '+W, f:'Tie alin '+W, s:'ei tietoa', v:'–', d:'ei tienpinnan ennustetta'});
+  tiles.push(meas ? {cls: trCls(meas.v), k:'Tienpinta, alin nyt', f:'Tie alin nyt', go:'st:'+meas.s.id, s: esc(stShort(meas.s))+(meas.m ? ' '+fmtT(meas.m) : ''), v: n1(meas.v)+' °C', d: esc(stShort(meas.s))+' · mitattu'+(meas.m ? ' klo '+fmtT(meas.m) : '')}
+    : {cls:'', k:'Tienpinta, alin nyt', f:'Tie alin nyt', go:'tab:asemat', s:'ei tietoa', v:'–', d:'ei tuoretta tienpinnan mittausta'});
+  const om = coldRoad12(TW.h, true);
+  tiles.push(om ? {cls: trCls(om.road), k:'Tienpinta, alin '+W, f:'Tie alin '+W, go: om.stId ? 'st:'+om.stId : 'tab:asemat', s: esc((om.roadSec ? String(om.roadSec).split(':')[0]+' ' : '')+'klo '+fmtT(om.t)), v: (om.yo?'≈':'')+n1(om.road)+' °C',
+      d: esc((om.roadSec ? String(om.roadSec).split(':')[0]+' · ' : '')+'ennuste klo '+fmtT(om.t)+(om.yo ? ', oman mallin yöennuste' : om.corr ? ', asemiin kiinnitetty, opittu korjaus mukana' : ''))}
+    : {cls:'', k:'Tienpinta, alin '+W, f:'Tie alin '+W, go:'tab:asemat', s:'ei tietoa', v:'–', d:'ei tienpinnan ennustetta'});
   const dW = state.fmi.filter(d=>new Date(d.t).getTime() <= tEnd);
   const sl = (state.slipList && state.slipList.length) ? state.slipList : state.stations.filter(x=>x.lon).map(x=>{ try{ return stationSlipSeries(x); }catch(e){ return null; } }).filter(Boolean);
   if(sl.length){ const hit = [], hrs = new Set(); let mx = 0;
@@ -1653,13 +1795,13 @@ function renderSummary(){
     hit.sort((a,b)=>a.t-b.t || (b.c.idx||0)-(a.c.idx||0));
     const isExt = o => o.c.ext && (!o.c.tm || o.c.yo) && o.t > Date.now() + TL_EXT_H*36e5, hitN = hit.filter(o=>!isExt(o)), extOnly = !hitN.length;
     const h0 = hitN[0] || hit[0], at0 = h0 ? (h0.c.lead != null && h0.c.lead < 1 ? 'nyt' : 'klo '+fmtT(h0.t)) : '';
-    tiles.push(h0 ? {cls: extOnly ? 'warn' : 'bad', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: esc(stShort(h0.r.st))+' · '+hrs.size+' h'+(extOnly ? ' · suuntaa-antava' : ''), v: at0, d: esc(stShort(h0.r.st))+(h0.c.why ? ' ('+esc(h0.c.why)+')' : '')+' · '+hrs.size+' h, '+new Set(hit.map(o=>o.r.st.id)).size+' asemaa'+(extOnly ? ' · suuntaa-antava (yli 12 h)' : '')}
-      : {cls: mx >= 30 ? 'warn' : 'ok', k:'Liukkausriski '+W, f:'Liukkausriski '+W, s: 'indeksi enintään '+mx, v: mx >= 30 ? 'Seuraa' : 'Ei', d: 'liukkausindeksi enintään '+mx}); }
+    tiles.push(h0 ? {cls: extOnly ? 'warn' : 'bad', k:'Liukkausriski '+W, f:'Liukkausriski '+W, go:'tab:liukkaus', s: esc(stShort(h0.r.st))+' · '+hrs.size+' h'+(extOnly ? ' · suuntaa-antava' : ''), v: at0, d: esc(stShort(h0.r.st))+(h0.c.why ? ' ('+esc(h0.c.why)+')' : '')+' · '+hrs.size+' h, '+new Set(hit.map(o=>o.r.st.id)).size+' asemaa'+(extOnly ? ' · suuntaa-antava (yli 12 h)' : '')}
+      : {cls: mx >= 30 ? 'warn' : 'ok', k:'Liukkausriski '+W, f:'Liukkausriski '+W, go:'tab:liukkaus', s: 'indeksi enintään '+mx, v: mx >= 30 ? 'Seuraa' : 'Ei', d: 'liukkausindeksi enintään '+mx}); }
   if(dW.length){ const sumP = dW.reduce((a,d)=>a+(d.Precipitation1h||0),0), snowCm = dW.reduce((a,d)=>a+snowOf(d),0);
-    tiles.push(snowCm >= 0.1 ? {cls: snowCm>=SNOW_LIMIT?'bad':snowCm>=0.5?'warn':'', k:'Sade '+W, f:'Sade '+W, s: 'lunta', v: '~'+n1(snowCm)+' cm', d: 'lunta ~'+n1(snowCm)+' cm (sade '+n1(sumP)+' mm)'}
-      : {cls:'', k:'Sade '+W, f:'Sade '+W, s: sumP >= 0.1 ? 'vettä' : 'poutaa', v: n1(sumP)+' mm', d: 'sade '+n1(sumP)+' mm'}); }
+    tiles.push(snowCm >= 0.1 ? {cls: snowCm>=SNOW_LIMIT?'bad':snowCm>=0.5?'warn':'', k:'Sade '+W, f:'Sade '+W, go:'tab:kartta', s: 'lunta', v: '~'+n1(snowCm)+' cm', d: 'lunta ~'+n1(snowCm)+' cm (sade '+n1(sumP)+' mm)'}
+      : {cls:'', k:'Sade '+W, f:'Sade '+W, go:'tab:kartta', s: sumP >= 0.1 ? 'vettä' : 'poutaa', v: n1(sumP)+' mm', d: 'sade '+n1(sumP)+' mm'}); }
   $('#summary').innerHTML = tiles.map(t=>'<div class="tile '+(t.cls||'')+'"><span class="k">'+t.k+'</span><span class="v">'+t.v+'</span><span class="d">'+t.d+'</span></div>').join('');
-  const sf = $('#sl-facts'); if(sf) sf.innerHTML = tiles.map(t=>'<div class="fact '+(t.cls||'')+'" title="'+esc(String(t.d).replace(/<[^>]+>/g,''))+'"><span class="k">'+(t.f||t.k)+'</span><span class="v">'+t.v+'</span>'+(t.s ? '<span class="d">'+t.s+'</span>' : '')+'</div>').join('');
+  const sf = $('#sl-facts'); if(sf) sf.innerHTML = tiles.map(t=>'<button type="button" class="fact '+(t.cls||'')+(t.go?' fact-go':'')+'"'+(t.go?' data-fact-go="'+esc(t.go)+'"':'')+' title="'+esc(String(t.d).replace(/<[^>]+>/g,''))+'"><span class="k">'+(t.f||t.k)+'</span><span class="v">'+t.v+'</span>'+(t.s ? '<span class="d">'+t.s+'</span>' : '')+'</button>').join('');
 }
 
 const MAP = U.map;
@@ -1693,9 +1835,41 @@ function snowOf(r){
 }
 
 const whyOpen = new Map();
-const whyIsOpen = a => document.body.classList.contains('wall') || (whyOpen.has(a.title) ? whyOpen.get(a.title) : a.sev === 'bad' || a.title === 'Asemat hälyttävät nyt');
+const whyIsOpen = a => document.body.classList.contains('wall') || (whyOpen.has(a.title) ? whyOpen.get(a.title) : innerWidth >= 700 && (a.sev === 'bad' || a.title === 'Asemat hälyttävät nyt'));
 const whyHtml = (a, cls) => a.lines && a.lines.length ? '<details class="act-why-d'+(cls ? ' '+cls : '')+'" data-t="'+esc(a.title)+'"'+(whyIsOpen(a) ? ' open' : '')+'><summary>Miksi?</summary><ul>'+a.lines.map(l=>'<li>'+l+'</li>').join('')+'</ul></details>' : '';
 document.addEventListener('toggle', e=>{ const d = e.target; if(!d.classList || !d.classList.contains('act-why-d') || document.body.classList.contains('wall')) return; whyOpen.set(d.dataset.t, d.open); }, true);
+function openActCam(e){
+  const a = e.target.closest('.act-cams a'); if(!a) return false;
+  const href = String(a.getAttribute('href') || '').split('?')[0];
+  for(const c of (state.cams||[])) for(const p of (c.presets||[])){
+    if(String(p.url || '').split('?')[0] === href){ e.preventDefault(); openLb(c.id, p.id); return true; }
+  }
+  return false;
+}
+$('#actions-body').addEventListener('click', e => { openActCam(e); });
+function renderTopStations(){
+  const el = $('#top-stations'); if(!el) return;
+  const list = (state.stations||[]).filter(s=>s.lon && !stationIssues(s).off).map(st=>{
+    const iss = stationIssues(st), tr = iss.ok ? svv(st,'TIE_1') : null, ix = mgRiskOf(st);
+    const keli = svd(st,'KELI_1') || '';
+    return {st, iss, tr, ix, keli};
+  }).sort((a,b)=>b.ix - a.ix || (a.tr ?? 99) - (b.tr ?? 99));
+  if(!list.length){ el.hidden = true; return; }
+  const top = list.slice(0, Math.min(6, list.length));
+  el.hidden = false;
+  el.innerHTML = '<div class="top-st-h"><h3>Kriittisimmät asemat nyt</h3><button type="button" class="link-btn" data-all-st="1">Kaikki asemat ja meteogrammit →</button></div>'
+    + '<div class="top-st-grid">' + top.map(o=>{
+      const nm = String(o.st.name).replace(/^Tie \d+,?\s*/,'');
+      const ixHtml = o.ix >= 0 ? '<span class="ts-i sc '+slipCls(o.ix)+'" title="Suurin liukkausindeksi 12 h">'+o.ix+'</span>' : '';
+      return '<button type="button" class="top-st-item" data-mg="'+esc(o.st.id)+'" title="Avaa aseman meteogrammi">'
+        + '<span style="min-width:0"><span class="ts-n">'+esc(nm)+'</span><span class="ts-s">Tie '+esc(String(o.st.road||'–'))+(o.keli?' · '+esc(o.keli.toLowerCase()):'')+'</span></span>'
+        + '<span class="ts-r"><span class="ts-t" style="color:'+(o.tr!=null&&o.tr<=0?'var(--cold)':'var(--ink)')+'">'+(o.tr!=null?n1(o.tr)+'°':'–')+'</span>'+ixHtml+'</span></button>';
+    }).join('') + '</div>';
+}
+if($('#top-stations')) $('#top-stations').addEventListener('click', e=>{
+  if(e.target.closest('[data-all-st]')){ showTab('asemat'); return; }
+  const b = e.target.closest('[data-mg]'); if(b) openMg(b.dataset.mg);
+});
 function topCard(acts){
   const a = (acts||[]).find(x=>x.slip || x.sev === 'na');
   const W = tlWin(); return a || {sev:'ok', title:'Ei toimenpidetarvetta', when: W.to08 ? W.lbl : 'seuraavat '+W.h+' h', lines:[]};
@@ -1712,6 +1886,7 @@ function renderActions(){
       + '<div class="act-when">'+(a.where ? '<span class="act-where">'+esc(a.where)+'</span> · ' : '')+a.when+'</div></div>'+whyHtml(a)+'</article>').join('');
   try{ renderStatusLine(acts, top); }catch(e){ console.error(e); }
   try{ renderNightLine(); }catch(e){ console.error(e); }
+  try{ renderTopStations(); }catch(e){ console.error(e); }
   const lv = SEV[top.sev][1];
   document.title = (lv>=3 ? '(!) ' : '') + U.gen+' urakan keli';
   tabDot('tilanne', lv>=3 ? 'bad' : lv>=2 ? 'warn' : null);
@@ -1855,7 +2030,8 @@ function mk1Html(acts){
   if(!U.sivupaatos || typeof nightS === 'undefined' || !nightS.p) return '';
   const now = Date.now(), s = mk1Slot(nightS.p, now); if(!s) return '';
   const nm = id => { const st = (state.stations || []).find(x=>String(x.id) === String(id)); return st ? String(st.name).split(',').pop().trim() : String(id); };
-  const d = mk1Cmp({...s, level: s.tasoNakyma || s.level}, pageDecision(acts).level, state.slipList, now, nm, fmtT); if(!d) return '';
+  const d = mk1Cmp({...s, level: s.tasoNakyma || s.level}, pageDecision(acts).level, state.slipList, now, nm, fmtT);
+  if(!d) return '<div class="sl-mk1"><span class="mk1-ok">✓ Ennuste ennallaan klo '+esc(s.slot)+':sta</span></div>';
   const open = mk1.open && !document.body.classList.contains('wall');
   return '<div class="sl-mk1"><button type="button" class="mk1-b mk1-'+d.cls+'" aria-expanded="'+open+'">'+esc(d.line)+'</button>'
     + (open ? '<div class="mk1-det">'+d.det.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>' : '')+'</div>';
@@ -1867,17 +2043,21 @@ function renderStatusLine(acts, top){
   const rest = a.sev === 'ok' ? [] : (acts||[]).filter(x=>(x.slip || x.sev === 'na') && x.title !== a.title && x.sev !== 'ok'), nxt = rest[0];
   const calcT = typeof POH === 'undefined' ? Date.now() : (POH && POH.t) || null;
   const W = tlWin();
+  const NT = typeof nightS !== 'undefined' && nightS.k && nightS.k.notify;
+  const phonePill = NT ? (NT.off ? '<span class="sl-phone" title="NTFY_TOPIC puuttuu">🔕 Puhelinhälytys pois</span>' : '<span class="sl-phone" title="'+(NT.last ? 'Viimeisin ilmoitus '+esc(fmtDT(NT.last.t))+': '+esc(NT.last.title) : 'Puhelinhälytys käytössä (varjokomento)')+'">🔔 Hälytys päällä</span>') : '';
   el.className = 'status-line s-'+a.sev; setSec(el, true);
   const sub = a.sev === 'ok' ? plain(a.when) : [a.where, plain(a.when)].filter(Boolean).join(' · ');
   el.querySelector('.sl-main').innerHTML = '<button type="button" data-t="'+esc(a.title)+'"><span class="sl-top">'+(String(SEV[a.sev][0]).toLowerCase() === String(a.title).toLowerCase() ? '' : '<span class="badge b-'+a.sev+'">'+SEV[a.sev][0]+'</span>')+'<span class="sl-title">'+esc(a.title)+'</span></span>'
     + (sub ? '<span class="sl-sub">'+esc(sub)+'</span>' : '')+'</button>'
     + (nxt ? '<div class="sl-next">Lisäksi: '+esc(nxt.title)+(nxt.where ? ' – '+esc(nxt.where) : '')+(rest.length > 1 ? ' ja '+(rest.length-1)+' muuta' : '')+'</div>' : '')
     + (state.later ? '<div class="sl-next sl-later">'+esc(state.later)+'</div>' : '')
-    + (calcT ? '<div class="sl-next sl-calc">Laskettu klo '+fmtT(calcT)+' · ikkuna '+(W.to08 ? W.lbl : W.h+' h')+'</div>' : '')
+    + (calcT || phonePill ? '<div class="sl-next sl-calc">'+(calcT ? '<span>Laskettu klo '+fmtT(calcT)+' · ikkuna '+(W.to08 ? W.lbl : W.h+' h')+'</span>' : '')+phonePill+'</div>' : '')
     + (()=>{ try{ return mk1Html(acts); }catch(e){ console.error(e); return ''; } })()
     + whyHtml(a, 'sl-why');
 }
 $('#status-line').addEventListener('click', e => {
+  if(openActCam(e)) return;
+  const fg = e.target.closest('[data-fact-go]'); if(fg){ const v = fg.dataset.factGo || ''; if(v.startsWith('st:')) openMg(v.slice(3)); else if(v.startsWith('tab:')) showTab(v.slice(4)); return; }
   const g = e.target.closest('[data-go]'); if(g){ const sec = $('#'+g.dataset.go); if(sec && !sec.hidden) sec.scrollIntoView({behavior:'smooth', block:'start'}); return; }
   const m = e.target.closest('.mk1-b'); if(m){ mk1.open = !mk1.open; if(state.actions) renderActions(); return; }
   const b = e.target.closest('button[data-t]'); if(!b) return;
@@ -1889,43 +2069,73 @@ function nightWindow(now){
   return t;
 }
 function nightHours(from){ let t = from + 36e5; while(hourHel(t) !== 8) t += 36e5; return Math.round((t - from)/36e5); }
-const nlSel = {t:null, tips:{}};
+const nlSel = {t:null, tips:{}, mode:null};
 function renderNightLine(){
   const el = $('#night-line'); if(!el) return;
-  const now = Date.now(), from = nightWindow(now), N = typeof nightS !== 'undefined' ? nightS.d : null;
+  const now = Date.now(), hNow = hourHel(now), N = typeof nightS !== 'undefined' ? nightS.d : null;
   const past = new Map(((N && N.hours) || []).map(o=>[new Date(o.t).getTime(), o]));
   let fut = null; try{ fut = slipByHour(); }catch(e){ fut = new Map(); }
   if(!past.size && !fut.size){ setSec(el, false); return; }
-  const cells = [], wk = [], tl = [], NH = nightHours(from); let slipH = 0, saltN = 0, maxF = null, extN = 0; nlSel.tips = {};
+  const mode = nlSel.mode || (hNow >= 8 && hNow < 18 ? '12h' : 'night');
+  const from = mode === '12h' ? Math.floor(now/36e5)*36e5 : nightWindow(now);
+  const NH = mode === '12h' ? 12 : nightHours(from);
+  const trByH = new Map();
+  for(const r of (state.slipList || [])) for(const c of (r.rows || [])){
+    const tr = c.x && c.x.tr; if(tr == null || !isFinite(tr)) continue;
+    const ht = Math.floor(new Date(c.t).getTime()/36e5)*36e5, prev = trByH.get(ht);
+    if(prev == null || tr < prev) trByH.set(ht, tr);
+  }
+  const prByH = new Map();
+  for(const r of (state.fmi || [])){
+    const ht = Math.floor(new Date(r.t).getTime()/36e5)*36e5;
+    prByH.set(ht, {p: r.Precipitation1h || 0, sn: snowOf(r) || 0});
+  }
+  const cells = [], trRow = [], prRow = [], wk = [], tl = []; let slipH = 0, saltN = 0, maxF = null, extN = 0, anyWk = false, anyPr = false; nlSel.tips = {};
   for(let i = 0; i < NH; i++){
     const t = from + i*36e5, isPast = t + 36e5 <= now, isNow = t <= now && now < t + 36e5;
     const p = past.get(t), f = fut.get(t);
     const idx = isPast ? (p ? p.idx : null) : (f ? f.idx : (isNow && p ? p.idx : null));
     const why = isPast ? (p && p.why) : (f && f.why), ext = !isPast && !isNow && !!(f && f.ext) && t > now + TL_EXT_H*36e5;
     const slip = p && p.slip ? p.slip : 0; if(slip) slipH++;
-    const w = p ? [p.salt ? 'S' : '', p.plow ? 'A' : '', p.sand ? 'H' : ''].join('') : ''; if(p && p.salt) saltN++;
+    const w = p ? [p.salt ? 'S' : '', p.plow ? 'A' : '', p.sand ? 'H' : ''].join('') : ''; if(w) anyWk = true; if(p && p.salt) saltN++;
+    const trVal = isPast ? (p && p.tr != null ? p.tr : null) : (trByH.has(t) ? trByH.get(t) : (p && p.tr != null ? p.tr : null));
+    const pr = prByH.get(t); if(pr && pr.p >= 0.1) anyPr = true;
+    const met = !isPast ? metRowAt(t) : null;
     if(!isPast && idx != null && (maxF == null || idx > maxF.idx)) maxF = {idx, t, why};
+    const metTxt = met && (met.T10 != null || met.pop != null) ? ' · MET '+(met.T10!=null&&met.T90!=null ? n1(met.T10)+'…'+n1(met.T90)+' °C' : '')+(met.pop!=null ? (met.T10!=null?' ':'')+'sade '+n0(met.pop)+' %' : '') : '';
     const tip = fmtT(t)+'–'+fmtT(t+36e5)+': '+(idx == null ? 'ei indeksiä' : 'liukkausindeksi '+idx+(isPast ? ' (2 h ennuste)' : '')+(why ? ', '+why : ''))
-      + (p && p.tr != null ? ' · alin tie '+n1(p.tr)+' °C' : '') + (slip ? ' · liukasta mitattiin '+slip+' asemalla' : '')
-      + (p && p.salt ? ' · suolaus' : '') + (p && p.plow ? ' · auraus' : '') + (p && p.sand ? ' · hiekoitus' : '') + (ext ? ' · suuntaa-antava (yli 12 h)' : '');
+      + (trVal != null ? ' · alin tie '+n1(trVal)+' °C' : '')
+      + (pr && pr.p >= 0.1 ? ' · sade '+n1(pr.p)+' mm'+(pr.sn >= 0.1 ? ' (lumi)' : '') : '')
+      + (slip ? ' · liukasta mitattiin '+slip+' asemalla' : '')
+      + (p && p.salt ? ' · suolaus' : '') + (p && p.plow ? ' · auraus' : '') + (p && p.sand ? ' · hiekoitus' : '')
+      + (ext ? ' · suuntaa-antava (yli 12 h)' : '') + metTxt;
     nlSel.tips[t] = tip; if(ext) extN++;
-    cells.push('<div class="nl-c sc '+slipCls(idx)+(ext ? ' ext' : '')+(isPast ? ' past' : '')+(isNow ? ' now' : '')+(nlSel.t === t ? ' sel' : '')+'" role="button" tabindex="0" data-t="'+t+'" title="'+esc(tip)+'">'+(idx != null && idx >= 50 ? idx : '')+(slip ? '<i class="sl"></i>' : '')+'</div>');
-    wk.push('<span>'+w+'</span>'); tl.push('<span>'+(i % 2 ? '' : String(hourHel(t)).padStart(2,'0'))+'</span>');
+    const lbl = idx == null ? '' : idx >= 80 ? '▲'+idx : idx >= 50 ? '◆'+idx : idx >= 20 ? String(idx) : '';
+    cells.push('<div class="nl-c sc '+slipCls(idx)+(ext ? ' ext' : '')+(isPast ? ' past' : '')+(isNow ? ' now' : '')+(nlSel.t === t ? ' sel' : '')+'" role="button" tabindex="0" data-t="'+t+'" title="'+esc(tip)+'">'+lbl+(slip ? '<i class="sl"></i>' : '')+'</div>');
+    trRow.push('<span class="'+(trVal != null && trVal <= 0.2 ? 'frz' : 'warm')+'">'+(trVal != null ? (trVal > 0.05 ? '+' : '')+Math.round(trVal)+'°' : '–')+'</span>');
+    prRow.push('<span>'+(pr && pr.p >= 0.1 ? (pr.sn >= 0.1 ? '❄' : '')+n1(pr.p) : '')+'</span>');
+    wk.push('<span>'+w+'</span>');
+    tl.push('<span>'+String(hourHel(t)).padStart(2,'0')+'</span>');
   }
-  const inNight = now >= from;
-  const head = (inNight ? 'Yö nyt' : 'Tuleva yö')+' klo 18–08';
+  const inNight = now >= nightWindow(now);
+  const head = mode === '12h' ? 'Tuleva keli · seuraavat 12 h' : (inNight ? 'Yö nyt' : 'Tuleva yö')+' klo 18–08';
   if(nlSel.t != null && !nlSel.tips[nlSel.t]) nlSel.t = null;
-  const gc = ' style="grid-template-columns:repeat('+NH+',1fr)"';
-  const sum = [slipH ? '<b>liukasta '+slipH+' h</b>' : (inNight ? 'ei mitattua liukkautta' : ''), saltN ? 'suolaus '+saltN+' h' : (inNight ? 'ei suolausta' : ''),
+  const sum = [slipH ? '<b>liukasta '+slipH+' h</b>' : (mode === 'night' && inNight ? 'ei mitattua liukkautta' : ''), saltN ? 'suolaus '+saltN+' h' : (mode === 'night' && inNight ? 'ei suolausta' : ''),
     maxF && maxF.idx >= 50 ? '<b>riski '+maxF.idx+' klo '+fmtT(maxF.t)+'</b>' : (maxF ? 'ennuste enint. '+maxF.idx : '')].filter(Boolean).join(' · ');
   setSec(el, true);
-  el.innerHTML = '<div class="nl-h"><span><b>'+head+'</b></span><span>'+sum+'</span></div>'
-    + '<div class="nl-row"'+gc+'>'+cells.join('')+'</div><div class="nl-w"'+gc+'>'+wk.join('')+'</div><div class="nl-t"'+gc+'>'+tl.join('')+'</div>'
+  el.innerHTML = '<div class="nl-h"><span><b>'+head+'</b>'+(sum ? ' · '+sum : '')+'</span>'
+    + '<span class="nl-sw" role="group" aria-label="Aikajanan ikkuna"><button type="button" data-nlm="12h" aria-pressed="'+(mode==='12h')+'">Seuraavat 12 h</button><button type="button" data-nlm="night" aria-pressed="'+(mode==='night')+'">Yö 18–08</button></span></div>'
+    + '<div class="nl-scroll" style="--nl-cols:'+NH+'"><div class="nl-row">'+cells.join('')+'</div><div class="nl-tr" title="Alin tienpinta tunnissa (°C)">'+trRow.join('')+'</div>'
+    + (anyPr ? '<div class="nl-pr" title="Sade mm/h (❄ lumi)">'+prRow.join('')+'</div>' : '')
+    + (!U.noWorks && anyWk ? '<div class="nl-w">'+wk.join('')+'</div>' : '')
+    + '<div class="nl-t">'+tl.join('')+'</div></div>'
     + (nlSel.t != null ? '<div class="nl-x">'+esc(nlSel.tips[nlSel.t])+'</div>' : '')
-    + '<div class="nl-lg">Väri = liukkausindeksi (mennyt: 2 h ennuste) · punainen piste = mitattu liukas'+(extN ? ' · raidallinen = suuntaa-antava, yli 12 h' : '')+(U.noWorks ? '' : ' · S suolaus, A auraus, H hiekoitus')+'</div>';
+    + '<div class="nl-lg">Ylin rivi: liukkausindeksi (▲ ≥ 80 · ◆ 50–79) · alla alin tienpinta °C'+(anyPr ? ' ja sade mm/h' : '')+(extN ? ' · raidallinen = yli 12 h' : '')+(U.noWorks ? '' : ' · S suolaus, A auraus, H hiekoitus')+'</div>';
 }
 
-{ const nl = $('#night-line'); if(nl){ const pick = e => { const c = e.target.closest('.nl-c[data-t]'); if(!c) return; const t = Number(c.dataset.t); nlSel.t = nlSel.t === t ? null : t; renderNightLine(); };
+{ const nl = $('#night-line'); if(nl){ const pick = e => {
+    const sw = e.target.closest('button[data-nlm]'); if(sw){ nlSel.mode = sw.dataset.nlm; nlSel.t = null; renderNightLine(); return; }
+    const c = e.target.closest('.nl-c[data-t]'); if(!c) return; const t = Number(c.dataset.t); nlSel.t = nlSel.t === t ? null : t; renderNightLine(); };
   nl.addEventListener('click', pick); nl.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(e); } }); } }
 
 function renderBrief(){
@@ -1986,6 +2196,7 @@ function applyTabs(){
   document.querySelectorAll('#tabs .tab').forEach(b=>{ const on = b.dataset.tab === curTab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
   if(curTab === 'kartta' || wall) requestAnimationFrame(()=>scheduleMap());
   setTimeout(()=>{
+    if(curTab !== 'kartta' && !wall && typeof stopRadar === 'function') stopRadar();
     if((curTab === 'kartta' || wall) && radar.pending){ radar.pending = false; showRadar(radar.idx); }
     if((curTab === 'asemat' || wall) && state.stations.length && Date.now()-histFetched >= 15*60e3) loadHistory().then(()=>{ renderStations(); if(state.lastCtx) updateSources(state.lastCtx); });
   }, 0);
@@ -2003,6 +2214,19 @@ $('#tabs').addEventListener('click', e=>{ const b = e.target.closest('.tab'); if
 $('#tabs').addEventListener('keydown', e=>{ if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return; const i = TAB_IDS.indexOf(curTab) + (e.key==='ArrowRight'?1:-1); const t = TAB_IDS[(i+TAB_IDS.length)%TAB_IDS.length]; showTab(t); $('#tab-'+t).focus(); });
 window.addEventListener('hashchange', ()=>{ let t = location.hash.slice(1); t = TAB_ALIAS[t] || t; if(TAB_IDS.includes(t)) showTab(t); });
 function tabDot(t, level){ const b = $('#tab-'+t); if(!b) return; let d = b.querySelector('.dot'); if(!level){ if(d) d.remove(); return; } if(!d){ d = document.createElement('i'); d.className = 'dot'; b.appendChild(d); } d.className = 'dot'+(level==='warn'?' warn':''); d.title = level==='bad' ? 'Kiireellinen toimenpide' : 'Valmistaudu'; }
+const THEME_KEY = 'vantaa-keli-theme';
+const themeMql = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : {matches:false};
+function isDarkNow(){ const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && !!themeMql.matches); }
+function applyTheme(pref){
+  if(pref === 'dark' || pref === 'light') document.documentElement.dataset.theme = pref;
+  else delete document.documentElement.dataset.theme;
+  const dark = isDarkNow(), btn = $('#themebtn'), meta = document.querySelector('meta[name="theme-color"]');
+  if(btn){ btn.innerHTML = dark ? '☀ <span class="lg">Päivä</span>' : '☾ <span class="lg">Yötila</span>'; btn.setAttribute('aria-pressed', String(dark)); }
+  if(meta) meta.setAttribute('content', dark ? '#0d131a' : '#0b5aa6');
+}
+applyTheme((()=>{ try{ return localStorage.getItem(THEME_KEY) || ''; }catch(e){ return ''; } })());
+if($('#themebtn')) $('#themebtn').addEventListener('click', ()=>{ const nxt = isDarkNow() ? 'light' : 'dark'; try{ localStorage.setItem(THEME_KEY, nxt); }catch(e){} applyTheme(nxt); });
+if(themeMql.addEventListener) themeMql.addEventListener('change', ()=>{ const p = (()=>{ try{ return localStorage.getItem(THEME_KEY) || ''; }catch(e){ return ''; } })(); if(!p) applyTheme(''); });
 const applyWall = () => { document.body.classList.toggle('wall', settings.wall); if(settings.wall) document.querySelectorAll('.act-why-d').forEach(d=>{ d.open = true; }); /* tl1: seinällä perusteet auki */ applyTabs(); $('#wallbtn').setAttribute('aria-pressed', settings.wall); $('#wallbtn').textContent = settings.wall ? 'Normaalinäkymä' : 'Seinänäyttö'; };
 $('#wallbtn').addEventListener('click', ()=>{ settings.wall = !settings.wall; saveSettings(); applyWall(); });
 applyWall();
@@ -2107,9 +2331,24 @@ function renderMap(){
         + '<text style="font-size:'+(R*0.62).toFixed(2)+'px" x="'+(k.x+R*0.5+w/2).toFixed(2)+'" y="'+(k.y-R*1.5+h*0.72).toFixed(2)+'">'+k.c.length+'</text><title>'+esc(k.c.map(c=>c.name).join('\n'))+'\n– lähennä nähdäksesi kamerat</title></g>';
     }
   }
-  for(const st of state.stations){ if(!st.lon) continue;
-    const r = svv(st,'TIE_1'), x = px(st.lon), y = py(st.lat), warn = warnOn(svv(st,'VAROITUS_1'), r), iss = stationIssues(st);
-    s += '<g class="mst t-'+tempCls(r)+(warn?' mwarn':'')+(iss.ok?'':' mfault')+(iss.off?' moff':'')+'" data-st="'+st.id+'"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+R.toFixed(2)+'"/>'
+  const stNodes = state.stations.filter(st=>st.lon).map(st=>({st, ox:px(st.lon), oy:py(st.lat), x:px(st.lon), y:py(st.lat)}));
+  const minD = R * 2.15;
+  for(let pass = 0; pass < 5; pass++){
+    for(let i = 0; i < stNodes.length; i++) for(let j = i + 1; j < stNodes.length; j++){
+      const a = stNodes[i], b = stNodes[j];
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if(d >= minD) continue;
+      if(d < 0.01){ dx = 1; dy = 0; d = 1; }
+      const push = (minD - d) * 0.52;
+      a.x -= dx/d * push; a.y -= dy/d * push;
+      b.x += dx/d * push; b.y += dy/d * push;
+    }
+  }
+  for(const n of stNodes){
+    const st = n.st, r = svv(st,'TIE_1'), x = n.x, y = n.y, warn = warnOn(svv(st,'VAROITUS_1'), r), iss = stationIssues(st);
+    const shift = Math.hypot(x - n.ox, y - n.oy);
+    const lead = shift > R * 0.45 ? '<line x1="'+n.ox.toFixed(1)+'" y1="'+n.oy.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(1.5*u).toFixed(2)+'" opacity=".7"/><circle cx="'+n.ox.toFixed(1)+'" cy="'+n.oy.toFixed(1)+'" r="'+(2.4*u).toFixed(2)+'" fill="var(--muted)" opacity=".7"/>' : '';
+    s += '<g class="mst t-'+tempCls(r)+(warn?' mwarn':'')+(iss.ok?'':' mfault')+(iss.off?' moff':'')+'" data-st="'+st.id+'">'+lead+'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+R.toFixed(2)+'"/>'
       + '<text style="font-size:'+FS.toFixed(2)+'px" x="'+x.toFixed(1)+'" y="'+(y+FS*0.36).toFixed(2)+'">'+(!iss.ok?'?':r==null?'–':n1(r))+'</text>'
       + '<title>'+esc(st.name)+'\nTie '+n1(r)+' °C · ilma '+n1(svv(st,'ILMA'))+' °C · kastepiste '+n1(svv(st,'KASTEPISTE'))+' °C\n'+esc(svd(st,'KELI_1'))+(warn?' · '+esc(svd(st,'VAROITUS_1')):'')+(iss.off?'\nPois käytöstä: '+esc(offTxt(iss.off)):iss.ok?'':'\nTarkista: '+esc(iss.crit.join(', ')))+'</title></g>';
   }
@@ -2359,7 +2598,7 @@ async function fetchRoutes(from, to, box){
   if(to - from > 24*36e5) from = to - 24*36e5;
   let d;
   try{ d = await getJSON(base+'&endFrom='+isoZ(from)+'&endBefore='+isoZ(to)); }
-  catch(e){ d = await getJSON(base+'&endFrom='+isoZ(from)); }
+  catch(e){ if(e && (e.name === 'TimeoutError' || e.name === 'AbortError')) throw e; d = await getJSON(base+'&endFrom='+isoZ(from)); }
   return (d.features||[]).map(f=>{
     const p = f.properties||{}; const tasks = p.tasks||[];
     const end = p.endTime || p.time || p.created, start = p.startTime || end;
@@ -2555,7 +2794,7 @@ async function fmiPoint(q, params, extra){
 async function loadModel(m){
   let rows = null;
   for(const P of ['Temperature,DewPoint,Precipitation1h,PrecipitationAmount','Temperature,Precipitation1h','Temperature']){
-    try{ rows = await fmiPoint(m.q, P, m.step); if(rows.length) break; }catch(e){ rows = null; }
+    try{ rows = await fmiPoint(m.q, P, m.step); if(rows.length) break; }catch(e){ rows = null; if(e && (e.name === 'TimeoutError' || e.name === 'AbortError')) break; }
   }
   if(!rows || !rows.length) return null;
   let prevA = null, prevT = null;
@@ -3136,6 +3375,9 @@ const offTxt = o => o.manual ? 'otettu pois käytöstä '+o.manual : o.known ? '
 const okStations = () => state.stations.filter(s=>stationIssues(s).ok);
 function srcTm(){
   if(!U.tm) return;
+  if(typeof POH !== 'undefined' && POH && POH.src && POH.src.tm && !slip.tm){
+    const s = POH.src.tm; setSrc('tm', s.name || 'Oma tienpintamalli', s.status || 'ok', s.detail || '', s.title || ''); return;
+  }
   const T = slip.tm, age = T && T.updated ? ageMin(T.updated) : null;
   let n = 0, om = 0; try{ for(const s of okStations()){ n++; if(tmSource(s) === 'oma malli') om++; } }catch(e){}
   const ok = age != null && age <= 75;
@@ -3172,7 +3414,11 @@ function updateSources(ctx){
   const wl = works && works.routes.reduce((a,r)=>!a||r.end>a?r.end:a, null);
   setSrc('works','Toteumat', works ? 'ok' : 'bad', works ? works.routes.length+' kpl'+(wl ? ' · viim. '+fmtT(wl) : '') : 'ei saatu', 'Harja-toteumat, talvihoidon tehtävät');
   srcTm();
-  if(!state.src.radar) setSrc('radar','Sadetutka','warn','ladataan…','');
+  if(!state.src.radar){
+    const pr = typeof POH !== 'undefined' && POH && POH.src && POH.src.radar;
+    if(pr) setSrc('radar', pr.name || 'Sadetutka', pr.status || 'ok', pr.detail || '', pr.title || '');
+    else setSrc('radar','Sadetutka','warn','ladataan…','');
+  }
   renderSrc();
 }
 
@@ -3229,14 +3475,16 @@ function saveSnap(d){
   try{
     const ids = new Set(state.stations.map(s=>s.id)), camIds = new Set(state.cams.map(c=>c.id)), segIds = new Set((state.segs||[]).map(g=>g.id));
     const tm = ['wsData','fmi','fcRes'].map(k=>srcCache[k] && srcCache[k].t).filter(Boolean);
-    const snap = {t: tm.length ? Math.min(...tm) : Date.now(), times:Object.fromEntries(Object.entries(srcCache).map(([k,c])=>[k,c.t])), d:{
+    const snap = {t: tm.length ? Math.min(...tm) : Date.now(), times:Object.fromEntries(Object.entries(srcCache).map(([k,c])=>[k,c.t])),
+      poh: (typeof POH !== 'undefined' && POH && POH.v) ? {...POH, mgt:null} : null, d:{
       fcRes: d.fcRes && {...d.fcRes, forecastSections:(d.fcRes.forecastSections||[]).filter(x=>FC_SECTIONS.includes(x.id))},
       secRes: d.secRes, fmi: d.fmi, models: d.models, works: d.works,
       wsData: d.wsData && {...d.wsData, stations:(d.wsData.stations||[]).filter(x=>ids.has(x.id))},
       camData: d.camData && {...d.camData, stations:(d.camData.stations||[]).filter(x=>camIds.has(x.id))},
       fcFine: d.fcFine && {...d.fcFine, forecastSections:(d.fcFine.forecastSections||[]).filter(x=>segIds.has(x.id))}}};
     let j = JSON.stringify(snap);
-    if(j.length > 2.5e6){ snap.d.works = null; j = JSON.stringify(snap); }
+    if(j.length > 1.8e6){ snap.d.works = null; j = JSON.stringify(snap); }
+    if(j.length > 1.8e6){ snap.d.secRes = null; snap.poh = null; j = JSON.stringify(snap); }
     localStorage.setItem(SNAP_KEY, j);
   }catch(e){ try{ localStorage.removeItem(SNAP_KEY); }catch(_){} }
 }
@@ -3276,16 +3524,45 @@ function applyData(meta, d, errs, snapshot){
   }
   if((curTab === 'liukkaus' || curTab === 'selvitys') && !snapshot) loadObsData();
   if(snapshot) return;
-  loadTm().then(n=>{ if(n) for(const f of [renderSlip, renderActions, renderBrief]){ try{ f(); }catch(e){ console.error(f.name, e); } } try{ srcTm(); renderSrc(); }catch(e){} }).catch(()=>null);
+  if(typeof POH === 'undefined') loadTm().then(n=>{ if(n) for(const f of [renderSlip, renderActions, renderBrief]){ try{ f(); }catch(e){ console.error(f.name, e); } } try{ srcTm(); renderSrc(); }catch(e){} }).catch(()=>null);
   loadKeruu(); loadNight();
-  loadRadar(); loadWarnings(); loadTraffic(); analyzeRadarType();
+  loadRadar(); loadWarnings(); loadTraffic();
+  if(typeof POH === 'undefined') analyzeRadarType();
   if(curTab === 'asemat') ensureMg();
   loadHistory().then(()=>{ renderStations(); updateSources(state.lastCtx); });
 }
-let lastRefresh = 0, snapShownT = 0;
+let lastRefresh = 0, snapShownT = 0, lastOkT = 0, lastErrHtml = '';
+function updateFreshness(){
+  const u = $('#updated'), ob = $('#offline-bar'); if(!u) return;
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  if(!loading && lastOkT){
+    const m = Math.max(0, Math.round((Date.now() - lastOkT)/60e3));
+    const age = m > 0 ? ' ('+ageTxt(m)+' sitten)' : '';
+    u.innerHTML = 'Päivitetty '+fmtT(lastOkT)+age+lastErrHtml;
+    u.classList.toggle('age-warn', m >= 20);
+  } else if(!loading && snapShownT){
+    u.classList.add('age-warn');
+  }
+  if(ob){
+    const refT = lastOkT || snapShownT;
+    const oldM = refT ? Math.round((Date.now() - refT)/60e3) : 0;
+    if(offline){
+      ob.innerHTML = '<span><b>Ei verkkoyhteyttä</b> – näytetään viimeisin haettu tilanne'+(refT ? ' ('+fmtT(refT)+', '+ageTxt(oldM)+' sitten)' : '')+'. Tiedot päivittyvät kun yhteys palaa.</span>';
+      ob.hidden = false;
+    } else if(refT && oldM >= 45 && !loading){
+      ob.innerHTML = '<span><b>Huom:</b> viimeisin onnistunut päivitys oli klo '+fmtT(refT)+' ('+ageTxt(oldM)+' sitten).</span><button type="button" id="ob-retry">Päivitä nyt</button>';
+      ob.hidden = false;
+    } else {
+      ob.hidden = true;
+    }
+  }
+}
+$('#offline-bar').addEventListener('click', e=>{ if(e.target.closest('#ob-retry')) refresh(e); });
+$('#brief-d').addEventListener('toggle', e=>{ if(e.target.open && !state.radarType) analyzeRadarType(); });
 async function refresh(ev){
   if(loading && Date.now() - loadingT < 90e3) return;
   loading = true; loadingT = Date.now(); lastRefresh = Date.now(); $('#refresh').disabled = true;
+  $('#updated').classList.remove('age-warn');
   $('#updated').textContent = snapShownT ? 'Tallennettu tilanne '+fmtT(snapShownT)+' ('+agoTxt(snapShownT)+') · päivitetään…' : 'Päivitetään…';
   const force = !!(ev && ev.type === 'click');
   const errs = [];
@@ -3306,16 +3583,18 @@ async function refresh(ev){
     applyData(meta, d, errs, false); snapShownT = 0;
     saveSnap(d);
     const stale = Object.entries(srcCache).filter(([k,c])=>c.stale).map(([k])=>k);
-    $('#updated').innerHTML = 'Päivitetty '+fmtT(Date.now()) + (errs.length ? ' · <span class="err" title="'+esc(errs.join('; '))+'">'+(errs.length === 1 ? 'Yksi lähde puuttuu' : errs.length+' lähdettä puuttuu')+' – katso lähdepalkki</span>' : '')
+    lastOkT = Date.now();
+    lastErrHtml = (errs.length ? ' · <span class="err" title="'+esc(errs.join('; '))+'">'+(errs.length === 1 ? 'Yksi lähde puuttuu' : errs.length+' lähdettä puuttuu')+' – katso lähdepalkki</span>' : '')
       + (stale.length ? ' · <span class="err">vanhaa tietoa: '+stale.length+' lähdettä</span>' : '');
     Object.values(srcCache).forEach(c=>{ c.stale = false; });
   }catch(e){
     $('#updated').innerHTML = '<span class="err">Päivitys epäonnistui: '+esc(e.message)+'. Tarkista verkkoyhteys ja yritä uudelleen.</span>';
-  }finally{ loading = false; $('#refresh').disabled = false; }
+  }finally{ loading = false; $('#refresh').disabled = false; updateFreshness(); }
 }
 function startFromSnapshot(){
   const snap = loadSnap(), meta = loadMetaCache(); if(!snap || !meta) return false;
   try{
+    if(snap.poh) restorePoh(snap.poh);
     for(const [k, t] of Object.entries(snap.times||{})) if(snap.d[k] != null && SRC_TTL[k] > 0) srcCache[k] = {t, v:snap.d[k]};
     applyData(meta, snap.d, [], true);
     snapShownT = snap.t;
@@ -3326,12 +3605,15 @@ $('#refresh').addEventListener('click', refresh);
 let timer = null;
 const schedule = () => { clearInterval(timer); if($('#auto').checked) timer = setInterval(()=>{ if(!document.hidden) refresh(); }, 5*60*1000); };
 $('#auto').addEventListener('change', schedule);
+setInterval(()=>{ if(!document.hidden) updateFreshness(); }, 30e3);
+window.addEventListener('online', ()=>{ updateFreshness(); refresh(); });
+window.addEventListener('offline', updateFreshness);
 try{ const r = localStorage.getItem(U.key+'-road'); if(r){ $('#roadfilter').innerHTML += '<option value="'+esc(r)+'"></option>'; $('#roadfilter').value = r; } const only = localStorage.getItem(U.key+'-only'); if(only || (only===null && innerWidth < 700)) $('#onlyfirst').checked = true; }catch(e){}
 $('#map-box').style.setProperty('--map-ratio', (MAP_H/MAP_W*100).toFixed(2)+'%');
 if(innerWidth < 700) $('#map-lgd').open = false;
 startFromSnapshot();
 schedule(); refresh();
-document.addEventListener('visibilitychange', () => { if(!document.hidden && Date.now()-lastRefresh > 60e3) refresh(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden){ stopRadar(); return; } updateFreshness(); if(Date.now()-lastRefresh > 60e3) refresh(); });
 })();
 </script>
 </body>
