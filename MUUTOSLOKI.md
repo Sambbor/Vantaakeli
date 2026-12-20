@@ -2,6 +2,33 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 20.12.2026: Aamukysely – lyhyt auraus ei enää estä kyselyä (ak1b)
+Samulin päätös 20.12.2026. Ei sääntömuutosta. Muu aamukysely (ak1) on ennallaan.
+
+**Miksi**
+- ak1:ssä mikä tahansa auraus esti kyselyn. Siksi kysely jäi lähtemättä 3.11. (auraus 8 min) ja 17.12. (auraus 40 min), vaikka molemmat olivat toimenpideöitä.
+
+**Mitä muuttui**
+- Kysely jää pois vain, jos Harjassa oli yöllä klo 18–08 aurausta urakan teillä **yhteensä vähintään 100 minuuttia**.
+- Minuutit lasketaan Harjan noin minuutin mittaisista aurauskirjauksista, kaikki koneet yhteensä.
+- Lyhyt auraus ei siis estä kyselyä. Kysely lähtee silti vain, jos sille on muu syy: varjokomento klo 18 tai 22 oli toimenpide, puhelimeen lähti liukkausviesti tai Harjassa oli suolausta tai hiekoitusta.
+
+**Jälkiajo 3.11.–19.12.**
+- Lumettomina öinä 3.11.–18.12. kysely olisi lähtenyt **27 / 39** yönä. ak1:llä luku oli 25.
+- Uusina mukana 3.11. ja 17.12.
+- Lisäksi lumijakson viimeinen yö 16.12. (auraus 96 min, hiekoitusta) jää juuri rajan alle, joten siitäkin kysyttäisiin.
+- Myös 19.12. näkyy nyt kyselyöksi, koska yön suolaus on tullut aineistoon ak1:n jälkiajon jälkeen. Tämä ei johdu aurausrajasta.
+- Koko jaksolla 3.11.–19.12. kysely olisi lähtenyt 29 / 47 yönä.
+
+**Tarkistus**
+- aamukysely.test: 38 tarkistusta, kaikki ok. Uusina mukana raja 100 min (ei kysytä), 99 min ja 8 min (kysytään) sekä pelkkä lyhyt auraus ilman muuta syytä (ei kysytä).
+- Muut testit ennallaan.
+- Aamuajon kehote ei muutu.
+
+**Palautus**
+- Aseta keruussa `AK_AURAUS_MIN = 1` (collect.mjs), niin mikä tahansa auraus estää kyselyn kuten ak1:ssä.
+- Tai palauta tämä muutos (PR) kokonaan.
+
 ## 20.12.2026: Aamukysely puhelimeen – tarvittiinko yöllä toimenpidettä? (ak1)
 Samulin päätös 20.12.2026. Ei sääntömuutosta: totuus, aamuvertailu, kelisivu, sivun päätös (sivupaatos) ja sääntöversio ennallaan. Koskee vain Vantaata, ei Saloa eikä Herttoniemeä.
 
