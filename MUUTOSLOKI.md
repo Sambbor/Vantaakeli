@@ -2,6 +2,18 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 20.12.2026: Kelisivun rauhoitus, kartan lämpötilatagit ja puhelimen selaus (ks2)
+Samulin päätös 20.12.2026 ("vähemmän on enemmän" -periaate; toteutus Antigravity, tiedote Claudelle `Vantaakeli-laskenta/claude/handoff-2026-12-20-ks2.md`). **Ei sääntö-, taso- eikä keruumuutosta:** säännöt (v26), päätöslaatikon taso, keruu, puhelinviestit, totuus ja aamuvertailu ovat täysin ennallaan.
+
+**Mitä muuttui**
+- **Asemalistan suuntanuoli:** Tienpinnan lämpötilan muutossuunta (`↘ −0,8°/h`, `→`, `↗`) näkyy nyt selkeästi asemakorteissa, taulukon Suunta-sarakkeessa ja Tilanne-sivun kriittisimmissä asemissa (ei uusia minikäyriä).
+- **Tilannekartan lämpötilatagit ja Harja-häivytys:** Asemat näkyvät kartalla selkeinä pyöristettyinä lämpötilatageina (`−1,4°`, `+0,3°`) ilman päällekkäisyyksiä, ja toteutuneet Harja-ajot haalistuvat iän mukaan (alle 2 h kirkas ja vahva, 2–6 h+ asteittain haaleampi).
+- **Tilanne-sivun 3-portainen rytmi:** Päätöslaatikko + yläfaktat erottuvat selkeänä ykköstasona ja aikajana + toimenpiteet kakkostasona; **Varjokomento** ja **Viime yö** ovat oletuksena siististi taiteltuina yhden rivin taustapalkkeina ja aukeavat yhdellä napautuksella.
+- **Puhelimen yhden käden käyttö:** Alareunan välilehtipalkkia on selkeytetty, ja meteogrammissa pikkupillerilista on korvattu mobiilissa täysleveällä `‹` / alasvetovalikko / `›` -selausrivillä (44×44 px napit + aseman valikko kylmimmästä/riskialtteimmasta alkaen).
+
+**Peruutus**
+- Yksi `git revert` `Vantaakeli-laskenta`-säilössä; seuraava 10 min keruuajo palauttaa edellisen sivun automaattisesti.
+
 ## 20.12.2026: Kelisivun visuaalisuus, mobiili, jättimeteogrammi ja nopeutus (ks1)
 Samulin päätös 20.12.2026 (moniagenttityöpajan pohjalta; toteutus Antigravity, tiedote Claudelle `Vantaakeli-laskenta/claude/handoff-2026-12-20-ks1.md`). **Ei sääntömuutosta:** säännöt (v26), liukkausindeksi, päätöskynnykset, puhelinhälytykset ja aamuvertailu ovat täysin ennallaan.
 
