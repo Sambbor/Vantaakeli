@@ -82,6 +82,7 @@ jobs:
         run: node .laskenta/collector/collect.mjs
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_VASTAUS: ${{ secrets.NTFY_VASTAUS }}   # ak1: aamukyselyn vastausaihe (ei tilata puhelimiin); ilman salaisuutta ei kyselyä eikä luettavaa
       - name: Pohdinta sivulle (laskentasivu Chromessa ilman näyttöä)
         continue-on-error: true
         run: |

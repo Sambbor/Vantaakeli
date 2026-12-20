@@ -2,6 +2,91 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 20.12.2026: Aamukysely puhelimeen – tarvittiinko yöllä toimenpidettä? (ak1)
+Samulin päätös 20.12.2026. Ei sääntömuutosta: totuus, aamuvertailu, kelisivu, sivun päätös (sivupaatos) ja sääntöversio ennallaan. Koskee vain Vantaata, ei Saloa eikä Herttoniemeä.
+
+**Miksi**
+- Samuli ei kuittaa jokaista yötä Päivystyskirjassa, joten tieto siitä, tarvittiinko yöllä toimenpidettä, puuttuu monelta yöltä.
+- Yön päivystäjä voi vastata aamulla puhelimessa yhdellä napautuksella.
+
+**Mitä muuttui**
+- **Kysely puhelimeen kerran yössä:**
+  - Kysely lähtee ensimmäisessä keruuajossa, kun aamuvertailu on tehty ja kello on vähintään 08.00.
+  - Jos lähetys epäonnistuu, sitä yritetään uudelleen klo 12 asti.
+- **Kysely lähtee vain, jos yöllä (klo 18–08) jokin näistä toteutui:**
+  - varjokomento klo 18 tai 22 oli toimenpidetasolla;
+  - puhelimeen lähti toimenpide- tai "Asema mittaa liukasta" -viesti;
+  - Harjassa oli suolausta tai hiekoitusta urakan teillä.
+- **Kysely ei lähde, jos Harjassa oli yöllä aurausta** (lumiyö).
+- **Viesti:**
+  - Kysely lähtee samaan aiheeseen kuin muut viestit, matalalla prioriteetilla (2). Se ei kuluta päivän viestikiintiötä.
+  - Otsikko on esimerkiksi "Yö 19.→20.12.: tarvittiinko toimenpide?".
+  - Tekstissä on kolme riviä:
+    - varjokomento klo 18 ja 22 (esim. "Klo 18 ennakkosuolaus (kuura) · klo 22 seuranta");
+    - suolauksen alku Harjasta tai "Ei suolausta";
+    - "Olosuhde toteutui 2/12 asemalla".
+  - Napautus avaa kelisivun Jälkiselvityksen.
+- **Kolme nappia:** Tarvittiin, Paikoin ja Ei tarvittu.
+  - Nappi lähettää vastauksen erilliseen vastausaiheeseen (salaisuus NTFY_VASTAUS), jota ei tilata puhelimiin.
+  - Ilman salaisuutta kyselyä ei lähetetä eikä vastauksia lueta.
+- **Vastausten luku:**
+  - Jokainen keruuajo hakee vastausaiheen viestit viimeiseltä 12 tunnilta.
+  - Hyväksytyt vastaukset tallentuvat aikaleimoineen tiedostoon data/kirja/vastaukset.json. Yön vastaus on viimeisin.
+  - Vain muoto "yö vastaus" hyväksytään, ja yö saa olla enintään 3 vrk vanha. Muut viestit ohitetaan.
+  - Lukuvirhe kirjataan lokiin, eikä se pysäytä keruuta.
+- **Vastauksen kulku:**
+  - Puhelinvastaus tulee aamuvertailun totuuteen tarve-tiedoksi (lähde "puhelin") niinä öinä, joiden kuittauksessa ei ole Samulin tarve-vastausta.
+  - Samulin vastaus voittaa aina.
+  - "Paikoin" on uusi arvo kyllä / ei / en osaa sanoa -arvojen rinnalla. Se ei muuta totuutta. Tammikuun kierros päättää, miten se lasketaan.
+- **Päivystyskirja:**
+  - Yön kortissa on rivi "Päivystäjä (puhelin): tarvittiin / paikoin / ei tarvittu / kysytty, ei vastausta" Samulin arvion rinnalla.
+  - Tulostaulun "Järjestelmä ja Samuli" -kortissa on oma taulukko puhelinvastauksille:
+    - vastatut yöt;
+    - samaa ja eri mieltä järjestelmän kanssa;
+    - paikoin-vastaukset;
+    - kysytyt yöt ilman vastausta;
+    - yöt, joilla Samulin kuittaus ja puhelinvastaus ovat eri mieltä.
+  - Vastaus näkyy viimeistään seuraavan aamun yöpaketissa.
+- **Testikysely:** Actions → "Aamukyselyn testi" → Run workflow.
+  - Testikyselyn otsikko alkaa "TESTI", ja vastaukset menevät vastaukset.json-tiedoston testi-listaan.
+  - Testivastaukset eivät mene totuuteen.
+- **Aamuajon kehote ei muutu.** Yöpaketin rakennus lukee vastaukset itse, joten Coworkille ei tarvitse ilmoittaa.
+
+**Jälkiajo 3.11.–19.12.**
+- Kysely olisi lähtenyt 25 yönä 39 lumettomasta yöstä (3.11.–18.12. ilman lumijaksoa 10.–16.12.).
+- Aurausehto pudotti pois kaksi lumetonta yötä:
+  - 3.11. (auraus 8 min);
+  - 17.12. (auraus 40 min klo 23.18–23.56). Tämä oli lähtöyö, jolta varjokomento antoi toimenpiteen klo 18.
+- Lumijakson 7 yötä jäivät pois, kuten pitikin.
+- Jos lyhyt auraus (esim. alle 100 min) ei estäisi kyselyä, kysely olisi lähtenyt 27 yönä. Raja on Samulin päätettävä.
+
+**Tarkistus**
+- Uusi testi aamukysely.test: 33 tarkistusta.
+  - ehdot ja kellonajat;
+  - lumiyö;
+  - viestin muoto ja napit;
+  - ei kahta kyselyä samasta yöstä;
+  - epäonnistunut lähetys yritetään uudelleen;
+  - vastausten suodatus ja tuplat;
+  - Samulin vastaus voittaa;
+  - totuus ennallaan.
+- Päivystyskirja selaimessa (puhelimen leveys, testivastaukset):
+  - rivit "Päivystäjä (puhelin): paikoin" ja "kysytty, ei vastausta" näkyvät;
+  - tulostaulun puhelintaulukko laskee oikein;
+  - ei virheitä eikä vaakavieritystä.
+- Testit: säännöt 1 512 tapausta ennallaan; totuus, suola, tilanne, tm ja ilmoitus ok.
+
+**Käyttöönotto**
+- Samuli lisää Vantaakeli-säilöön salaisuuden NTFY_VASTAUS (Settings → Secrets and variables → Actions → New repository secret).
+  - Arvo on satunnainen aiheen nimi, jota ei tilata ntfy-sovellukseen.
+- Sen jälkeen Samuli ajaa "Aamukyselyn testi" ja kokeilee napit puhelimella, myös iPhonella.
+  - ntfy:n ohjeet eivät kerro, toimivatko http-napit iPhonen sovelluksessa.
+
+**Palautus**
+- Poista salaisuus NTFY_VASTAUS. Kysely ja vastausten luku loppuvat heti.
+- Vaihtoehtoisesti aseta koodissa `AK_KAYTOSSA = false` (collector/collect.mjs).
+- Jo tallennetut vastaukset jäävät tiedostoon. Niiden tarve-tieto ei vaikuta totuuteen.
+
 ## 19.12.2026: Päätöslaatikko vs. varjokomento – selvitys ja sääntötesti (pl1)
 Ei muutosta. Säännöt, kelisivu, puhelin ja aamuajon kehote ennallaan. Samuli päättää muutoksesta tammikuun kierroksella.
 
