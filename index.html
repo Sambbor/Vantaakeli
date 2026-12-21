@@ -3072,6 +3072,32 @@ function rpInit(){
   rpLoad();
 }
 const monthKeys = (a, b) => { const out = []; for(const t of [a, b]){ const k = new Date(t).toISOString().slice(0,7); if(!out.includes(k)) out.push(k); } return out; };
+const KL_TASK = {salt:'SALTING', plow:'PLOUGHING_AND_SLUSH_REMOVAL', sand:'LINE_SANDING', suola:'SALTING', aura:'PLOUGHING_AND_SLUSH_REMOVAL', hiekka:'LINE_SANDING'};
+const klRoute = (tasks, start, end, lines) => ({tasks, cats:[...new Set(tasks.map(taskCat))], start, end, lines, bb: bboxOf(lines, 0), stationary:false, _u:true});
+async function rpWorks(n, getJ){
+  const now = Date.now(), box = [MAP.w, MAP.s, MAP.e, MAP.n], dayKey = t => new Date(t - 8*36e5).toLocaleDateString('sv-SE', {timeZone:TZ});
+  const fromFile = f => ((f && f.ajot) || []).map(a=>klRoute(a.t && a.t.length ? a.t : [KL_TASK[a.k]], a.s, a.e, a.l));
+  const dt = async () => { const [a, b] = await Promise.all([fetchRoutes(n.from - 6*36e5, n.from, box), fetchRoutes(n.from, Math.min(n.to, now), box)]); return a.concat(b); };
+  if(n.to <= now){
+    const [F, P] = await Promise.all([getJ(U.data+'tyot/'+n.key+'.json'), getJ(U.data+'tyot/'+dayKey(n.from - 1)+'.json')]);
+    if(F && Array.isArray(F.ajot)){ const pre = fromFile(P).filter(r=>{ const e = Date.parse(r.end); return e >= n.from - 6*36e5 && e < n.from; });
+      const tied = {src:'tiedosto', r: fromFile(F).concat(pre), note:'keruun tallentamat työt'};
+      if(!(F.alkaen && Date.parse(F.alkaen) > Date.parse(F.alku))) return tied;
+      let d = null; try{ d = await dt(); }catch(e){}
+      if(d && d.some(x=>!x.stationary && x.cats.some(c=>c==='salt'||c==='plow'||c==='sand'))) return {src:'digitraffic', r: d, note: n.from < now - 36*36e5 ? 'osa toteumista voi puuttua, Digitraffic säilyttää noin 2 vrk' : null};
+      tied.note = 'keruun tallentamat työt klo ' + fmtT(Date.parse(F.alkaen)) + ' alkaen, alkuosa puuttuu';
+      return tied; }
+  }
+  let r = null, err = null; try{ r = await dt(); }catch(e){ err = e.message; }
+  const old = n.from < now - 36*36e5;
+  if(r && r.some(x=>!x.stationary && x.cats.some(c=>c==='salt'||c==='plow'||c==='sand'))) return {src:'digitraffic', r, note: old && n.to <= now ? 'osa toteumista voi puuttua, Digitraffic säilyttää noin 2 vrk' : null};
+  if(n.to <= now){
+    const Y = await getJ(U.data+'kirja/yo-'+n.key+'.json'), runs = ((Y && Y.runs) || []).filter(x=>x.line && x.line.length);
+    if(runs.length) return {src:'yopaketti', r: runs.map(x=>klRoute([KL_TASK[x.kind] || 'SALTING'], x.t1, x.t2, [x.line])), note:'Päivystyskirjan yöpaketista: yö klo 16–08, viivat harvennettu'};
+    if(old) return {gone:true};
+  }
+  return r ? {src:'digitraffic', r} : {err: err || 'ei saatu'};
+}
 async function rpLoad(){
   const n = rpNights().find(x=>x.key === $('#rp-night').value); if(!n) return;
   const tok = ++rp.tok; rpStop();
@@ -3084,7 +3110,7 @@ async function rpLoad(){
   const [obsParts, labParts, routes, kom, K] = await Promise.all([
     Promise.all(months.map(m=>rpCsv(U.data+'obs-'+m+'.csv'))),
     Promise.all(months.map(m=>rpCsv(KUVAT+'data/labels-'+m+'.csv'))),
-    loadTaskNames().then(()=>Promise.all([fetchRoutes(n.from - 6*36e5, n.from, [MAP.w, MAP.s, MAP.e, MAP.n]), fetchRoutes(n.from, Math.min(n.to, Date.now()), [MAP.w, MAP.s, MAP.e, MAP.n])])).then(([a, b])=>a.concat(b)).catch(e=>({err:e.message})),
+    loadTaskNames().then(()=>rpWorks(n, getJ)),
     getJ(U.data+'komennot/'+n.key+'.json'), getJ(U.data+'komento.json')
   ]);
   if(tok !== rp.tok) return;
@@ -3098,10 +3124,13 @@ async function rpLoad(){
   rp.kom = kom && kom.slots ? kom : K && K.night === n.key && K.slots ? {night: K.night, slots: K.slots, eval: K.eval && K.eval.night === n.key ? K.eval : null} : null;
   rp.sent = (K && K.notify && K.notify.sent) || [];
   rp.labels = labParts.flat().map(r=>({...r, it:Date.parse(r.img_t || r.t)})).filter(r=>r.it >= n.from - 2*36e5 && r.it <= n.to + 2*36e5 && r.file);
-  if(Array.isArray(routes)) rp.routes = routes.filter(r=>!r.stationary && r.cats.some(c=>c==='salt'||c==='plow'||c==='sand')); else rp.routesErr = (routes && routes.err) || 'ei saatu';
+  rp.wSrc = routes && routes.src || null; rp.wNote = routes && routes.note || null;
+  if(routes && routes.gone) rp.routesErr = 'gone';
+  else if(routes && Array.isArray(routes.r)) rp.routes = routes.r.filter(r=>!r.stationary && r.cats.some(c=>c==='salt'||c==='plow'||c==='sand')); else rp.routesErr = (routes && routes.err) || 'ei saatu';
   const nObs = Object.keys(obs).filter(k=>obs[k].some(o=>o.t >= n.from)).length;
   $('#rp-status').innerHTML = !nObs ? '<span class="err">Tälle vuorokaudelle ei löytynyt keruun mittauksia.</span>'
-    : nObs+' asemaa · '+(rp.routes ? rpWorkTxt() : 'toteumia ei saatu ('+esc(rp.routesErr)+')')+' · '+rp.labels.length+' kamerakuvaa kuvapankista'
+    : nObs+' asemaa · '+(rp.routes ? rpWorkTxt() : rp.routesErr === 'gone' ? '<span class="err">toteumia ei enää saatavilla (Digitraffic säilyttää noin 2 vrk)</span>' : 'toteumia ei saatu ('+esc(rp.routesErr)+')')
+      + (rp.wNote ? ' <small class="muted">('+esc(rp.wNote)+')</small>' : '')+' · '+rp.labels.length+' kamerakuvaa kuvapankista'
       + (n.to > Date.now() ? ' · vuorokausi on kesken' : '');
   for(let k = 0; k < 120 && !state.stations.length; k++) await new Promise(r=>setTimeout(r, 500));
   if(tok !== rp.tok) return;
