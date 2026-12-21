@@ -908,7 +908,12 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
 </div>
 
 <script>
-const hourHel = t => Number(new Date(t).toLocaleString('fi-FI', {hour:'2-digit', hour12:false, timeZone:'Europe/Helsinki'})) % 24;
+const HEL_FMT = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Helsinki', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', hourCycle:'h23'});
+const HEL_MEMO = new Map();
+function helOsat(t){ const k = Math.floor(new Date(t).getTime() / 36e5); let v = HEL_MEMO.get(k);
+  if(!v){ if(isNaN(k)) return ['Invalid Date', NaN]; const s = HEL_FMT.format(k * 36e5); v = [s.slice(0, 10), Number(s.slice(11, 13))]; HEL_MEMO.set(k, v); }
+  return v; }
+const hourHel = t => helOsat(t)[1];
 const isNight = t => { const h = hourHel(t); return h >= 18 || h < 8; };
 const WARN_RANK = {0:0, 4:1, 1:2, 3:3, 2:4};
 const TILA_TO_KELI = {1:1, 2:3, 3:3, 10:3, 11:7};
