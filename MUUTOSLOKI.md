@@ -2,6 +2,70 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 21.12.2026: Yön kelauksen työt talteen (kl1)
+Samulin pyyntö 21.12.2026. **Ei sääntömuutosta:** säännöt (v26), tasot, puhelinviestit, totuus ja aamuvertailu ovat ennallaan.
+
+**Miksi**
+- Digitraffic säilyttää suolaus-, auraus- ja hiekoitusajot enää noin vuorokauden. 21.12. mitattuna 26 tuntia vanhoja ajoja vielä löytyi, 30 tuntia vanhoja ei enää.
+- Siksi kelaus näytti vanhoille öille "0 ajoa", vaikka ajoja oli. Esimerkiksi lumiyö 17.12. näytti tyhjältä.
+
+**Mitä muuttui**
+- **Keruu tallentaa urakan omat ajot** jokaisella täydellä ajolla tiedostoon `data/tyot/VVVV-KK-PP.json`. Mukana ovat suolaus, auraus ja hiekoitus viivoineen.
+  - Vuorokausi on klo 8–8 Suomen aikaa.
+  - Rajaus on sama kuin Päivystyskirjan yöpaketissa (`kirja/verkko.json`), joten kelaus ja Päivystyskirja näyttävät samat ajot.
+  - Sama kirjaus ei tallennu kahdesti, koska tunniste estää tuplat.
+  - Viivat harvennetaan noin 20 metrin tarkkuuteen ja koordinaatit pyöristetään viiteen desimaaliin.
+  - Jos tallennus epäonnistuu, keruu jatkaa normaalisti.
+- **Kelaus lukee valmiin vuorokauden ajot tiedostosta.** Digitrafficista haetaan enää kesken olevalle vuorokaudelle ja silloin, kun tiedostoa ei ole.
+  - Ensimmäinen tallennuspäivä on vajaa. Silloin kelaus kokeilee ensin Digitrafficia. Jos sieltä ei enää löydy mitään, kelaus käyttää tiedostoa ja kertoo, mistä kellonajasta alkaen ajot ovat mukana.
+- **Kun ajoja ei enää saa mistään,** tilarivillä lukee "toteumia ei enää saatavilla (Digitraffic säilyttää noin 2 vrk)" eikä "0 ajoa". Raja on puolitoista vuorokautta.
+- **Ennen tallennusta olleet yöt:** jos Päivystyskirjan yöpaketissa on ajoviivat, kelaus näyttää ne. Tällaisia öitä ovat 3.11., 29.11., 30.11., 12.12. ja 17.12. Yöpaketin ajot kattavat klo 16–08, ja niiden viivat on harvennettu.
+- **Päivystyskirjan yöpaketin uudelleenajo ei enää hae vanhan yön ajoja Digitrafficista.** Tämä koskee käsin ajoa, kun yön päättymisestä on yli 12 tuntia.
+  - Ajot otetaan ensin keruun tallentamasta tiedostosta. Jos sitä ei ole, käytetään aiemman paketin ajoja. Paketin huomautus kertoo, kumpaa käytettiin.
+  - Aiemmin uudelleenajo olisi saanut Digitrafficista tyhjän vastauksen ja pyyhkinyt yön ajot sekä Vantaan rivin koko Suomen koosteesta.
+  - Aamun ajastettu paketti toimii kuten ennenkin, koska se tehdään heti yön päätyttyä.
+- **Tiesää-arkisto, Heinolan talvihoitoreitit:** viikoittainen 60 vuorokauden haku ei enää korvaa aiempia reittejä, jos Digitraffic antaa alle puolet jaksosta. Testissä haku palautti vain 1,1 vuorokautta. Seuraava ajo olisi ollut maanantaina 21.12. ja olisi korvannut reitit lähes tyhjällä aineistolla.
+
+**Ehtivätkö tulokset muuttua?**
+- Eivät. Käytiin läpi kaikki myöhemmin tehdyt yöpaketit:
+  - 3.–4.11. tehtiin uudelleen 6.11.
+  - 10.–12.12. tehtiin uudelleen 14.12.
+  - 12.–26.11. käsiteltiin 28.11.
+- Yhdessäkään ajot eivät vähentyneet. Digitraffic säilytti ajot silloin vielä yli 3 vuorokautta, ja 14.12. uudelleenajo jopa lisäsi ajoja: 10.12. 3 → 7, 11.12. 2 → 4 ja 12.12. 0 → 38.
+- Muut jälkiajot eivät hae ajoja Digitrafficista:
+  - ak1b:n jälkiajo lukee `data/komennot`- ja `data/nights`-tiedostoja.
+  - Aamuvertailu käyttää keruun omaa 24 tunnin hakua heti yön jälkeen.
+  - Keruun jälkitäydennykset eivät hae ajoja uudelleen.
+  - Retro ja koko Suomen kooste käyttävät Tiesää-arkiston omaa toteumakeruuta, joka hakee aina vain viimeisimmän vuorokauden.
+- Heinolan ja koko Suomen karttasivut hakevat vain viime tunteja, joten niitä tämä ei koske.
+
+**Tiedoston koko**
+- Harvennettuna yksi ajokirjaus vie noin 180 tavua. Arvio perustuu 2 498 todelliseen kirjaukseen, joissa oli keskimäärin 3,6 pistettä.
+- Lumiyö 17.12. olisi ollut noin 20 kilotavua: yöpaketissa oli 105 omaa kirjausta. Yläraja on noin 400 kilotavua, jos kaikki keruun laskemat noin 2 200 kirjausta olisivat omia.
+- Hiljainen vuorokausi vie alle kilotavun.
+
+**Tarkistus**
+- Uusi testi `testit/tyot.test.mjs`: 22 tarkistusta ok.
+  - Mukana ovat rajaus, ketjut ja naapurin kone, harvennus, vuorokausiraja, tuplat, tyhjä vuorokausi ja vajaa ensimmäinen päivä.
+  - Rajaus antoi 152 kirjauksen koeaineistolla täsmälleen samat ajot kuin yöpaketin oma koodi (92/92).
+- Muut testit: säännöt v26 (kaikki 1 512 tapausta ennallaan), tilanne, ilmoitus, totuus ja aamukysely ok. Kaikki 34 näkymää ok.
+- Selaintesti kattoi seuraavat tapaukset, eikä sivulla ollut virheitä:
+  - kelaus tiedostosta;
+  - tyhjä vuorokausi;
+  - vajaa ensimmäinen päivä, sekä Digitrafficin kanssa että ilman;
+  - yöpaketin viivat 29.11.;
+  - 10.12. "ei enää saatavilla";
+  - kesken oleva vuorokausi.
+- Lumiyö 17.12. tehtiin uudelleen kahdesti:
+  - aiemmasta paketista: 105 ajoa ja samat 440 solua, Vantaan rivi ennallaan;
+  - tallennetusta tiedostosta: 105 ajoa, 437/440 solua, Vantaan rivi ennallaan.
+- Keruu ajettiin kokeeksi datakopiolle: paluuarvo 0, ja vuorokausitiedostot syntyivät.
+
+**Palautus**
+- Tallennus pois: `KL_KAYTOSSA = false` tiedostossa `Vantaakeli-laskenta/collector/collect.mjs`. Kelaus käyttää silloin olemassa olevia tiedostoja ja muuten Digitrafficia kuten ennen.
+- Kokonaan pois: `git revert` Vantaakeli-laskennan kl1-yhdistämisestä ja tämän säilön kl1-yhdistämisestä. Revert poistaa myös `kirja`-kansion keruun `sparse-checkout`-listasta. `data/tyot`-kansion voi jättää tai poistaa.
+- Heinolan reittien suojaus: `git revert` Tiesää-arkiston kl1-muutoksesta (reitit.py).
+
 ## 21.12.2026: Ennusteet luvuin piiloon ja tiivis 7-sarakkeinen asemataulukko (ks3)
 Samulin päätös 21.12.2026 ("vähemmän on enemmän" -periaate; toteutus Antigravity, tiedote Claudelle `Vantaakeli-laskenta/claude/handoff-2026-12-21-ks3.md`). **Ei sääntö-, taso- eikä keruumuutosta:** säännöt (v26), päätöslaatikon taso, keruu, puhelinviestit, totuus ja aamuvertailu ovat täysin ennallaan.
 
