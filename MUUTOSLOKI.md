@@ -2,6 +2,29 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 21.12.2026: Ulkoasun ja karttojen siivous (ks4)
+Samulin hyväksymät visuaaliset parannukset 21.12.2026 (Antigravity). **Ei sääntömuutosta:** liukkaussäännöt (v26), päätöslaatikon tasot, keruu, puhelinviestit, totuus, aamuvertailu ja Päivystyskirja ovat täysin ennallaan.
+
+**Mitä muuttui**
+- **Tiiviimpi yläpalkki:** yläotsikon turha alaseliteteksti poistettiin, ja kun kaikki tietolähteet ovat kunnossa, lähdepalkki tiivistyy yhdeksi pieneksi merkiksi yläpalkkiin (`12/12 lähteet ok`, puhelimessa `12/12`). Napauttamalla merkkiä koko lähdelista aukeaa edelleen, ja vian tai varoituksen sattuessa lähdepalkki tulee heti näkyviin normaalisti. Puhelimessa yläpalkki mahtuu nyt aina kahdelle riville.
+- **Selkeämpi Tilanne-välilehti:**
+  - `Kelikatsaus`-tekstilaatikko poistettiin.
+  - Päällekkäinen `Toimenpidetarve · Seuraavat 10 h` -otsikko piilotetaan silloin, kun päätöslaatikko näkyy yläreunassa.
+  - `Kriittisimmät asemat nyt` -laatikot asettuvat tietokoneella tasaiseen 3×2-ruudukkoon ilman yksittäistä orpokorttia toisella rivillä.
+- **Tiesääasemat-välilehden pienet korjaukset:**
+  - Asemien valinta ja meteogrammi pidettiin ennallaan.
+  - Korttinäkymää koskeva ohjeteksti (`Reunaväri ja luku = …`) piiloutuu, kun `Taulukko`-näkymä on valittuna.
+  - Asemakorttien minikäyrien yläreunaan lisättiin tilaa, jotta `+12 h` -merkintä ei mene nousevan ennustekäyrän päälle.
+- **Kelikamerat puhelimessa:** kaikki kamerakuvakulmat näkyvät edelleen kerralla, mutta suodatinpalkki tiivistyi puhelimessa kahdelle riville (`Tie` ja `Järjestys` rinnakkain).
+- **Tilannekartta, Jälkiselvitys ja Liukkausennuste:**
+  - Tilannekartan enimmäiskorkeus tietokoneella sovitettiin paremmin ruudulle, jotta kartta, zoom-painikkeet ja seliterivi mahtuvat kerralla näkyviin.
+  - Jälkiselvityksen kartan päällekkäiset asemaympyrät korvattiin pyöristetyillä lämpötilatageilla, jotka väistävät toisiaan ja paikannimiä (sama tyyli kuin Tilannekartassa).
+  - Liukkausennusteen kalibrointiselite siirrettiin osion `?`-painikkeen taakse muiden selitteiden joukkoon.
+
+**Tarkistus ja palautus**
+- Kaikki yksikkötestit, julkaisutarkistus ja 34 näkymän selaintesti (Vantaa, Salo, Herttoniemi × tietokone ja puhelin) menivät läpi ilman virheitä.
+- Muutos on toteutettu yhdellä commitilla `Vantaakeli-laskenta`-säilössä ja voidaan perua kokonaan yhdellä `git revert`-komennolla.
+
 ## 21.12.2026: Yön kelauksen työt talteen (kl1)
 Samulin pyyntö 21.12.2026. **Ei sääntömuutosta:** säännöt (v26), tasot, puhelinviestit, totuus ja aamuvertailu ovat ennallaan.
 
