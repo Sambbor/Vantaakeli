@@ -2,6 +2,25 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 21.12.2026: Tilannekartan peruskorjaus, laaja sadealue ja talvitutka (ks5)
+Samulin pyyntö ja hyväksyntä 21.12.2026 (Antigravity). **Ei sääntömuutosta:** liukkaussäännöt (v26), päätöslaatikon tasot, keruu, puhelinviestit, totuus, aamuvertailu, Päivystyskirja ja Jälkiselvityksen kartta ovat täysin ennallaan.
+
+**Miksi**
+- Tietokoneella Tilannekartta leikkasi lähes puolet urakan korkeudesta pois (esim. Kerava ylhäältä ja eteläosat alhaalta), eikä karttaa voinut raahata tai zoomata rullalla oletusnäkymässä.
+- Vanha tutka näkyi vain kapealla urakka-alueella ilman taustakarttaa ja käytti kesäkynnystä, jolloin lähestyvät talvisaderintamat näkyivät liian myöhään ja heikko pakkaslumi katosi.
+
+**Mitä muuttui**
+- **Koko urakka aina näkyviin ja toimiva ohjaus koneella:** kartta sovittaa nyt koko urakka-alueen kaikkine asemineen kerralla ruutuun (Vantaa, Salo ja Herttoniemi). Hiiriraahaus toimii heti, rullazoom toimii karttaa klikattua tai `Ctrl+rulla`-yhdistelmällä (Esc vapauttaa vierityksen), `↺` palauttaa koko näkymän ja `⤢` avaa aidon koko ruudun tilan.
+- **Yksi painallus `Urakka | Sadealue`:** oletuksena aukeaa `Urakka`, ja `Sadealue` avaa laajan Etelä-Suomen sadenäkymän (~450×280 km: Turku–Tampere–Lahti–Kotka–Tallinna, Salolla Ahvenanmaalle saakka), josta lähestyvät saderintamat näkyvät 2–4 tuntia etukäteen. Urakka erottuu korostuskehyksellä ja klikattavalla koontimerkillä (`Vantaa −2,3°`).
+- **Upotettu kevyt taustakartta:** Etelä-Suomen, Ahvenanmaan ja Viron rannikko, päätiet ja ympäröivät kaupungit piirtyvät suoraan sivulta ilman ulkoisia karttapalveluita tai API-avaimia ja toimivat myös tummassa tilassa. Herttoniemen tarkka Helsingin taustakartta säilyy `Urakka`-tilassa.
+- **FMI:n talvitutka (`−20 dBZ`) ja `2 h` animaatio:** tutka käyttää talvista herkkää yhdistelmätasoa, joka näyttää myös kevyen kuivan pakkaslumen (Salolla sadetyypissä Korppoon tutka). Animaatio kattaa nyt 2 tuntia (10 min välein, edelleen vain 13 kuvaa).
+- **Siistimpi 1+1-rivinen ohjauspalkki:** turha yksivalintainen `Tiet`-valikko poistettiin, `▶ Toista 2 h` -soitin siirrettiin kiinteäksi riviksi kartan alle ja `Selite` on oletuksena kiinni.
+- **Aseman esikatselukortti kartalla:** aseman klikkaus näyttää pienen tiivistelmäkortin (tie, ilma, kastepiste, keli, kitka, 12 h indeksi + `Avaa meteogrammi →` ja lähikamera) heittämättä käyttäjää vahingossa pois kartalta.
+
+**Tarkistus ja palautus**
+- Kaikki yksikkötestit, julkaisutarkistus ja 34 näkymän selaintesti (Vantaa, Salo, Herttoniemi × tietokone ja puhelin) menivät läpi ilman virheitä.
+- Muutos yhdistetään yhtenä commitina `Vantaakeli-laskenta`-säilöön ja voidaan perua kokonaan yhdellä `git revert`-komennolla.
+
 ## 21.12.2026: Ulkoasun ja karttojen siivous (ks4)
 Samulin hyväksymät visuaaliset parannukset 21.12.2026 (Antigravity). **Ei sääntömuutosta:** liukkaussäännöt (v26), päätöslaatikon tasot, keruu, puhelinviestit, totuus, aamuvertailu ja Päivystyskirja ovat täysin ennallaan.
 
