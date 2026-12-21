@@ -936,7 +936,7 @@ const URAKAT = {
     saltForm:'https://github.com/Sambbor/Vantaakeli/actions/workflows/suola.yml', data:'data/', key:'vantaa-keli', tm:true, sivupaatos:true},
   salo: {id:'salo', name:'Salo', gen:'Salon', ade:'Salossa', code:333,
     bbox:{xMin:22.75, yMin:60.05, xMax:23.85, yMax:60.62}, fcBbox:'xMin=22.8&yMin=60.08&xMax=23.82&yMax=60.6',
-    fcSections:['00001_022_000_0'], fineRoads:[1,52,110,183,186,224],
+    fcSections:['00001_022_000_0'], fineRoads:[1,52,110,183,186,224], stSegNear:true,
     fmi:'60.385,23.125', fmiLbl:'60,39 N 23,13 E', obs:{fmisid:100955, name:'Salo Kärkkä', gen:'Salo Kärkän'},
     map:{w:22.80, e:23.82, s:60.08, n:60.60}, radarMap:{w:18.8, e:26.8, s:59.1, n:61.7}, hclass:'Radar:radar_fikor_ppi_hclass', center:[23.13, 60.385],
     places:[['Salo',23.128,60.385],['Perniö',23.136,60.204],['Halikko',23.07,60.407],['Muurla',23.287,60.36],['Kisko',23.48,60.236],['Suomusjärvi',23.64,60.36],['Kiikala',23.53,60.46]],
@@ -979,7 +979,7 @@ if(U.id !== 'vantaa'){
 }
 const HDR = {headers:{'Digitraffic-User':'Vantaa-urakka-keliennuste'}};
 const TZ = 'Europe/Helsinki';
-const META_KEY = U.key+'-meta-v5';
+const META_KEY = U.key+'-meta-v6';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1029,8 +1029,13 @@ async function loadMeta(){
   try{
     const roads = new Set(U.fineRoads || FC_SECTIONS.map(id=>Number(id.slice(0,5))));
     const d = await getJSON(DT+'/api/weather/v1/forecast-sections?'+FC_BBOX);
-    fine = (d.features||[]).filter(f=>f.geometry && roads.has(f.properties.roadNumber)).map(f=>({id:f.id, road:f.properties.roadNumber, desc:f.properties.description, len:f.properties.length,
-      lines:(f.geometry.type==='MultiLineString'?f.geometry.coordinates:[f.geometry.coordinates]).map(l=>l.map(c=>[Math.round(c[0]*1e5)/1e5, Math.round(c[1]*1e5)/1e5]))}));
+    const toFine = f => ({id:f.id, road:f.properties.roadNumber, desc:f.properties.description, len:f.properties.length,
+      lines:(f.geometry.type==='MultiLineString'?f.geometry.coordinates:[f.geometry.coordinates]).map(l=>l.map(c=>[Math.round(c[0]*1e5)/1e5, Math.round(c[1]*1e5)/1e5]))});
+    fine = (d.features||[]).filter(f=>f.geometry && roads.has(f.properties.roadNumber)).map(toFine);
+    if(U.stSegNear){ const all = (d.features||[]).filter(f=>f.geometry).map(toFine);
+      for(const st of stations){ if(st.lon == null) continue; let b = null, bd = 3000.01;
+        for(const f of all){ const x = distToLines([st.lon, st.lat], f.lines); if(x < bd){ bd = x; b = f; } }
+        if(!b) continue; const o = fine.find(f=>f.id === b.id); if(o) o.stNear = true; else fine.push({...b, stNear:true}); } }
   }catch(e){ fine = []; }
   if(U.stSegs) fine = [...new Set(stations.filter(st=>st.lon != null).map(st=>{ let b = null, bd = 3000.01;
     for(const f of fine){ const d = distToLines([st.lon, st.lat], f.lines); if(d < bd){ bd = d; b = f; } } return b; }).filter(Boolean))];
@@ -1160,9 +1165,10 @@ function renderStations(){
     + '</p>';
   try{ renderMgPills(); }catch(e){}
 }
+const extV = c => !!(c && c.ext) && (!c.tm || !!c.yo);
 function stSpark(pts, rows){
   const W = 300, H = 78, RB = 7, top = 13, now = Date.now(), t0 = now - 24*36e5, t1 = now + 12*36e5;
-  const fc = (rows||[]).filter(c=>c.x && c.x.tr != null && !c.ext).map(c=>[new Date(c.t).getTime(), c.x.tr, c.x.td, c.idx]);
+  const fc = (rows||[]).filter(c=>c.x && c.x.tr != null && !extV(c)).map(c=>[new Date(c.t).getTime(), c.x.tr, c.x.td, c.idx]);
   const ps = (pts||[]).filter(p=>p[0] >= t0);
   const vals = ps.flatMap(p=>[p[1], p[2]]).concat(fc.flatMap(p=>[p[1], p[2]])).filter(v=>v!=null && isFinite(v));
   if(!vals.length) return '<span class="muted" style="font-size:12px">Käyrä tulee näkyviin, kun mittaushistoria on ladattu.</span>';
@@ -1397,7 +1403,7 @@ function renderMg(){
         return '<div class="mg-cam"><span>Kamera'+(nc.d > 150 ? ' '+(nc.d/1000).toFixed(1).replace('.',',')+' km' : '')+'</span>'
           + '<button type="button" data-cam="'+esc(nc.c.id)+'" data-preset="'+esc(nc.p.id)+'" title="'+esc(nc.c.name+' – '+(nc.p.name||'')+(mt?' · '+fmtT(mt):''))+' – suurenna" aria-label="Kamerakuva: '+esc(nc.c.name)+'">'
           + '<img loading="lazy" alt="" src="'+esc(nc.p.url+'?thumbnail=true&t='+encodeURIComponent(mt||Date.now()))+'"></button></div>'; })();
-  $('#mg-info').textContent = (st.measured ? 'mitattu '+fmtT(st.measured) : '') + (seg ? ' · tieennuste: '+segLabel(seg)+(segD>150?' ('+(segD/1000).toFixed(1).replace('.',',')+' km)':'') : ' · ei tieennustetta lähellä') + (c.err.length ? ' · puuttuu: '+c.err.join(', ') : '');
+  $('#mg-info').textContent = (st.measured ? 'mitattu '+fmtT(st.measured) : '') + (seg ? ' · tieennuste: '+segLabel(seg)+(segD>150?' ('+(segD/1000).toFixed(1).replace('.',',')+' km)':'') : (()=>{ try{ const sl = stationSlipSeries(st); return sl && sl.rows.some(c=>c.tm && !c.yo) ? ' · tieennuste: oma tienpintamalli (Digitrafficin ennustekohtaa ei käytetä)' : ''; }catch(e){ return ''; } })() || ' · ei tieennustetta lähellä') + (c.err.length ? ' · puuttuu: '+c.err.join(', ') : '');
   const ro = $('#mg-readout');
   const roDef = '<span><b>Nyt:</b> Tie '+n1(rNow)+' °C · Ilma '+n1(cur('ILMA'))+' °C · Kastep. '+n1(dewNow)+' °C'+(svd(st,'KELI_1')?' · '+esc(svd(st,'KELI_1')):'')+'</span><span class="muted">Osoita, napauta tai pidä ja liu\'uta tuntiarvoille</span>';
   if(ro){ ro.classList.remove('scrubbing'); ro.innerHTML = roDef; }
@@ -1716,7 +1722,7 @@ function renderSlip(){
   for(const r of list){
     h += '<button type="button" class="nm" data-mg="'+esc(r.st.id)+'" title="'+esc(r.st.name)+' – avaa meteogrammi'+(r.seg?' · tieennuste: '+esc(segLabel(r.seg)):'')+'">'+esc(r.st.name.split(',').pop().trim())+' <small>'+(r.st.road||'')+'</small></button>';
     r.rows.forEach((c,i)=>{ const ag = agreeAt(r, i), unsure = ag.n >= 2 && (c.idx||0) >= 50 && ag.k*2 <= ag.n, mrisk = ag.n >= 2 && (c.idx||0) < 50 && ag.k*2 > ag.n;
-      h += '<button type="button" class="sc '+slipCls(c.idx)+(c.ext?' ext':'')+(unsure?' unsure':'')+(mrisk?' mrisk':'')+(i === dayIdx ? ' day-sep' : '')+(i === winEnd ? ' win-end' : '')+'" data-st="'+r.st.id+'" data-i="'+i+'" title="'+(ag.n >= 2 ? 'Mallit '+ag.k+'/'+ag.n+' ≥ 50' : '')+'" aria-label="'+esc(r.st.name)+' klo '+hourOf(c.t)+': '+(c.idx??'ei tietoa')+(ag.n >= 2 ? ', mallit '+ag.k+'/'+ag.n : '')+'">'+(c.idx!=null && c.idx>=20 ? '<span>'+c.idx+'</span>' : '')+'</button>'; });
+      h += '<button type="button" class="sc '+slipCls(c.idx)+(extV(c)?' ext':'')+(unsure?' unsure':'')+(mrisk?' mrisk':'')+(i === dayIdx ? ' day-sep' : '')+(i === winEnd ? ' win-end' : '')+'" data-st="'+r.st.id+'" data-i="'+i+'" title="'+(ag.n >= 2 ? 'Mallit '+ag.k+'/'+ag.n+' ≥ 50' : '')+'" aria-label="'+esc(r.st.name)+' klo '+hourOf(c.t)+': '+(c.idx??'ei tietoa')+(ag.n >= 2 ? ', mallit '+ag.k+'/'+ag.n : '')+'">'+(c.idx!=null && c.idx>=20 ? '<span>'+c.idx+'</span>' : '')+'</button>'; });
     if(slip.sel && String(slip.sel.st) === String(r.st.id)){ const c = r.rows[slip.sel.i]; if(c){ const ag = agreeAt(r, slip.sel.i);
       const ml = (r.models||[]).map(m=>{ const x = m.rows[slip.sel.i]; return x && x.idx != null ? MODEL_SHORT[m.id]+' '+x.idx+(x.idx >= 50 && x.why ? ' ('+esc(x.why)+')' : '') : null; }).filter(Boolean);
       h += '<div class="slip-why">'+slipWhy(r.st, c)+(ml.length >= 2 ? '<br><b>Mallit '+ag.k+'/'+ag.n+' ≥ 50:</b> '+ml.join(' · ') : '')+'<br><button type="button" class="mg-open" data-st="'+esc(r.st.id)+'">Aseman kaikki ennusteet luvuin →</button></div>'; } }
@@ -3169,12 +3175,15 @@ function assignFine(){
   if(U.stSegs){ state.segs = (state.fine||[]).map(fz=>({...fz, secId:null, place:segPlace(fz.lines), bridge:/^Bridges? on/i.test(fz.desc||'')})); return out; }
   const simple = (state.secGeo||[]).filter(f=>FC_SECTIONS.includes(f.id)).map(f=>({id:f.id, road:Number(f.id.slice(0,5)), lines:geoLines(f.geometry)}));
   for(const fz of (state.fine||[])){
-    const cands = simple.filter(s=>s.road===fz.road); if(!cands.length) continue;
+    const cands = simple.filter(s=>s.road===fz.road);
+    if(fz.stNear && !cands.length){ segs.push({...fz, secId:null, place:segPlace(fz.lines), bridge:/^Bridges? on/i.test(fz.desc||'')}); continue; }
+    if(!cands.length) continue;
     const pts = fz.lines.flat(); const step = Math.max(1, Math.floor(pts.length/12));
     const sample = pts.filter((_,i)=>i%step===0);
     let best = null, bd = Infinity;
     for(const s of cands){ const d = sample.reduce((a,p)=>a+distToLines(p, s.lines),0)/sample.length; if(d<bd){ bd = d; best = s; } }
     if(best && bd <= 2500){ (out[best.id] = out[best.id] || []).push(...fz.lines); segs.push({...fz, secId:best.id, place:segPlace(fz.lines), bridge:/^Bridges? on/i.test(fz.desc||'')}); }
+    else if(fz.stNear) segs.push({...fz, secId:null, place:segPlace(fz.lines), bridge:/^Bridges? on/i.test(fz.desc||'')});
   }
   state.segs = segs;
   return out;
@@ -3460,13 +3469,13 @@ async function rpWorks(n, getJ){
       const tied = {src:'tiedosto', r: fromFile(F).concat(pre), note:'keruun tallentamat työt'};
       if(!(F.alkaen && Date.parse(F.alkaen) > Date.parse(F.alku))) return tied;
       let d = null; try{ d = await dt(); }catch(e){}
-      if(d && d.some(x=>!x.stationary && x.cats.some(c=>c==='salt'||c==='plow'||c==='sand'))) return {src:'digitraffic', r: d, note: n.from < now - 36*36e5 ? 'osa toteumista voi puuttua, Digitraffic säilyttää noin 2 vrk' : null};
+      if(d && d.some(x=>!x.stationary && x.cats.some(c=>c==='salt'||c==='plow'||c==='sand'))) return {src:'digitraffic', r: d, note: n.from < now - 36*36e5 ? 'osa toteumista voi puuttua, Digitraffic säilyttää noin 1 vrk' : null};
       tied.note = 'keruun tallentamat työt klo ' + fmtT(Date.parse(F.alkaen)) + ' alkaen, alkuosa puuttuu';
       return tied; }
   }
   let r = null, err = null; try{ r = await dt(); }catch(e){ err = e.message; }
   const old = n.from < now - 36*36e5;
-  if(r && r.some(x=>!x.stationary && x.cats.some(c=>c==='salt'||c==='plow'||c==='sand'))) return {src:'digitraffic', r, note: old && n.to <= now ? 'osa toteumista voi puuttua, Digitraffic säilyttää noin 2 vrk' : null};
+  if(r && r.some(x=>!x.stationary && x.cats.some(c=>c==='salt'||c==='plow'||c==='sand'))) return {src:'digitraffic', r, note: old && n.to <= now ? 'osa toteumista voi puuttua, Digitraffic säilyttää noin 1 vrk' : null};
   if(n.to <= now){
     const Y = await getJ(U.data+'kirja/yo-'+n.key+'.json'), runs = ((Y && Y.runs) || []).filter(x=>x.line && x.line.length);
     if(runs.length) return {src:'yopaketti', r: runs.map(x=>klRoute([KL_TASK[x.kind] || 'SALTING'], x.t1, x.t2, [x.line])), note:'Päivystyskirjan yöpaketista: yö klo 16–08, viivat harvennettu'};
@@ -3505,7 +3514,7 @@ async function rpLoad(){
   else if(routes && Array.isArray(routes.r)) rp.routes = routes.r.filter(r=>!r.stationary && r.cats.some(c=>c==='salt'||c==='plow'||c==='sand')); else rp.routesErr = (routes && routes.err) || 'ei saatu';
   const nObs = Object.keys(obs).filter(k=>obs[k].some(o=>o.t >= n.from)).length;
   $('#rp-status').innerHTML = !nObs ? '<span class="err">Tälle vuorokaudelle ei löytynyt keruun mittauksia.</span>'
-    : nObs+' asemaa · '+(rp.routes ? rpWorkTxt() : rp.routesErr === 'gone' ? '<span class="err">toteumia ei enää saatavilla (Digitraffic säilyttää noin 2 vrk)</span>' : 'toteumia ei saatu ('+esc(rp.routesErr)+')')
+    : nObs+' asemaa · '+(rp.routes ? rpWorkTxt() : rp.routesErr === 'gone' ? '<span class="err">toteumia ei enää saatavilla (Digitraffic säilyttää noin 1 vrk)</span>' : 'toteumia ei saatu ('+esc(rp.routesErr)+')')
       + (rp.wNote ? ' <small class="muted">('+esc(rp.wNote)+')</small>' : '')+' · '+rp.labels.length+' kamerakuvaa kuvapankista'
       + (n.to > Date.now() ? ' · vuorokausi on kesken' : '');
   for(let k = 0; k < 120 && !state.stations.length; k++) await new Promise(r=>setTimeout(r, 500));
