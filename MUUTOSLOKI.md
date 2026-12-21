@@ -2,6 +2,23 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 21.12.2026: Liukkausennusteen selkeytys ja meteogrammin viimeistely (ks6)
+Samulin pyyntö ja hyväksyntä 21.12.2026 (Antigravity). **Ei sääntömuutosta:** liukkaussäännöt (v26), päätöslaatikon tasot, keruu, puhelinviestit, totuus, aamuvertailu ja Päivystyskirja ovat täysin ennallaan.
+
+**Mitä muuttui**
+- **Liukkausennuste-ruudukko selkeämmäksi:**
+  - Ruudukkoon lisättiin selkeä pystyraja päivystysikkunan loppuun (`klo 08 asti` tai `10 h`) sekä hienovarainen vuorokauden vaihtumisen merkki keskiyölle (`00`).
+  - Aseman nimeä ruudukossa tai `Ensimmäiset riskit` -listan riviä klikkaamalla pääsee nyt suoraan kyseisen aseman meteogrammiin.
+  - Otsikon turha kehitysvaiheteksti tiivistettiin pois (tarkemmat selitteet pysyvät `?`-painikkeen takana).
+- **Meteogrammin viimeistely koneelle ja puhelimeen:**
+  - Kuvaajan alapuolella ollut 13 kohdan seliteblokki laitettiin oletuksena kiinni `Selite`-palkin taakse (kuten Tilannekartassa), jolloin `Tiesääasemat nyt` nousee heti näkyviin.
+  - Puhelimessa kuvaajan napautus lukitsee nyt tunnin lukemat ja tienpintakäyrän pisteen näkyviin myös sormen noston jälkeen (`× Nyt` palauttaa nykyhetkeen), ja pitkä painallus + liu'utus skannaa tunnit sulavasti ilman sivun karkaamista alta.
+  - Tietokoneella `←` ja `→` -nuolinäppäimet vaihtavat asemaa suoraan meteogrammissa.
+
+**Tarkistus ja palautus**
+- Kaikki yksikkötestit, julkaisutarkistus ja 34 näkymän selaintesti (Vantaa, Salo, Herttoniemi × tietokone ja puhelin) menivät läpi ilman virheitä.
+- Muutos yhdistetään yhtenä commitina `Vantaakeli-laskenta`-säilöön ja voidaan perua kokonaan yhdellä `git revert`-komennolla.
+
 ## 21.12.2026: Tilannekartan peruskorjaus, laaja sadealue ja talvitutka (ks5)
 Samulin pyyntö ja hyväksyntä 21.12.2026 (Antigravity). **Ei sääntömuutosta:** liukkaussäännöt (v26), päätöslaatikon tasot, keruu, puhelinviestit, totuus, aamuvertailu, Päivystyskirja ja Jälkiselvityksen kartta ovat täysin ennallaan.
 
