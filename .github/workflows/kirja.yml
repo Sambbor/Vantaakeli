@@ -93,5 +93,5 @@ jobs:
           git add data/kirja
           git diff --cached --quiet && exit 0
           git commit -q -m "Päivystyskirja: yö $YO"
-          for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*7)); done
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*7)); done
           exit 1

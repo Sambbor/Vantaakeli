@@ -320,6 +320,8 @@ function helMs(y, m, d, h){
   return t;
 }
 function todayKey(t){ const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date(t)).map(x=>[x.type, x.value])); return p.year+'-'+p.month+'-'+p.day; }
+// nk1 (22.12.2026): Digitraffic säilyttää ajoreitit enää noin vuorokauden (21.12. mitattuna 26 h löytyi, 28 h ei). Marraskuussa ainakin 2 kk.
+const KEEP_MS = 26*36e5;
 function windowFor(){
   if(S.live){ const to = Date.now(); return {from: Math.floor((to - 12*36e5)/(5*60e3))*5*60e3, to}; }
   const [y, m, d] = $('#d-day').value.split('-').map(Number), sp = $('#d-span').value;
@@ -348,7 +350,8 @@ async function load(keepT){
   $('#p-t').value = S.i;
   const nW = recs.filter(r=>S.cats.has(r.cat)).length;
   $('#status').innerHTML = (recs.length ? recs.length+' urakan kirjausta ('+chains.length+' koneajoa) · ' : '')
-    + (nW ? '' : '<b>Valituilla työlajeilla ei kirjauksia tällä jaksolla.</b> ') + 'Jakso '+fmtDT(w.from)+' – '+fmtDT(w.to)
+    + (w.to < Date.now() - KEEP_MS ? '<b>Tämän jakson toteumia ei enää saa: Digitraffic säilyttää ajot noin vuorokauden.</b> '
+      : (nW ? '' : '<b>Valituilla työlajeilla ei kirjauksia tällä jaksolla.</b> ') + (w.from < Date.now() - KEEP_MS ? 'Jakson alusta voi puuttua ajoja (Digitraffic säilyttää noin vuorokauden). ' : '')) + 'Jakso '+fmtDT(w.from)+' – '+fmtDT(w.to)
     + (w.to > Date.now() ? ' · kesken'+(S.live ? ', päivittyy 2 min välein' : '') : '');
   $('#upd').textContent = 'Haettu klo '+fmtT(Date.now());
   renderStrip(); render();
@@ -527,7 +530,7 @@ function go(i){ S.i = Math.max(0, Math.min(S.steps.length - 1, i)); $('#p-t').va
 function setLive(on){ S.live = on; $('#b-live').setAttribute('aria-pressed', on ? 'true' : 'false'); }
 function init(){
   const now = Date.now(), y = new Date(now - 24*36e5);
-  $('#d-day').value = todayKey(y); $('#d-day').max = todayKey(now); $('#d-day').min = todayKey(now - 30*864e5);
+  $('#d-day').value = todayKey(y); $('#d-day').max = todayKey(now); $('#d-day').min = todayKey(now - KEEP_MS);
   // URL: ?pv=2026-11-13&jakso=night
   const q = new URLSearchParams(location.search);
   if(q.get('pv')){ $('#d-day').value = q.get('pv'); setLive(false); }

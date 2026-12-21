@@ -246,7 +246,7 @@ jobs:
           git add herttoniemi/data 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Keliaineisto $(date -u +%Y-%m-%dT%H:%MZ)"
           [ "$(git rev-list --count @{u}..HEAD)" = "0" ] && exit 0
-          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+          for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
           exit 1
       - name: Kokoa julkaisu (säilön tiedostot + pohdinta; ei laskentakoodia)
         run: |
