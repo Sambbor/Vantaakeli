@@ -51,12 +51,14 @@ body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body);padding:
 .wrap{max-width:1520px;margin:0 auto}
 h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:.01em}
 .mono,td.num,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;padding:14px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:10px}
-.brand{display:flex;align-items:center;gap:10px}
-.plate{background:var(--accent);color:var(--accent-ink);font-family:var(--f-display);font-weight:700;font-size:15px;padding:4px 10px;border-radius:4px;letter-spacing:.06em;white-space:nowrap}
-header h1{font-size:28px;line-height:1.1}
-header .sub{color:var(--muted);font-size:13.5px}
-.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:10px 0 8px;border-bottom:3px solid var(--accent);margin-bottom:8px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.plate{background:var(--accent);color:var(--accent-ink);font-family:var(--f-display);font-weight:700;font-size:14.5px;padding:3px 9px;border-radius:4px;letter-spacing:.06em;white-space:nowrap}
+header h1{font-size:25px;line-height:1.1}
+header .sub{display:none}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+#src-mini{min-height:28px;padding:3px 9px;font-size:12px}
 button{font:600 14px var(--f-body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:7px 12px;min-height:38px;cursor:pointer}
 button:hover{border-color:var(--accent)}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -221,10 +223,13 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .brief-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brief-h h3{font-size:18px}
 #brief{margin:0;white-space:pre-wrap;font:12.5px/1.5 var(--f-mono);background:var(--soft);border-radius:6px;padding:10px;max-height:340px;overflow:auto}
+.status-line:not([hidden]) ~ #actions > .sec-h{display:none}
 .top-st{margin-top:12px;padding:10px 12px}
 .top-st-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .top-st-h h3{font-size:17px}
-.top-st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:8px}
+.top-st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:960px){ .top-st-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:540px){ .top-st-grid{grid-template-columns:1fr} }
 .top-st-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);text-align:left;width:100%;min-height:48px}
 .top-st-item:hover{border-color:var(--accent)}
 .top-st-item .ts-n{font-weight:700;font-size:13.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -235,7 +240,7 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .map-ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
 .map-ctrl input[type=range]{width:180px;max-width:40vw}
 #radar-time{font-family:var(--f-mono);color:var(--muted)}
-.map-box{position:relative;background:var(--mapbg);overflow:hidden;border-radius:0 0 8px 8px;max-height:min(74vh,760px)}
+.map-box{position:relative;background:var(--mapbg);overflow:hidden;border-radius:0 0 8px 8px;max-height:min(62vh,580px)}
 .map-box svg,.map-box img{position:absolute;inset:0;width:100%;height:100%}
 .map-box img{opacity:.75;object-fit:fill;max-width:none}
 #map-bg{pointer-events:none;opacity:.85} .map-attr{position:absolute;right:6px;bottom:3px;font-size:10.5px;color:var(--muted);background:var(--panel);opacity:.8;padding:0 4px;border-radius:3px;pointer-events:none}
@@ -326,12 +331,15 @@ body.wall .tabs{display:none}
 #map-svg .mst text,#map-svg .place{font-size:inherit}
 @media (max-width:700px){
   body{padding:0 12px calc(82px + env(safe-area-inset-bottom));font-size:15px}
-  header.top{padding:10px 0 8px;margin-bottom:8px;gap:6px}
-  header h1{font-size:20px;overflow-wrap:anywhere} .plate{font-size:13px;padding:3px 7px} header .sub{display:none}
-  .brand{min-width:0}
-  .controls{gap:6px;font-size:12.5px;width:100%;justify-content:space-between}
+  header.top{padding:8px 0 6px;margin-bottom:8px;gap:5px}
+  .brand-row{width:100%}
+  header h1{font-size:19px;overflow-wrap:anywhere} .plate{font-size:12.5px;padding:2px 7px} header .sub{display:none}
+  .brand{min-width:0;gap:7px}
+  .controls{gap:5px;font-size:12px;width:100%;justify-content:space-between;flex-wrap:nowrap}
+  .controls #updated{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .controls label.chk{flex:none;white-space:nowrap;gap:4px;min-height:32px}
   #wallbtn{display:none}
-  .srcbar{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 10px;padding:0 12px;scrollbar-width:none}
+  .srcbar{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px 8px;padding:0 12px;scrollbar-width:none}
   .srcbar::-webkit-scrollbar{display:none}
   .src{flex:none}
   .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:8;margin:0;padding:2px 2px calc(4px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -3px 14px rgba(0,0,0,.14);justify-content:space-around;overflow:visible;gap:0}
@@ -356,6 +364,9 @@ body.wall .tabs{display:none}
   #radar-time{flex:1 1 100%;font-size:12px}
   .map-legend{gap:6px 10px;font-size:11.5px}
   #map-svg .rd{stroke-width:4.5px} #map-svg .rd.br{stroke-width:8px}
+  .cams-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center}
+  .cams-bar > span{min-width:0} .cams-bar label{white-space:nowrap;font-size:13px} .cams-bar select{flex:1;min-width:0;font-size:13px}
+  .cams-bar label.chk{grid-column:1/-1;min-height:30px}
   .cams{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .cam .meta{padding:6px 8px} .cam .meta b{font-size:13px} .cam .meta span{font-size:11.5px}
   #stations-body td.name,#stations-body th:first-child{position:sticky;left:0;background:var(--panel);z-index:1;min-width:140px;max-width:160px}
@@ -363,7 +374,7 @@ body.wall .tabs{display:none}
   th,td{padding:7px 8px}
   footer{font-size:11.5px}
   .lg{display:none} .sm{display:inline!important}
-  #refresh,#themebtn{padding:6px 10px;min-height:38px}
+  #refresh,#themebtn{padding:5px 9px;min-height:34px;font-size:13px;white-space:nowrap}
   .st-table{display:none!important} .st-cards{display:grid!important;grid-template-columns:1fr} .st-vsel{display:none!important}
   .lgd summary{display:list-item}
   .rule{display:none} .legend{gap:4px 12px;font-size:12px}
@@ -373,6 +384,7 @@ body.wall .tabs{display:none}
   body.mob-as-list #stmg{display:none}
   body.mob-as-mg #stations{display:none}
 }
+#stations.v-taulukko .sec-h .note{display:none}
 .sm{display:none}
 .asema-mob-bar{display:none;gap:6px;margin-bottom:10px}
 .asema-mob-bar button{flex:1;min-height:42px;font-size:14px}
@@ -589,12 +601,12 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
 #rp-map .rp-rd{fill:none;stroke:var(--muted);stroke-width:2.2;opacity:.45;stroke-linecap:round;stroke-linejoin:round}
 #rp-map .place{fill:var(--muted);font:600 15px var(--f-body);text-anchor:middle;paint-order:stroke;stroke:var(--mapbg);stroke-width:4px}
 #rp-map .wk{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round} #rp-map .wk-salt{stroke:var(--salt)} #rp-map .wk-plow{stroke:var(--plow)} #rp-map .wk-sand{stroke:var(--sand);stroke-dasharray:6 5}
-#rp-map .mst{cursor:pointer} #rp-map .mst circle{stroke-width:4;fill:var(--panel)} #rp-map .mst text{font-family:var(--f-mono);font-weight:700;text-anchor:middle;fill:var(--ink)}
-#rp-map .t-w circle{stroke:var(--ok)} #rp-map .t-c0 circle{stroke:var(--warn)} #rp-map .t-c1 circle{stroke:var(--cold)} #rp-map .t-c2 circle{stroke:var(--cold);fill:var(--cold)} #rp-map .t-c2 text{fill:var(--panel)} #rp-map .t-na circle{stroke:var(--na)}
-#rp-map .mwarn circle{stroke:var(--bad);stroke-dasharray:6 3}
-#rp-map .rp-sel circle{stroke-width:9}
+#rp-map .mst{cursor:pointer} #rp-map .mst rect{stroke-width:3.2;fill:var(--panel)} #rp-map .mst circle{stroke-width:3;fill:var(--panel)} #rp-map .mst text{font-family:var(--f-mono);font-weight:700;text-anchor:middle;fill:var(--ink)}
+#rp-map .t-w rect,#rp-map .t-w circle{stroke:var(--ok)} #rp-map .t-c0 rect,#rp-map .t-c0 circle{stroke:var(--warn)} #rp-map .t-c1 rect,#rp-map .t-c1 circle{stroke:var(--cold)} #rp-map .t-c2 rect,#rp-map .t-c2 circle{stroke:var(--deep);fill:var(--deep)} #rp-map .t-c2 text{fill:var(--panel)} #rp-map .t-na rect,#rp-map .t-na circle{stroke:var(--na)}
+#rp-map .mwarn rect,#rp-map .mwarn circle{stroke:var(--bad);stroke-dasharray:6 3}
+#rp-map .rp-sel rect{stroke-width:6.5} #rp-map .rp-sel circle{stroke-width:7}
 .rp-mlg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12px;color:var(--muted);margin-top:6px}
-.rp-mlg i.c{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid;margin-right:-6px} .rp-mlg i.t-w{border-color:var(--ok)} .rp-mlg i.t-c0{border-color:var(--warn)} .rp-mlg i.t-c1{border-color:var(--cold)} .rp-mlg i.t-c2{border-color:var(--cold);background:var(--cold)} .rp-mlg i.sl{border-color:var(--bad);border-style:dashed}
+.rp-mlg i.c{display:inline-block;width:18px;height:12px;border-radius:999px;border:2.5px solid;margin-right:-6px} .rp-mlg i.t-w{border-color:var(--ok)} .rp-mlg i.t-c0{border-color:var(--warn)} .rp-mlg i.t-c1{border-color:var(--cold)} .rp-mlg i.t-c2{border-color:var(--deep);background:var(--deep)} .rp-mlg i.sl{border-color:var(--bad);border-style:dashed}
 .rp-mlg i.ln{display:inline-block;width:16px;height:5px;border-radius:2px;margin-right:-6px}
 #rp-side h3{margin:0 0 6px;font-size:16px}
 .rp-meas{min-width:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-bottom:8px}
@@ -623,20 +635,20 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
+    <div class="brand-row">
       <div class="brand"><span class="plate">URAKKA 301</span><h1>Vantaan <span class="lg">hoito</span>urakka · keli</h1></div>
-      <div class="sub">Kelikeskuksen tilannekuva: toimenpidetarve, tilannekartta, ennusteet, asemat ja kamerat</div>
+      <button type="button" class="src ok src-tg" id="src-mini" hidden aria-expanded="false"></button>
     </div>
     <div class="controls">
       <span id="updated">Ladataan…</span>
-      <label class="chk"><input type="checkbox" id="auto" checked> <span class="lg">Päivitä 5 min välein</span><span class="sm">Auto 5 min</span></label>
+      <label class="chk"><input type="checkbox" id="auto" checked> <span class="lg">Päivitä 5 min välein</span><span class="sm">Auto</span></label>
       <button id="themebtn" type="button" title="Vaihda päivä- tai yötila" aria-label="Vaihda päivä- tai yötila">☾ <span class="lg">Yötila</span></button>
       <button id="wallbtn" type="button" aria-pressed="false">Seinänäyttö</button>
-      <button class="primary" id="refresh" type="button">Päivitä nyt</button>
+      <button class="primary" id="refresh" type="button"><span class="lg">Päivitä nyt</span><span class="sm">Päivitä</span></button>
     </div>
   </header>
   <div class="offline-bar" id="offline-bar" hidden></div>
-  <div class="srcbar" id="srcbar" aria-label="Tietolähteiden tila"></div>
+  <div class="srcbar" id="srcbar" aria-label="Tietolähteiden tila" hidden></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="Näkymät">
     <button type="button" class="tab" role="tab" id="tab-tilanne" data-tab="tilanne" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17.5v.01"/></svg><span class="l">Tilanne</span><span class="s">Tilanne</span></button>
     <button type="button" class="tab" role="tab" id="tab-liukkaus" data-tab="liukkaus" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 4 3 2.5L15 4M9 20l3-2.5 3 2.5"/></svg><span class="l">Liukkausennuste</span><span class="s">Liukkaus</span></button>
@@ -655,10 +667,6 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <div class="salt-strip" id="salt-strip"></div>
     <div class="act-top">
       <div class="actions" id="actions-body"><div class="status">Lasketaan…</div></div>
-      <div class="panel brief hide-wall">
-        <div class="brief-h"><h3>Kelikatsaus</h3><button type="button" id="copybrief">Kopioi teksti</button></div>
-        <details id="brief-d"><summary class="muted" style="cursor:pointer;font-size:13px">Teksti</summary><pre id="brief">Ladataan…</pre></details>
-      </div>
     </div>
     <div class="panel top-st hide-wall" id="top-stations" hidden></div>
   </section>
@@ -687,7 +695,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <div class="sec-h"><h2>Liukkausennuste asemittain 24 h</h2><span class="note">Oma liukkausindeksi 0–100 jokaiselle tiesääasemalle tunneittain · vaihe 1: fysiikkapohjainen, opettuu keräämällä dataa</span></div>
     <div class="panel slip-panel">
       <div class="slip-lg"><span><i class="sc s0"></i>0–19 ei riskiä</span><span><i class="sc s1"></i>20–49 seuraa</span><span><i class="sc s2"></i>50–79 mahdollinen liukkaus</span><span><i class="sc s3"></i>80–100 todennäköinen liukkaus</span><span><i class="sc s1 ext"></i>12–24 h tai asema ilman tieennustetta: suuntaa-antava</span><span id="slip-learn-note" class="muted"></span></div>
-      <p class="slip-cal">Indeksi kertoo liukkauden olosuhteesta, ei todennäköisyydestä: koko maan jälkitarkistuksessa asema mittasi liukasta 2–6 h myöhemmin noin 5–15 %:ssa tunneista, joilla indeksi oli vähintään 50 (indeksillä 0 noin 0,2 %).</p>
+      <p class="slip-cal rule">Indeksi kertoo liukkauden olosuhteesta, ei todennäköisyydestä: koko maan jälkitarkistuksessa asema mittasi liukasta 2–6 h myöhemmin noin 5–15 %:ssa tunneista, joilla indeksi oli vähintään 50 (indeksillä 0 noin 0,2 %).</p>
       <div class="slip-scroll"><div class="slip-grid" id="slip-grid"><div class="status">Lasketaan…</div></div></div>
       <p class="rule"><b>Mallien yksimielisyys:</b> indeksi lasketaan myös MEPS-, ECMWF- ja MET Norway -ennusteella. Katkoviivareunus = indeksi ≥ 50, mutta enintään puolet malleista on samaa mieltä (epävarma). Pisteviivareunus = indeksi alle 50, mutta useimmat muut mallit näkevät riskin. Napauta ruutua nähdäksesi mallien arvot.</p>
       <p class="rule" id="slip-rule">Indeksi yhdistää aseman nykytilan (tienpinta, kosteus, lumi ja jää tiellä, suolan jäätymispiste), lähimmän tiekohdan tienpintaennusteen (Digitraffic, 12 h) ja Ilmatieteen laitoksen ennusteen (kastepiste, sade, lumi, tuuli). Riskityypit: kuura (kertymä: tienpinta kastepistettä kylmempi useamman tunnin ajan), märän tien jäätyminen, lumi ja sohjo, jäätävä sade sekä aseman jo mittaama liukkaus, joka laimenee ennusteessa muutamassa tunnissa. Napauta ruutua nähdäksesi perusteet.</p>
@@ -989,7 +997,8 @@ function trendHtml(d, compact){
   return '<span class="'+cls+'">'+sym+' '+n1(d)+'°/h</span>';
 }
 function renderStations(){
-  const el = $('#stations-body');
+  const el = $('#stations-body'), stSec = $('#stations');
+  if(stSec) stSec.classList.toggle('v-taulukko', stView === 'taulukko');
   if(!state.stations.length){ el.innerHTML='<div class="status">Ei asemia.</div>'; return; }
   const slipOf = st => { const r = (state.slipList||[]).find(x=>String(x.st.id) === String(st.id)); if(r) return r; try{ return stationSlipSeries(st); }catch(e){ return null; } };
   const cards = state.stations.map(st=>{
@@ -1075,17 +1084,18 @@ function renderStations(){
   try{ renderMgPills(); }catch(e){}
 }
 function stSpark(pts, rows){
-  const W = 300, H = 74, RB = 7, now = Date.now(), t0 = now - 24*36e5, t1 = now + 12*36e5;
+  const W = 300, H = 78, RB = 7, top = 13, now = Date.now(), t0 = now - 24*36e5, t1 = now + 12*36e5;
   const fc = (rows||[]).filter(c=>c.x && c.x.tr != null && !c.ext).map(c=>[new Date(c.t).getTime(), c.x.tr, c.x.td, c.idx]);
   const ps = (pts||[]).filter(p=>p[0] >= t0);
   const vals = ps.flatMap(p=>[p[1], p[2]]).concat(fc.flatMap(p=>[p[1], p[2]])).filter(v=>v!=null && isFinite(v));
   if(!vals.length) return '<span class="muted" style="font-size:12px">Käyrä tulee näkyviin, kun mittaushistoria on ladattu.</span>';
   let lo = Math.min(...vals, 0), hi = Math.max(...vals, 0); if(hi-lo < 4){ const m = (hi+lo)/2; hi = m+2; lo = m-2; }
-  const ch = H - RB - 4, x = t => ((t-t0)/(t1-t0)*W).toFixed(1), y = v => (2+(hi-v)/(hi-lo)*(ch-4)).toFixed(1);
+  const ch = H - RB - 4, x = t => ((t-t0)/(t1-t0)*W).toFixed(1), y = v => (top+(hi-v)/(hi-lo)*(ch-top-2)).toFixed(1);
   const path = (a, i) => a.filter(p=>p[i]!=null).map((p,j)=>(j?'L':'M')+x(p[0])+' '+y(p[i])).join(' ');
+  const y0 = Number(y(0)), y0Lbl = y0 < top + 9 ? (y0 + 9).toFixed(1) : (y0 - 2).toFixed(1);
   let g = '<rect x="'+x(now)+'" y="0" width="'+(W-x(now))+'" height="'+ch+'" fill="var(--soft)" opacity=".55"/>'
     + '<line x1="0" x2="'+W+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="var(--zero)" stroke-dasharray="3 3" stroke-width="1" opacity=".65"/>'
-    + '<text x="2" y="'+(Number(y(0))-2).toFixed(1)+'" class="sp-l">0 °C</text>';
+    + '<text x="2" y="'+y0Lbl+'" class="sp-l">0 °C</text>';
   if(ps.length > 1) g += '<path d="'+path(ps,2)+'" fill="none" stroke="var(--dew)" stroke-width="1.2" stroke-dasharray="3 2"/><path d="'+path(ps,1)+'" fill="none" stroke="var(--road)" stroke-width="2"/>';
   if(fc.length > 1) g += '<path d="'+path(fc,2)+'" fill="none" stroke="var(--dew)" stroke-width="1.2" stroke-dasharray="1 3"/><path d="'+path(fc,1)+'" fill="none" stroke="var(--road)" stroke-width="2" stroke-dasharray="2 3"/>';
   g += '<line x1="'+x(now)+'" x2="'+x(now)+'" y1="0" y2="'+H+'" stroke="var(--ink)" stroke-width="1" opacity=".55"/><text x="'+(Number(x(now))+3)+'" y="9" class="sp-l">nyt</text>'
@@ -2308,6 +2318,7 @@ function renderNightLine(){
   nl.addEventListener('click', pick); nl.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(e); } }); } }
 
 function renderBrief(){
+  if(!$('#brief')) return;
   const L = [];
   const now = Date.now();
   L.push('KELIKATSAUS – Maanteiden hoitourakka '+U.name);
@@ -2343,7 +2354,7 @@ function renderBrief(){
   L.push('Lähteet: Fintraffic/Digitraffic, Ilmatieteen laitos. Arvio on päätöstuki, ei korvaa päivystäjän harkintaa.');
   $('#brief').textContent = L.join('\n').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
 }
-$('#copybrief').addEventListener('click', async () => {
+if($('#copybrief')) $('#copybrief').addEventListener('click', async () => {
   const txt = $('#brief').textContent;
   try{ await navigator.clipboard.writeText(txt); $('#copybrief').textContent = 'Kopioitu'; }
   catch(e){ const r = document.createRange(); r.selectNodeContents($('#brief')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#copybrief').textContent = 'Valittu – paina Ctrl+C'; }
@@ -3180,15 +3191,38 @@ function rpStrip(){
 }
 function rpMap(T, S, doneW){
   const lineD = l => l.map((c,i)=>(i?'L':'M')+px(c[0]).toFixed(1)+' '+py(c[1]).toFixed(1)).join(' ');
-  const R = MAP_W/48; let s = '';
+  const PW = MAP_W/14.5, PH = MAP_W/29, TFS = MAP_W/54; let s = '';
   if(netS.d){ for(const rd of netS.d.roads||[]) for(const l of rd.l) if(l.some(inMap)) s += '<path class="rp-rd" d="'+lineD(l)+'"/>'; } else if(!rp.netTried){ rp.netTried = true; loadNet().then(()=>{ if(netS.d) rpRender(); }); }
   for(const a of doneW){ const rs = a.recs.filter(r=>r._s <= T); if(!rs.length) continue; const e = Math.max(...rs.map(r=>r._e)), d = rs.map(rpRecD).join(' ').trim(); if(!d) continue;
     const age = (T - e)/36e5, op = age <= 1 ? 1 : Math.max(0.2, 1 - (age-1)/6);
     s += '<path class="wk wk-'+a.cat+'" opacity="'+op.toFixed(2)+'" d="'+d+'"><title>'+esc(a.tasks.map(taskFi).join(', '))+' '+fmtT(a.s)+'–'+fmtT(Math.min(e, a.e))+rpRoadsTxt(a)+'</title></path>'; }
-  for(const [nm,lon,lat] of PLACES) if(inMap([lon,lat])) s += '<text class="place" x="'+px(lon).toFixed(1)+'" y="'+py(lat).toFixed(1)+'">'+esc(nm)+'</text>';
-  for(const st of state.stations){ if(!st.lon) continue; const o = rpAt(String(st.id), T), x = px(st.lon), y = py(st.lat), sl = rpSlip(o);
-    s += '<g class="mst t-'+tempCls(o ? o.tr : null)+(sl?' mwarn':'')+(String(st.id) === rp.sel ? ' rp-sel' : '')+'" data-st="'+st.id+'" tabindex="0" role="button"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+R.toFixed(1)+'"/>'
-      + '<text style="font-size:'+(R*0.78).toFixed(1)+'px" x="'+x.toFixed(1)+'" y="'+(y+R*0.28).toFixed(1)+'">'+(o && o.tr != null ? n1(o.tr) : '–')+'</text><title>'+esc(st.name)+(o ? '\nTie '+n1(o.tr)+' °C · '+esc(keliFi(o.keli, o.ksrc)||'–') : '\nEi mittausta')+'</title></g>'; }
+  const stNodes = state.stations.filter(st=>st.lon).map(st=>({st, o:rpAt(String(st.id), T), ox:px(st.lon), oy:py(st.lat), x:px(st.lon), y:py(st.lat)}));
+  const minDx = PW * 1.12, minDy = PH * 1.2, padX = PW * 0.65, padY = PH * 0.65;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  for(let pass = 0; pass < 6; pass++){
+    for(let i = 0; i < stNodes.length; i++) for(let j = i + 1; j < stNodes.length; j++){
+      const a = stNodes[i], b = stNodes[j];
+      const dx = b.x - a.x, dy = b.y - a.y, ox = minDx - Math.abs(dx), oy = minDy - Math.abs(dy);
+      if(ox <= 0 || oy <= 0) continue;
+      if(ox < oy){ const p = ox * 0.52 * (dx < 0 ? -1 : 1); a.x = clamp(a.x - p, padX, MAP_W - padX); b.x = clamp(b.x + p, padX, MAP_W - padX); }
+      else { const p = oy * 0.52 * (dy < 0 ? -1 : 1); a.y = clamp(a.y - p, padY, MAP_H - padY); b.y = clamp(b.y + p, padY, MAP_H - padY); }
+    }
+  }
+  const PF = 15;
+  for(const [nm,lon,lat] of PLACES) if(inMap([lon,lat])){ const x = px(lon); let y = py(lat); const hw = nm.length*PF*0.32 + PW*0.58;
+    const hit = stNodes.filter(q=>Math.abs(q.x-x) <= hw && Math.abs(q.y-(y-PF*0.35)) <= PF*0.65 + PH*0.7);
+    if(hit.length) y = Math.max(PF + 4, Math.min(...hit.map(q=>q.y)) - PH*0.85);
+    s += '<text class="place" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(nm)+'</text>'; }
+  stNodes.sort((a,b)=>(String(a.st.id) === rp.sel ? 1 : 0) - (String(b.st.id) === rp.sel ? 1 : 0));
+  for(const n of stNodes){
+    const st = n.st, o = n.o, x = n.x, y = n.y, sl = rpSlip(o);
+    const lbl = o && o.tr != null ? (o.tr > 0.05 ? '+' : '') + n1(o.tr) + '°' : '–';
+    const tw = Math.max(PW, lbl.length * TFS * 0.64 + 14), th = PH;
+    const shift = Math.hypot(x - n.ox, y - n.oy);
+    const lead = shift > PH * 0.45 ? '<line x1="'+n.ox.toFixed(1)+'" y1="'+n.oy.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--muted)" stroke-width="1.8" opacity=".7"/><circle cx="'+n.ox.toFixed(1)+'" cy="'+n.oy.toFixed(1)+'" r="3" fill="var(--muted)" opacity=".75"/>' : '';
+    s += '<g class="mst t-'+tempCls(o ? o.tr : null)+(sl?' mwarn':'')+(String(st.id) === rp.sel ? ' rp-sel' : '')+'" data-st="'+st.id+'" tabindex="0" role="button">'+lead
+      + '<rect x="'+(x-tw/2).toFixed(1)+'" y="'+(y-th/2).toFixed(1)+'" width="'+tw.toFixed(1)+'" height="'+th.toFixed(1)+'" rx="'+(th*0.46).toFixed(1)+'"/>'
+      + '<text style="font-size:'+TFS.toFixed(1)+'px" x="'+x.toFixed(1)+'" y="'+(y+TFS*0.36).toFixed(1)+'">'+lbl+'</text><title>'+esc(st.name)+(o ? '\nTie '+n1(o.tr)+' °C · '+esc(keliFi(o.keli, o.ksrc)||'–') : '\nEi mittausta')+'</title></g>'; }
   $('#rp-map').innerHTML = s;
 }
 function rpSide(T){
@@ -3536,15 +3570,25 @@ const SRC_TARGET = {stations:'#stations', kentat:'#stations', roadfc:'#map', tm:
 function setSrc(key, name, status, detail, title){ if((U.noSrc||[]).includes(key)) return; state.src[key] = {name: (U.srcName||{})[key] || name, status, detail, title}; }
 let srcOpen = false;
 function renderSrc(){
-  const el = $('#srcbar'); if(!el) return;
+  const el = $('#srcbar'), mini = $('#src-mini'); if(!el) return;
   const SR = {bad:0, warn:1};
   const keys = SRC_ORDER.filter(k=>state.src[k]).sort((a,b)=>(SR[state.src[a].status] ?? 2) - (SR[state.src[b].status] ?? 2));
   const pill = k => { const s = state.src[k];
     return '<button type="button" class="src '+s.status+'" data-target="'+SRC_TARGET[k]+'" title="'+esc(s.title||'')+'"><i></i><b>'+esc(s.name)+'</b> '+esc(s.detail||'')+'</button>'; };
   const bad = keys.filter(k=>state.src[k].status !== 'ok'), ok = keys.filter(k=>state.src[k].status === 'ok');
+  if(!bad.length && !srcOpen && ok.length && mini){
+    el.hidden = true; el.innerHTML = '';
+    mini.hidden = false; mini.setAttribute('aria-expanded', 'false');
+    mini.title = 'Kaikki '+ok.length+'/'+keys.length+' tietolähdettä kunnossa – napauta nähdäksesi listan';
+    mini.innerHTML = '<i></i><b>'+ok.length+'/'+keys.length+'</b><span class="lg"> lähteet ok</span>';
+    return;
+  }
+  el.hidden = !keys.length;
+  if(mini){ mini.hidden = true; mini.setAttribute('aria-expanded', String(srcOpen)); }
   el.innerHTML = (srcOpen ? keys.map(pill) : bad.map(pill)).join('')
     + (ok.length ? '<button type="button" class="src ok src-tg" aria-expanded="'+srcOpen+'"><i></i>'+(srcOpen ? 'Piilota kunnossa olevat' : (bad.length ? ok.length+' muuta kunnossa' : '<b>Lähteet kunnossa</b> '+ok.length+'/'+keys.length))+'</button>' : '');
 }
+if($('#src-mini')) $('#src-mini').addEventListener('click', ()=>{ srcOpen = true; renderSrc(); });
 $('#srcbar').addEventListener('click', e=>{ if(e.target.closest('.src-tg')){ srcOpen = !srcOpen; renderSrc(); return; } const b = e.target.closest('.src'); if(b){ const t = document.querySelector(b.dataset.target); if(t){ if(t.id === 'works') $('#works-det').open = true; const sec = t.closest('[data-tab]'); if(sec) showTab(sec.dataset.tab, true); t.scrollIntoView({behavior:'smooth'}); } } });
 const ageTxt = m => m < 90 ? m+' min' : (Math.round(m/6)/10).toLocaleString('fi-FI')+' h';
 function stationIssues(s){
@@ -3761,7 +3805,7 @@ function updateFreshness(){
   }
 }
 $('#offline-bar').addEventListener('click', e=>{ if(e.target.closest('#ob-retry')) refresh(e); });
-$('#brief-d').addEventListener('toggle', e=>{ if(e.target.open && !state.radarType) analyzeRadarType(); });
+if($('#brief-d')) $('#brief-d').addEventListener('toggle', e=>{ if(e.target.open && !state.radarType) analyzeRadarType(); });
 async function refresh(ev){
   if(loading && Date.now() - loadingT < 90e3) return;
   loading = true; loadingT = Date.now(); lastRefresh = Date.now(); $('#refresh').disabled = true;
