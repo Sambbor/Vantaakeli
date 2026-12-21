@@ -2,6 +2,41 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 21.12.2026: Asemat ilman tieennustetta (te1)
+Samulin pyyntö 21.12.2026. **Vantaalla muuttuu vain näkymä:** taso, puhelinviestit, varjokomento ja aamuvertailu ovat ennallaan. Salon indeksin muutos on Samulin hyväksymä.
+
+**Mitä havaittiin**
+- Vantaan asema Sipoo Brobölentie (1117, tie 148) ja Salon asemat Perniö (2018, tie 52), Korvenpää, Kettulanmäki, Kolmperä ja Aneriojärvi (tie 110) näyttivät sivulla "ei tieennustetta lähellä". Liukkausruudukko oli raidoitettu koko vuorokauden.
+- **Ennustekohtia on:** Digitrafficilla on jokaisen aseman kohdalla oman tien ennustekohta 0–9 metrin päässä, ja kaikilla on ennuste.
+- **Syy:** sivu otti tarkat tiekohdat vain teiltä, joilla urakalla on myös reittiosuus. Salossa reittiosuus on vain valtatiellä 1, joten teiden 52 ja 110 kohdat pudotettiin pois. Vantaalla tie 148 ei ole urakan reittiosuuksissa.
+- Keruu (varjokomento ja puhelin) ei rajaa tienumeron mukaan. Se on käyttänyt näitä ennustekohtia koko ajan.
+
+**Mitä muuttui**
+- **Salo:** sivu käyttää nyt jokaisen aseman omaa lähintä ennustekohtaa (enintään 3 km), samalla säännöllä kuin keruu.
+  - Perniö, Korvenpää, Kettulanmäki, Kolmperä ja Aneriojärvi saavat Digitrafficin tieennusteen.
+  - Tupuri (2004) ja Valkjärvi (2065) käyttävät oman tiensä 110 kohtaa moottoritien kohdan sijaan.
+  - Sivun Salon indeksi vastaa nyt keruun varjokomentoa.
+- **Vantaa 1117:** sivu ei vielä ota tiekohtaa 148.4 käyttöön, koska se voisi muuttaa Vantaan tasoa (ks. alla).
+  - Oman tienpintamallin tunnit näytetään nyt kuten muilla asemilla: ruudukossa ei raidoitusta, meteogrammissa ja taulukossa ei ≈-merkintää.
+  - Ehto on sama kuin Tilanteessa: arviota ovat vain tunnit, joilla ei ole Digitrafficin ennustetta eikä oman mallin tuntiennustetta, sekä oman mallin yöversion tunnit.
+  - Meteogrammissa lukee "tieennuste: oma tienpintamalli". Indeksi käyttää jo ennestään oman mallin tienpintaa 12 tunnin ajan.
+- **Kelaus:** tilarivillä lukee nyt "toteumia ei enää saatavilla (Digitraffic säilyttää noin 1 vrk)". 21.12. mitattuna 26 tuntia vanhat ajot vielä löytyivät, 30 tuntia vanhat eivät.
+
+**Vaikutus**
+- **Vantaa:** sivun laskenta ajettiin ennen ja jälkeen samalla aineistolla. Kaikkien 12 aseman indeksi ja ext-tieto olivat tunti tunnilta samat, ja taso oli sama. Säännöt v26: kaikki 1 512 tapausta ennallaan.
+- **Salo:** 21.12. illalla indeksit olivat samat, koska keli oli lämmin. Keruun varjokomennoissa (122 ilta- ja yöpäätöstä 21.10.–20.12.) nämä seitsemän asemaa nostivat Salon tasoa yksin 18 kertaa. Sivun Salon taso on siis jatkossa näinä öinä todennäköisesti korkeampi kuin ennen, samalla tasolla kuin varjokomento.
+
+**Avoin päätös Samulille**
+- Vantaan 1117 voisi käyttää Digitrafficin tiekohtaa 148.4 kuten keruu jo tekee. Varjokomennoissa 1117 nosti Vantaan tasoa yksin kuudesti: 17.10., 20.10., 19.11., 3.12., 16.12. ja 19.12. Siksi sitä ei tehty tässä.
+
+**Tarkistus**
+- Uusi testi `testit/tieennuste.test.mjs` (10 tarkistusta).
+- Säännöt, tilanne, ilmoitus, totuus, aamukysely ja työt ok. Kaikki 34 näkymää ok.
+- Selaimessa: 1117 raidoitettu 12/24 tuntia (ennen 24/24). Perniö ja Kettulanmäki 12/24 tuntia ja tieennuste näkyy. Ei sivuvirheitä.
+
+**Palautus**
+- Yksi `git revert` Vantaakeli-laskennan te1-yhdistämisestä. Seuraava keruuajo julkaisee edellisen sivun.
+
 ## 21.12.2026: Liukkausennusteen selkeytys ja meteogrammin viimeistely (ks6)
 Samulin pyyntö ja hyväksyntä 21.12.2026 (Antigravity). **Ei sääntömuutosta:** liukkaussäännöt (v26), päätöslaatikon tasot, keruu, puhelinviestit, totuus, aamuvertailu ja Päivystyskirja ovat täysin ennallaan.
 
