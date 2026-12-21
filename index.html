@@ -237,29 +237,63 @@ body.wall .status-line:not([hidden]) ~ .summary{display:grid} body.wall .sl-fact
 .top-st-item .ts-r{display:flex;align-items:center;gap:6px;flex:none}
 .top-st-item .ts-t{font:700 15px var(--f-mono)}
 .top-st-item .ts-i{font:700 12px var(--f-mono);padding:2px 6px;border-radius:4px;min-width:28px;text-align:center}
-.map-ctrl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
-.map-ctrl input[type=range]{width:180px;max-width:40vw}
-#radar-time{font-family:var(--f-mono);color:var(--muted)}
-.map-box{position:relative;background:var(--mapbg);overflow:hidden;border-radius:0 0 8px 8px;max-height:min(62vh,580px)}
+.map-ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.map-ctrl-l,.map-ctrl-r{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#map-scope{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg)}
+#map-scope button{border:0;border-radius:0;min-height:32px;padding:4px 11px;font-size:13px;background:transparent;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+#map-scope button+button{border-left:1px solid var(--line)}
+#map-scope button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+#map-scope .sc-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+#map-scope button[aria-pressed=true] .sc-dot{background:var(--accent-ink)}
+#mz-fs{min-height:32px;padding:4px 9px;font-size:15px;line-height:1}
+.map-box{position:relative;background:var(--mapbg);overflow:hidden;height:clamp(440px,calc(100svh - 315px),620px);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .map-box svg,.map-box img{position:absolute;inset:0;width:100%;height:100%}
-.map-box img{opacity:.75;object-fit:fill;max-width:none}
-#map-bg{pointer-events:none;opacity:.85} .map-attr{position:absolute;right:6px;bottom:3px;font-size:10.5px;color:var(--muted);background:var(--panel);opacity:.8;padding:0 4px;border-radius:3px;pointer-events:none}
+.map-box img{opacity:.76;object-fit:fill;max-width:none;inset:auto;pointer-events:none}
+#map-bg{pointer-events:none;opacity:.85} .map-attr{position:absolute;right:6px;bottom:3px;font-size:10.5px;color:var(--muted);background:var(--panel);opacity:.8;padding:0 4px;border-radius:3px;pointer-events:none;z-index:2}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) #map-bg{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9);opacity:.7} }
 :root[data-theme="dark"] #map-bg{filter:invert(1) hue-rotate(180deg) brightness(.8) contrast(.9);opacity:.7}
-.map-box::before{content:"";display:block;padding-top:var(--map-ratio,75%)}
+.map-play{display:flex;align-items:center;gap:10px;padding:7px 12px;border-top:1px solid var(--line);background:var(--panel);font-size:13px}
+#radar-play{min-height:34px;padding:5px 11px;font-size:13px;white-space:nowrap}
+.map-play input[type=range]{flex:1;min-width:60px;accent-color:var(--accent)}
+#radar-time{font:600 13px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+#map.map-fs{position:fixed;inset:0;z-index:60;background:var(--bg);padding:10px 14px;margin:0;display:flex;flex-direction:column;overflow:hidden}
+#map.map-fs .sec-h{margin-bottom:6px}
+#map.map-fs .panel{flex:1;display:flex;flex-direction:column;min-height:0}
+#map.map-fs .map-box{flex:1;height:auto!important;min-height:240px}
+#map.map-fs #map-lgd{display:none}
+#map-geo{pointer-events:none}
+#map-geo .bg-sea{fill:color-mix(in srgb,var(--accent) 9%,var(--mapbg))}
+#map-geo .bg-land{fill:var(--panel);opacity:.86;stroke:var(--line);stroke-width:1.4px;vector-effect:non-scaling-stroke}
+#map-geo .bg-hwy{fill:none;stroke:var(--muted);opacity:.32;stroke-width:1.4px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#map-svg .bg-city{fill:var(--muted);font-family:var(--f-body);font-weight:600;text-anchor:middle;paint-order:stroke;stroke:var(--panel);stroke-width:3.5px;pointer-events:none}
+#map-svg .u-frame{fill:color-mix(in srgb,var(--accent) 14%,transparent);stroke:var(--accent);stroke-width:2.2px;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;cursor:pointer}
+#map-svg .u-pill{cursor:pointer}
+#map-svg .u-pill rect{fill:var(--panel);stroke:var(--accent);stroke-width:2.5px;vector-effect:non-scaling-stroke}
+#map-svg .u-pill.t-w rect{stroke:var(--ok)} #map-svg .u-pill.t-c0 rect{stroke:var(--warn)} #map-svg .u-pill.t-c1 rect{stroke:var(--cold)} #map-svg .u-pill.t-c2 rect{stroke:var(--deep);fill:var(--deep)}
+#map-svg .u-pill text{font-family:var(--f-body);font-weight:700;text-anchor:middle;fill:var(--ink)}
+#map-svg .u-pill.t-c2 text{fill:var(--panel)}
 #map-svg .rd{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:7}
 #map-svg .rd-other{stroke:var(--line);stroke-width:4}
 #map-svg .rd.net{stroke-width:2.6px;opacity:.6} #map-svg .rd.net.rd-na,#map-svg .rd.net.rd-t-na{stroke:var(--muted);opacity:.35}
 #map-svg .rd-ok{stroke:var(--ok)} #map-svg .rd-warn{stroke:var(--warn)} #map-svg .rd-bad{stroke:var(--bad)} #map-svg .rd-na{stroke:var(--na)}
-#map-svg .place{fill:var(--muted);font:600 15px var(--f-body);text-anchor:middle;paint-order:stroke;stroke:var(--mapbg);stroke-width:4px}
+#map-svg .place{fill:var(--muted);font:600 15px var(--f-body);text-anchor:middle;paint-order:stroke;stroke:var(--mapbg);stroke-width:4px;pointer-events:none}
 #map-svg .mcam rect{fill:var(--panel);stroke:var(--ink);stroke-width:1.5;cursor:pointer}
 #map-svg .mcam:hover rect,#map-svg .mcam:focus rect{fill:var(--accent)}
 #map-svg .mst rect{stroke-width:2.5;fill:var(--panel)}
 #map-svg .mst circle{stroke-width:3;fill:var(--panel)}
 #map-svg .mst text{font:700 13px var(--f-mono);text-anchor:middle;fill:var(--ink)}
+#map-svg .mst.msel rect{stroke-width:4px}
 #map-svg .t-w rect,#map-svg .t-w circle{stroke:var(--ok)} #map-svg .t-c0 rect,#map-svg .t-c0 circle{stroke:var(--warn)} #map-svg .t-c1 rect,#map-svg .t-c1 circle{stroke:var(--cold)}
 #map-svg .t-c2 rect,#map-svg .t-c2 circle{stroke:var(--deep);fill:var(--deep)} #map-svg .t-c2 text{fill:var(--panel)} #map-svg .t-na rect,#map-svg .t-na circle{stroke:var(--na)}
 #map-svg .mwarn rect,#map-svg .mwarn circle{stroke:var(--bad);stroke-dasharray:5 3}
+.map-card{position:absolute;left:10px;bottom:10px;z-index:4;max-width:min(300px,calc(100% - 72px));background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.22);font-size:13px}
+.map-card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px}
+.map-card-h b{font-size:14px;line-height:1.25}
+.map-card-x{border:0;background:none;color:var(--muted);padding:0 4px;min-height:24px;font-size:15px;line-height:1}
+.map-card-v{display:flex;flex-wrap:wrap;gap:3px 10px;font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums;margin-bottom:7px}
+.map-card-v span{color:var(--muted);font-weight:400;font-family:var(--f-body)}
+.map-card-a{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.map-card-a button{min-height:30px;padding:4px 9px;font-size:12.5px}
 .map-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);padding:8px 12px}
 .map-legend i{display:inline-block;width:20px;height:13px;border-radius:999px;border:2.5px solid;vertical-align:-2px;margin-right:4px}
 .map-legend i.ln{width:18px;height:5px;border:0;border-radius:2px;vertical-align:middle}
@@ -318,13 +352,12 @@ body.wall .act h3{font-size:24px}
 .tab .dot{position:absolute;top:6px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--bg)}
 .tab .dot.warn{background:var(--warn)}
 body.wall .tabs{display:none}
-.map-box{touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.map-box.zoomed{touch-action:none;cursor:grab}
+.map-box.zoomed{touch-action:none}
 .map-box.dragging{cursor:grabbing}
-.map-box img{inset:auto}
-.map-zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
-.map-zoom button{width:42px;height:42px;min-height:42px;padding:0;font:700 20px/1 var(--f-body);box-shadow:0 1px 4px rgba(0,0,0,.22)}
-.map-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:var(--panel);padding:2px 8px;border-radius:4px;opacity:.9;pointer-events:none;z-index:2}
+.map-box.map-active{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:-2px}
+.map-zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.map-zoom button{width:40px;height:40px;min-height:40px;padding:0;font:700 19px/1 var(--f-body);box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.map-hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:var(--panel);padding:2px 8px;border-radius:4px;opacity:.92;pointer-events:none;z-index:2}
 #map-svg .rd,#map-svg .wk,#map-svg .mst rect,#map-svg .mst circle,#map-svg .mcam rect{vector-effect:non-scaling-stroke}
 #map-svg .rd{stroke-width:6px} #map-svg .rd.br{stroke-width:11px} #map-svg .rd-other{stroke-width:3.5px} #map-svg .wk{stroke-width:2.4px}
 #map-svg .mst rect{stroke-width:2.5px} #map-svg .mst circle{stroke-width:2.5px} #map-svg .mst{cursor:pointer}
@@ -357,11 +390,14 @@ body.wall .tabs{display:none}
   .status-line{padding:11px 12px 0} .status-line .sl-title{font-size:18px} .status-line .sl-sub{font-size:14px}
   .sl-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 -12px -1px}
   .fact{padding:8px 12px;border-bottom:1px solid var(--line)} .fact:nth-child(2n){border-right:0} .fact .v{font-size:17px} .fact .d{font-size:12px} .fact:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
-  .map-box::before{padding-top:0!important}
-  .map-box{height:max(360px,calc(100svh - 310px));max-height:none}
-  .map-ctrl{display:flex;flex-wrap:wrap;gap:6px 8px;padding:8px 10px;font-size:12.5px}
-  .map-ctrl input[type=range]{flex:1 1 120px;min-width:110px;max-width:100%}
-  #radar-time{flex:1 1 100%;font-size:12px}
+  .map-box{height:clamp(360px,54svh,500px)}
+  .map-ctrl{gap:6px 8px;padding:7px 9px;font-size:12.5px}
+  .map-ctrl-l,.map-ctrl-r{gap:5px 7px}
+  .map-ctrl select{font-size:12.5px;padding:4px 6px;min-height:32px}
+  .map-play{padding:6px 9px;gap:7px}
+  #radar-play{min-height:38px;padding:6px 10px;font-size:12.5px}
+  #radar-time{font-size:12px}
+  .map-card{left:8px;right:8px;bottom:8px;max-width:none}
   .map-legend{gap:6px 10px;font-size:11.5px}
   #map-svg .rd{stroke-width:4.5px} #map-svg .rd.br{stroke-width:8px}
   .cams-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center}
@@ -496,7 +532,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
 .linkbtn{border:0;min-height:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .linkbtn:hover{color:var(--accent)}
 .stc{cursor:pointer}
-.lgd summary{display:none;cursor:pointer;font-size:13px;color:var(--muted);padding:8px 12px;font-weight:600}
+.lgd summary{display:list-item;cursor:pointer;font-size:13px;color:var(--muted);padding:7px 12px;font-weight:600;border-top:1px solid var(--line)}
 #map-svg .mcl rect{fill:var(--accent);stroke:var(--panel);stroke-width:1.5px;vector-effect:non-scaling-stroke;cursor:pointer}
 #map-svg .mcl text{fill:var(--accent-ink);font-family:var(--f-mono);font-weight:700;text-anchor:middle;pointer-events:none}
 #map-svg .mcl:hover rect,#map-svg .mcl:focus rect{fill:var(--ink)}
@@ -707,20 +743,41 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <div class="sec-h"><h2>Tilannekartta</h2><span class="note">Asemat: tienpinta nyt · tiet: tarkka tiesääennuste lyhyinä pätkinä (sillat paksummalla) · tutka: Ilmatieteen laitos</span></div>
     <div class="panel">
       <div class="map-ctrl">
-        <label class="chk"><input type="checkbox" id="radar-on" checked> Sadetutka</label>
-        <button type="button" id="radar-play">Toista 1 h</button>
-        <input type="range" id="radar-t" min="0" max="12" step="1" value="12" aria-label="Tutkakuvan aika">
-        <span id="radar-time">–</span>
-        <label for="radar-mode" class="lg">Tutka</label><select id="radar-mode"><option value="dbz">Sadeintensiteetti</option><option value="type">Sadetyyppi (vesi / lumi)</option></select>
-        <label for="road-mode" class="lg">Tiet</label><select id="road-mode"><option value="temp">Tienpinta, alin 12 h</option></select>
-        <label class="chk"><input type="checkbox" id="works-map"> Toteutuneet työt</label><select id="works-hours" aria-label="Töiden aikaikkuna" title="Toteutuneiden töiden aikaikkuna (kartta ja työlista)"><option value="3">3 h</option><option value="6">6 h</option><option value="12">12 h</option><option value="24">24 h</option></select>
+        <div class="map-ctrl-l">
+          <div id="map-scope" role="group" aria-label="Kartan laajuus">
+            <button type="button" data-sc="urakka" aria-pressed="true">Urakka</button>
+            <button type="button" data-sc="sade" aria-pressed="false">Sadealue<span class="sc-dot" id="sade-dot" hidden></span></button>
+          </div>
+        </div>
+        <div class="map-ctrl-r">
+          <label class="chk"><input type="checkbox" id="radar-on" checked> Tutka</label>
+          <select id="radar-mode" aria-label="Tutkataso"><option value="dbz">Talvitutka</option><option value="type">Sadetyyppi</option></select>
+          <label class="chk"><input type="checkbox" id="works-map"> Työt</label><select id="works-hours" aria-label="Töiden aikaikkuna" title="Toteutuneiden töiden aikaikkuna (kartta ja työlista)"><option value="3">3 h</option><option value="6">6 h</option><option value="12">12 h</option><option value="24">24 h</option></select>
+          <button type="button" id="mz-fs" class="lg" aria-pressed="false" title="Koko näyttö" aria-label="Koko näyttö">⤢</button>
+        </div>
       </div>
-      <div class="map-box" id="map-box"><div class="map-zoom"><button type="button" id="mz-in" aria-label="Lähennä">+</button><button type="button" id="mz-out" aria-label="Loitonna">−</button><button type="button" id="mz-reset" aria-label="Koko alue" title="Koko alue">⤢</button></div><span class="map-hint" id="map-hint">Kaksoisnapautus tai +/− lähentää</span><img id="radar-img" alt="" hidden><svg id="map-svg" role="img" aria-label="Urakka-alueen kartta: tiesääasemat, kelikamerat ja reittiosuudet"></svg></div>
-      <details class="lgd" id="map-lgd" open><summary>Selite</summary><div class="map-legend">
-        <span class="lg-g"><b>Asemat, tie nyt</b> <i style="border-color:var(--ok)"></i>yli +2 <i style="border-color:var(--warn)"></i>0…+2 <i style="border-color:var(--cold)"></i>−2…0 <i style="border-color:var(--cold);background:var(--cold)"></i>alle −2 °C <i style="border-color:var(--bad);border-style:dashed"></i>varoitus <i style="border-color:var(--na);border-style:dashed"></i>vika</span>
+      <div class="map-box" id="map-box">
+        <div class="map-zoom">
+          <button type="button" id="mz-in" aria-label="Lähennä">+</button>
+          <button type="button" id="mz-out" aria-label="Loitonna">−</button>
+          <button type="button" id="mz-reset" aria-label="Palauta koko näkymä" title="Palauta koko näkymä">↺</button>
+        </div>
+        <span class="map-hint" id="map-hint">Klikkaa karttaa tai Ctrl+rulla zoomaa</span>
+        <div class="map-card" id="map-card" hidden></div>
+        <svg id="map-geo" aria-hidden="true"></svg>
+        <img id="radar-img" alt="" hidden>
+        <svg id="map-svg" role="img" aria-label="Urakka-alueen ja sadealueen kartta: tiesääasemat, kelikamerat, reittiosuudet ja sadetutka"></svg>
+      </div>
+      <div class="map-play">
+        <button type="button" id="radar-play">▶ Toista 2 h</button>
+        <input type="range" id="radar-t" min="0" max="12" step="1" value="12" aria-label="Tutkakuvan aika (2 h)">
+        <span id="radar-time">–</span>
+      </div>
+      <details class="lgd" id="map-lgd"><summary>Selite</summary><div class="map-legend">
+        <span class="lg-g"><b>Asemat, tie nyt</b> <i style="border-color:var(--ok)"></i>yli +2 <i style="border-color:var(--warn)"></i>0…+2 <i style="border-color:var(--cold)"></i>−2…0 <i style="border-color:var(--deep);background:var(--deep)"></i>alle −2 °C <i style="border-color:var(--bad);border-style:dashed"></i>varoitus <i style="border-color:var(--na);border-style:dashed"></i>vika</span>
         <span class="lg-g"><b>Tiet</b> <span id="lg-road"></span></span>
         <span class="lg-g"><b>Työt</b> <i class="ln" style="background:var(--salt)"></i>suolaus <i class="ln" style="background:var(--plow)"></i>auraus <i class="ln" style="background:repeating-linear-gradient(90deg,var(--sand) 0 5px,transparent 5px 8px)"></i>hiekoitus <i class="ln" style="background:var(--level)"></i>tasaus <span class="muted">(kirkas &lt; 2 h · haalea 2–6 h+)</span></span>
-        <span class="lg-g">▭ kelikamera – näkyy lähennettäessä <span id="radar-legend"></span></span>
+        <span class="lg-g">▭ kelikamera – näkyy lähennettäessä · <span id="radar-legend"></span></span>
       </div></details>
     </div>
   </section>
@@ -849,7 +906,7 @@ const URAKAT = {
     fcSections:['00003_101_000_0','00003_101_001_0','00004_101_000_0','00004_103_000_0','00007_001_000_0',
       '00045_001_000_0','00045_002_000_0','00050_003_000_0','00050_006_000_0','00101_001_000_0','00101_006_000_0'], fineRoads:null,
     fmi:'60.30,24.97', fmiLbl:'60,30 N 24,97 E', obs:{fmisid:100968, name:'Helsinki-Vantaan lentoasema', gen:'Helsinki-Vantaan'},
-    map:{w:24.60, e:25.40, s:60.16, n:60.46}, center:[25.0, 60.305],
+    map:{w:24.60, e:25.40, s:60.16, n:60.46}, radarMap:{w:20.6, e:28.8, s:59.2, n:61.6}, hclass:'Radar:radar_fivih_ppi_hclass', center:[25.0, 60.305],
     places:[['Tikkurila',25.044,60.292],['Lentoasema',24.963,60.317],['Myyrmäki',24.853,60.262],['Kivistö',24.85,60.316],
       ['Hakunila',25.108,60.279],['Korso',25.08,60.35],['Kerava',25.105,60.403],['Helsinki',24.941,60.171],['Leppävaara',24.813,60.219],['Itäkeskus',25.082,60.21]],
     locs:[['Martinlaakso',24.85,60.279],['Koivukylä',25.06,60.32],['Aviapolis',24.96,60.305],['Malmi',25.01,60.25],
@@ -861,7 +918,7 @@ const URAKAT = {
     bbox:{xMin:22.75, yMin:60.05, xMax:23.85, yMax:60.62}, fcBbox:'xMin=22.8&yMin=60.08&xMax=23.82&yMax=60.6',
     fcSections:['00001_022_000_0'], fineRoads:[1,52,110,183,186,224],
     fmi:'60.385,23.125', fmiLbl:'60,39 N 23,13 E', obs:{fmisid:100955, name:'Salo Kärkkä', gen:'Salo Kärkän'},
-    map:{w:22.80, e:23.82, s:60.08, n:60.60}, center:[23.13, 60.385],
+    map:{w:22.80, e:23.82, s:60.08, n:60.60}, radarMap:{w:18.8, e:26.8, s:59.1, n:61.7}, hclass:'Radar:radar_fikor_ppi_hclass', center:[23.13, 60.385],
     places:[['Salo',23.128,60.385],['Perniö',23.136,60.204],['Halikko',23.07,60.407],['Muurla',23.287,60.36],['Kisko',23.48,60.236],['Suomusjärvi',23.64,60.36],['Kiikala',23.53,60.46]],
     locs:[],
     areaRe:/varsinais-suomi|egentliga finland|salo|perniö|halikko|muurla|kisko|suomusjärvi|kiikala/i,
@@ -870,7 +927,7 @@ const URAKAT = {
     bbox:{xMin:24.88, yMin:60.14, xMax:25.20, yMax:60.28}, fcBbox:'xMin=24.88&yMin=60.14&xMax=25.2&yMax=60.28',
     fcSections:[], fineRoads:[3,4,7], stSegs:true,
     fmi:'60.195,25.035', fmiLbl:'60,195 N 25,035 E', obs:{fmisid:101004, name:'Helsinki Kumpula', gen:'Helsinki Kumpulan'},
-    map:{w:24.88, e:25.20, s:60.14, n:60.28}, center:[25.035, 60.195],
+    map:{w:24.88, e:25.20, s:60.14, n:60.28}, radarMap:{w:20.6, e:28.8, s:59.2, n:61.6}, hclass:'Radar:radar_fivih_ppi_hclass', center:[25.035, 60.195],
     places:[['Kulosaari',25.00,60.187],['Herttoniemi',25.03,60.195],['Herttoniemenranta',25.045,60.187],['Roihuvuori',25.055,60.200],['Tammisalo',25.07,60.185],['Laajasalo',25.05,60.165],['Itäkeskus',25.08,60.21]],
     locs:[],
     areaRe:/uusimaa|helsinki|helsingfors|pääkaupunkiseu|nyland/i,
@@ -2413,28 +2470,97 @@ applyWall();
 
 const tempCls = v => v==null ? 'na' : v<=-2 ? 'c2' : v<=0 ? 'c1' : v<=2 ? 'c0' : 'w';
 const secMin = s => { const v = (s.forecasts||[]).map(f=>f.roadTemperature).filter(x=>x != null); return v.length ? Math.min(...v) : null; };
+const GEO_LAND = [
+  [[17.0,63.5],[31.5,63.5],[31.5,60.0],[29.7,60.0],[29.1,60.22],[28.75,60.68],[28.35,60.56],[27.71,60.50],[27.19,60.55],[26.94,60.44],[26.45,60.42],[26.22,60.41],[25.88,60.34],[25.66,60.31],[25.32,60.24],[25.12,60.19],[24.95,60.15],[24.68,60.15],[24.40,59.97],[24.22,60.04],[24.00,60.03],[23.65,59.98],[23.43,59.95],[23.16,59.87],[22.97,59.81],[22.84,59.92],[22.65,60.05],[22.42,60.18],[22.25,60.30],[22.15,60.42],[21.82,60.45],[21.52,60.50],[21.36,60.58],[21.35,60.80],[21.45,61.13],[21.42,61.40],[21.55,61.62],[21.42,62.05],[21.25,62.55],[21.20,63.0],[17.0,63.5]],
+  [[19.55,60.22],[19.95,60.38],[20.30,60.30],[20.22,60.06],[19.90,60.05],[19.58,60.12],[19.55,60.22]],
+  [[23.45,58.65],[23.54,58.95],[23.75,59.22],[24.06,59.37],[24.45,59.43],[24.75,59.45],[25.15,59.52],[25.72,59.62],[26.35,59.58],[26.95,59.46],[27.60,59.42],[28.04,59.47],[28.55,59.75],[29.50,59.95],[31.50,59.95],[31.50,57.80],[23.45,57.80],[23.45,58.65]],
+  [[22.20,58.92],[22.70,59.07],[23.02,58.90],[22.70,58.72],[22.25,58.80],[22.20,58.92]],
+  [[21.90,58.42],[22.65,58.63],[23.35,58.55],[23.10,58.32],[22.50,58.20],[22.05,58.18],[21.90,58.42]]
+];
+const GEO_HWY = [
+  [[22.27,60.45],[23.13,60.39],[24.07,60.25],[24.94,60.22]],
+  [[21.79,61.48],[22.70,61.18],[23.62,60.81],[24.32,60.41],[24.94,60.25]],
+  [[23.76,61.50],[24.12,61.22],[24.46,61.00],[24.86,60.63],[24.94,60.22]],
+  [[25.75,62.24],[25.66,61.20],[25.66,60.98],[25.32,60.63],[25.05,60.25]],
+  [[25.05,60.25],[25.66,60.39],[26.22,60.46],[26.94,60.49],[27.19,60.57],[27.86,60.60]],
+  [[26.22,60.46],[26.70,60.87],[28.19,61.06]],
+  [[22.27,60.45],[21.51,61.13],[21.79,61.48]],
+  [[22.27,60.45],[23.06,60.85],[23.76,61.50]],
+  [[21.51,61.13],[22.75,61.34],[23.76,61.50],[25.66,60.98],[26.70,60.87]],
+  [[22.97,59.83],[23.43,59.98],[24.07,60.25],[24.86,60.63],[25.32,60.63],[25.66,60.39]]
+];
+const GEO_CITIES = [
+  ['Turku',22.27,60.45],['Salo',23.13,60.39],['Lohja',24.07,60.25],['Hanko',22.97,59.82],
+  ['Pori',21.79,61.48],['Rauma',21.51,61.13],['Tampere',23.76,61.50],['Hämeenlinna',24.46,61.00],
+  ['Hyvinkää',24.86,60.63],['Lahti',25.66,60.98],['Kouvola',26.70,60.87],['Kotka',26.94,60.46],
+  ['Lappeenranta',28.19,61.06],['Porvoo',25.66,60.39],['Helsinki',24.94,60.17],['Tallinna',24.75,59.44],['Maarianhamina',19.93,60.10]
+];
+const WIDE_FRAME = {w:17.2, e:30.4, s:58.3, n:62.5};
+const SADE_BOX = U.radarMap || {w:20.6, e:28.8, s:59.2, n:61.6};
+const geoPolyD = pts => pts.map((c,i)=>(i?'L':'M')+px(c[0]).toFixed(1)+' '+py(c[1]).toFixed(1)).join(' ')+' Z';
+const geoLineD = pts => pts.map((c,i)=>(i?'L':'M')+px(c[0]).toFixed(1)+' '+py(c[1]).toFixed(1)).join(' ');
+const GEO_LAND_SVG = GEO_LAND.map(p=>'<path class="bg-land" d="'+geoPolyD(p)+'"/>').join('');
+const GEO_HWY_SVG = GEO_HWY.map(l=>'<path class="bg-hwy" d="'+geoLineD(l)+'"/>').join('');
+
+let mapScope = 'urakka';
+let viewInit = false, userMoved = false, mapActive = false, mapSelSt = null;
 const view = {x:0, y:0, w:MAP_W, h:MAP_H};
-const boxRatio = () => { const b = $('#map-box'); return b.clientWidth && b.clientHeight ? b.clientHeight/b.clientWidth : MAP_H/MAP_W; };
-function clampView(){
-  view.w = Math.max(MAP_W/8, Math.min(MAP_W, view.w)); view.h = view.w * boxRatio();
-  view.x = Math.max(0, Math.min(MAP_W - view.w, view.x));
-  view.y = view.h >= MAP_H ? (MAP_H - view.h)/2 : Math.max(0, Math.min(MAP_H - view.h, view.y));
+let baseView = {x:0, y:0, w:MAP_W, h:MAP_H};
+const boxRatio = () => { const b = $('#map-box'); return b && b.clientWidth && b.clientHeight ? b.clientHeight/b.clientWidth : MAP_H/MAP_W; };
+function urakkaBox(){
+  let {w, e, s, n} = MAP;
+  for(const st of (state.stations||[])){ if(!st.lon || !st.lat) continue;
+    w = Math.min(w, st.lon - 0.04); e = Math.max(e, st.lon + 0.04);
+    s = Math.min(s, st.lat - 0.02); n = Math.max(n, st.lat + 0.025); }
+  return {w, e, s, n};
 }
-let viewInit = false;
+function padGeoBox(b, fx, fy){
+  const cx = (b.w+b.e)/2, cy = (b.s+b.n)/2, hw = (b.e-b.w)/2*fx, hh = (b.n-b.s)/2*fy;
+  return {w:Math.max(16.2, cx-hw), e:Math.min(31.2, cx+hw), s:Math.max(57.9, cy-hh), n:Math.min(64.5, cy+hh)};
+}
+function radarBoxFor(sc){ return sc === 'sade' ? padGeoBox(SADE_BOX, 1.48, 2.2) : padGeoBox(MAP, 2.35, 1.85); }
+function maxViewW(){ return (px(WIDE_FRAME.e) - px(WIDE_FRAME.w)) * 1.05; }
+function clampView(){
+  const ar = boxRatio(), maxW = maxViewW();
+  view.w = Math.max(MAP_W/8, Math.min(maxW, view.w)); view.h = view.w * ar;
+  const fx0 = px(WIDE_FRAME.w), fx1 = px(WIDE_FRAME.e), fy0 = py(WIDE_FRAME.n), fy1 = py(WIDE_FRAME.s);
+  view.x = view.w >= fx1 - fx0 ? (fx0 + fx1 - view.w)/2 : Math.max(fx0, Math.min(fx1 - view.w, view.x));
+  view.y = view.h >= fy1 - fy0 ? (fy0 + fy1 - view.h)/2 : Math.max(fy0, Math.min(fy1 - view.h, view.y));
+}
+function fitGeo(b, pad){
+  const x0 = px(b.w), x1 = px(b.e), y0 = py(b.n), y1 = py(b.s);
+  const bw = (x1 - x0)*(1 + 2*pad), bh = (y1 - y0)*(1 + 2*pad), cx = (x0 + x1)/2, cy = (y0 + y1)/2;
+  const ar = boxRatio();
+  let vw = bw, vh = bh;
+  if(bw/bh < 1/ar){ vh = bh; vw = bh / ar; } else { vw = bw; vh = bw * ar; }
+  view.w = vw; view.h = vh; view.x = cx - vw/2; view.y = cy - vh/2;
+  clampView();
+  baseView = {...view};
+}
+function fitScope(sc){
+  userMoved = false;
+  fitGeo(sc === 'sade' ? SADE_BOX : urakkaBox(), sc === 'sade' ? 0.02 : 0.05);
+  applyView(); scheduleMap();
+}
+function isZoomedIn(){ return view.w < baseView.w * 0.94; }
 const SVGNS = 'http://www.w3.org/2000/svg';
 const bgS = U.bg ? (()=>{ const g = document.createElementNS(SVGNS, 'svg'); g.id = 'map-bg'; g.setAttribute('aria-hidden', 'true');
   $('#radar-img').before(g); const a = document.createElement('span'); a.className = 'map-attr'; a.textContent = U.bg.attr; $('#map-box').append(a);
-  return {svg:g, k:null, cur:null, have:new Map()}; })() : null;
+  return {svg:g, attr:a, k:null, cur:null, have:new Map()}; })() : null;
 function renderBg(){
   if(!bgS) return;
+  const show = mapScope === 'urakka';
+  bgS.svg.style.display = show ? '' : 'none';
+  if(bgS.attr) bgS.attr.hidden = !show;
+  if(!show) return;
   const {u} = mapScreen(), dpr = Math.min(window.devicePixelRatio || 1, 3);
   const k = Math.max(0, Math.min(6, Math.round(Math.log2(250*dpr/(512*u))))), S = 250 / 2**k;
   if(k !== bgS.k){ const old = bgS.cur, g = document.createElementNS(SVGNS, 'g'); bgS.svg.append(g); bgS.cur = g; bgS.k = k; bgS.have = new Map();
     for(const o of [...bgS.svg.children]) if(o !== g && o !== old) o.remove();
     if(old){ let left = 0; const done = () => { if(--left <= 0 && old.isConnected && bgS.cur === g) old.remove(); }; g._done = () => { left++; return done; }; setTimeout(()=>{ if(bgS.cur === g) old.remove(); }, 4000); } }
-  const g = bgS.cur, x1 = Math.min(MAP_W, view.x + view.w), y0 = Math.max(0, view.y), y1 = Math.min(MAP_H, view.y + view.h);
+  const g = bgS.cur, x0 = Math.max(0, view.x), x1 = Math.min(MAP_W, view.x + view.w), y0 = Math.max(0, view.y), y1 = Math.min(MAP_H, view.y + view.h);
   const lon = x => MAP.w + x/MAP_W*(MAP.e-MAP.w), lat = y => MAP.n - y/MAP_H*(MAP.n-MAP.s);
-  for(let i = Math.floor(view.x/S); i*S < x1; i++) for(let j = Math.floor(y0/S); j*S < y1; j++){
+  for(let i = Math.floor(x0/S); i*S < x1; i++) for(let j = Math.floor(y0/S); j*S < y1; j++){
     const id = i+':'+j; if(bgS.have.has(id)) continue;
     const im = document.createElementNS(SVGNS, 'image'), x = i*S, y = j*S;
     im.setAttribute('x', x); im.setAttribute('y', y); im.setAttribute('width', S); im.setAttribute('height', S); im.setAttribute('preserveAspectRatio', 'none');
@@ -2445,28 +2571,124 @@ function renderBg(){
   }
 }
 function mapScreen(){ const bw = $('#map-box').clientWidth || 1000; return {bw, u: view.w / bw, phone: bw < 700}; }
+function positionRadar(){
+  const img = $('#radar-img'), rb = radar.box || radarBoxFor(mapScope);
+  if(!img || !rb) return;
+  const rx0 = px(rb.w), ry0 = py(rb.n), rw = px(rb.e) - rx0, rh = py(rb.s) - ry0;
+  img.style.left = ((rx0 - view.x)/view.w*100)+'%';
+  img.style.top = ((ry0 - view.y)/view.h*100)+'%';
+  img.style.width = (rw/view.w*100)+'%';
+  img.style.height = (rh/view.h*100)+'%';
+}
 function applyView(){
-  $('#map-svg').setAttribute('viewBox', view.x.toFixed(2)+' '+view.y.toFixed(2)+' '+view.w.toFixed(2)+' '+view.h.toFixed(2));
-  if(bgS) bgS.svg.setAttribute('viewBox', $('#map-svg').getAttribute('viewBox'));
-  const img = $('#radar-img');
-  img.style.left = (-view.x/view.w*100)+'%'; img.style.top = (-view.y/view.h*100)+'%'; img.style.width = (MAP_W/view.w*100)+'%'; img.style.height = (MAP_H/view.h*100)+'%';
-  $('#map-box').classList.toggle('zoomed', view.w < MAP_W - 0.5);
+  const vb = view.x.toFixed(2)+' '+view.y.toFixed(2)+' '+view.w.toFixed(2)+' '+view.h.toFixed(2);
+  $('#map-svg').setAttribute('viewBox', vb);
+  if($('#map-geo')) $('#map-geo').setAttribute('viewBox', vb);
+  if(bgS) bgS.svg.setAttribute('viewBox', vb);
+  positionRadar();
+  $('#map-box').classList.toggle('zoomed', isZoomedIn());
 }
 function setView(w, cx, cy){
+  userMoved = true;
   const fx = (cx - view.x) / view.w, fy = (cy - view.y) / view.h;
-  w = Math.max(MAP_W/8, Math.min(MAP_W, w)); const h = w * boxRatio();
+  w = Math.max(MAP_W/8, Math.min(maxViewW(), w)); const h = w * boxRatio();
   view.x = cx - fx*w; view.y = cy - fy*h; view.w = w; clampView();
   applyView(); scheduleMap();
 }
+function closeMapCard(){
+  mapSelSt = null;
+  const el = $('#map-card'); if(el){ el.hidden = true; el.innerHTML = ''; }
+  document.querySelectorAll('#map-svg .mst.msel').forEach(g=>g.classList.remove('msel'));
+}
+function openMapCard(stId){
+  const st = (state.stations||[]).find(s=>String(s.id) === String(stId)), el = $('#map-card');
+  if(!st || !el){ closeMapCard(); return; }
+  mapSelSt = String(st.id);
+  const r = svv(st,'TIE_1'), ta = svv(st,'ILMA'), td = svv(st,'KASTEPISTE'), keli = svd(st,'KELI_1') || '–';
+  const fr = (st.values && (st.values.KITKA1_LUKU || st.values.KITKA1)) ? (st.values.KITKA1_LUKU || st.values.KITKA1).value : null;
+  const sl = (state.slipList||[]).find(x=>String(x.st.id) === String(st.id));
+  const rows12 = sl && sl.rows ? sl.rows.filter(c=>c.lead == null || c.lead <= 12.01) : [];
+  let mx = null; for(const c of rows12) if(c.idx != null && (!mx || c.idx > mx.idx)) mx = c;
+  const cam = (state.cams||[]).find(c=>String(c.nearestWs) === String(st.id));
+  const iss = stationIssues(st);
+  el.innerHTML = '<div class="map-card-h"><b>'+esc(st.name)+'</b><button type="button" class="map-card-x" id="mc-close" aria-label="Sulje">✕</button></div>'
+    + '<div class="map-card-v">'
+    + '<div><span>Tie</span> '+(iss.ok && r != null ? n1(r)+' °C' : '?')+'</div>'
+    + '<div><span>Ilma</span> '+(ta != null ? n1(ta)+' °C' : '–')+'</div>'
+    + '<div><span>Kp</span> '+(td != null ? n1(td)+' °C' : '–')+'</div>'
+    + (fr != null ? '<div><span>Kitka</span> '+n2(fr)+'</div>' : '')
+    + '<div><span>Keli</span> '+esc(keli)+'</div>'
+    + (mx ? '<div><span>Indeksi 12 h</span> <span class="badge b-'+(mx.idx>=80?'bad':mx.idx>=50?'warn':'ok')+'">'+mx.idx+'</span></div>' : '')
+    + '</div>'
+    + '<div class="map-card-a"><button type="button" class="primary" data-go-mg="'+st.id+'">Avaa meteogrammi →</button>'
+    + (cam ? '<button type="button" data-go-cam="'+esc(cam.id)+'">Kamera</button>' : '')
+    + '</div>';
+  el.hidden = false;
+  document.querySelectorAll('#map-svg .mst').forEach(g=>g.classList.toggle('msel', g.dataset.st === mapSelSt));
+}
+function updateSadeDot(){
+  const d = $('#sade-dot'); if(!d) return;
+  const wet = !!(state.radarType && state.radarType.wet && ageMin(state.radarType.t) <= 30)
+    || !!(typeof POH !== 'undefined' && POH && POH.radar && POH.radar.wet);
+  d.hidden = !wet;
+}
+function setMapScope(sc){
+  if(sc !== 'sade') sc = 'urakka';
+  if(mapScope === sc){ fitScope(sc); return; }
+  mapScope = sc;
+  closeMapCard();
+  document.querySelectorAll('#map-scope button[data-sc]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.sc === sc)));
+  fitScope(sc);
+  loadRadar(true);
+}
+if($('#map-scope')) $('#map-scope').addEventListener('click', e=>{ const b = e.target.closest('button[data-sc]'); if(b) setMapScope(b.dataset.sc); });
+if($('#map-card')) $('#map-card').addEventListener('click', e=>{
+  if(e.target.closest('#mc-close')){ closeMapCard(); return; }
+  const mgB = e.target.closest('[data-go-mg]'); if(mgB){ openMg(mgB.dataset.goMg); return; }
+  const camB = e.target.closest('[data-go-cam]'); if(camB){ openLb(camB.dataset.goCam); return; }
+});
+let geoScopeDrawn = '';
+function renderGeo(){
+  const g = $('#map-geo'); if(!g || geoScopeDrawn === mapScope) return;
+  geoScopeDrawn = mapScope;
+  const seaX = px(WIDE_FRAME.w) - 2000, seaY = py(WIDE_FRAME.n) - 2000, seaW = px(WIDE_FRAME.e) - px(WIDE_FRAME.w) + 4000, seaH = py(WIDE_FRAME.s) - py(WIDE_FRAME.n) + 4000;
+  g.innerHTML = '<rect class="bg-sea" x="'+seaX.toFixed(0)+'" y="'+seaY.toFixed(0)+'" width="'+seaW.toFixed(0)+'" height="'+seaH.toFixed(0)+'"/>'
+    + GEO_LAND_SVG + (mapScope === 'sade' ? GEO_HWY_SVG : '');
+}
 let mapRaf = 0; const scheduleMap = () => { if(!mapRaf) mapRaf = requestAnimationFrame(()=>{ mapRaf = 0; renderMap(); }); };
 function renderMap(){
-  const svg = $('#map-svg');
-  if(!viewInit && $('#map-box').clientWidth){ viewInit = true;
-    if($('#map-box').clientWidth < 700){ view.w = Math.min(MAP_W*0.62, MAP_H*0.95/boxRatio()); view.x = px(U.center[0]) - view.w/2; view.y = py(U.center[1]) - view.w*boxRatio()/2; } }
-  clampView(); applyView(); renderBg();
+  const svg = $('#map-svg'), box = $('#map-box');
+  if(!svg || !box) return;
+  if(!viewInit && box.clientWidth && box.clientHeight){ viewInit = true; fitGeo(mapScope === 'sade' ? SADE_BOX : urakkaBox(), mapScope === 'sade' ? 0.02 : 0.05); }
+  else if(viewInit && !userMoved && box.clientWidth && box.clientHeight){ fitGeo(mapScope === 'sade' ? SADE_BOX : urakkaBox(), mapScope === 'sade' ? 0.02 : 0.05); }
+  clampView(); renderGeo(); applyView(); renderBg(); updateSadeDot();
   const {u, phone} = mapScreen();
-  const R = (phone ? 14 : 19) * u, FS = R * 0.76, PF = (phone ? 12 : 15) * u;
+  const R = (phone ? 14 : 19) * u, PF = (phone ? 12 : 14.5) * u;
   let s = '';
+
+  if(mapScope === 'sade'){
+    const fx = px(MAP.w), fy = py(MAP.n), fw = px(MAP.e) - fx, fh = py(MAP.s) - fy;
+    s += '<rect class="u-frame" data-go-urakka="1" x="'+fx.toFixed(1)+'" y="'+fy.toFixed(1)+'" width="'+fw.toFixed(1)+'" height="'+fh.toFixed(1)+'" rx="'+(6*u).toFixed(1)+'"><title>'+esc(U.name)+' – napauta siirtyäksesi urakkanäkymään</title></rect>';
+    const ux = px(U.center[0]), uy = py(U.center[1]);
+    const cfs = (phone ? 10 : 13) * u;
+    for(const [nm, lon, lat] of GEO_CITIES){
+      const cx = px(lon), cy = py(lat);
+      if(Math.abs(cx - ux) < 58*u && Math.abs(cy - uy) < 28*u) continue;
+      s += '<text class="bg-city" style="font-size:'+cfs.toFixed(2)+'px;stroke-width:'+(3.5*u).toFixed(2)+'px" x="'+cx.toFixed(1)+'" y="'+cy.toFixed(1)+'">'+esc(nm)+'</text>';
+    }
+    const okR = okStations().map(st=>svv(st,'TIE_1')).filter(v=>v!=null);
+    const mnR = okR.length ? Math.min(...okR) : null;
+    const pLbl = U.name + (mnR != null ? ' ' + (mnR > 0.05 ? '+' : '') + n1(mnR) + '°' : '');
+    const pfs = (phone ? 12 : 13.5) * u, ph = (phone ? 24 : 28) * u, pw = Math.max(76*u, pLbl.length*pfs*0.64 + 18*u);
+    const py0 = fy - ph*0.65;
+    s += '<g class="u-pill t-'+tempCls(mnR)+'" data-go-urakka="1" tabindex="0" role="button" aria-label="Avaa '+esc(U.name)+' -urakkanäkymä">'
+      + '<rect x="'+(ux-pw/2).toFixed(1)+'" y="'+(py0-ph/2).toFixed(1)+'" width="'+pw.toFixed(1)+'" height="'+ph.toFixed(1)+'" rx="'+(ph*0.48).toFixed(1)+'"/>'
+      + '<text style="font-size:'+pfs.toFixed(2)+'px" x="'+ux.toFixed(1)+'" y="'+(py0+pfs*0.35).toFixed(2)+'">'+esc(pLbl)+'</text>'
+      + '<title>'+esc(U.name)+(mnR != null ? ' · kylmin tienpinta nyt '+n1(mnR)+' °C' : '')+'\nNapauta avataksesi urakkanäkymän</title></g>';
+    svg.innerHTML = s;
+    return;
+  }
+
   if(!U.noRoads) s += netSvg();
   const fcById = {}; (state.fc||[]).forEach(x=>fcById[x.id]=x);
   const lineD = coords => coords.map((c,i)=>(i?'L':'M')+px(c[0]).toFixed(1)+' '+py(c[1]).toFixed(1)).join(' ');
@@ -2500,7 +2722,7 @@ function renderMap(){
     const hit = stPts.filter(([sx,sy])=>Math.abs(sx-x) <= hw && Math.abs(sy-(y-PF*0.35)) <= PF*0.6 + PH*0.65);
     if(hit.length) y = Math.min(...hit.map(q=>q[1])) - PH*0.95;
     s += '<text class="place" style="font-size:'+PF.toFixed(2)+'px;stroke-width:'+(4*u).toFixed(2)+'px" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'">'+esc(n)+'</text>'; }
-  const cl = [], CR = (phone ? 30 : 26) * u, camsOn = view.w <= (phone ? Math.min(MAP_W*0.62, MAP_H*0.95/boxRatio())*0.75 : MAP_W*0.5);
+  const cl = [], CR = (phone ? 30 : 26) * u, camsOn = view.w <= baseView.w * 0.62;
   for(const c of (camsOn ? state.cams : [])){ if(!c.lon) continue; const x = px(c.lon), y = py(c.lat);
     const g = cl.find(k=>Math.hypot(k.x-x, k.y-y) <= CR); if(g){ g.c.push(c); g.x = (g.x*(g.c.length-1)+x)/g.c.length; g.y = (g.y*(g.c.length-1)+y)/g.c.length; } else cl.push({x, y, c:[c]}); }
   for(const k of cl){
@@ -2529,96 +2751,163 @@ function renderMap(){
     const tw = Math.max(PW, (lbl.length * TFS * 0.64) + 10 * u), th = PH;
     const shift = Math.hypot(x - n.ox, y - n.oy);
     const lead = shift > PH * 0.45 ? '<line x1="'+n.ox.toFixed(1)+'" y1="'+n.oy.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--muted)" stroke-width="'+(1.5*u).toFixed(2)+'" opacity=".7"/><circle cx="'+n.ox.toFixed(1)+'" cy="'+n.oy.toFixed(1)+'" r="'+(2.6*u).toFixed(2)+'" fill="var(--muted)" opacity=".75"/>' : '';
-    s += '<g class="mst t-'+tempCls(r)+(warn?' mwarn':'')+(iss.ok?'':' mfault')+(iss.off?' moff':'')+'" data-st="'+st.id+'">'+lead
+    s += '<g class="mst t-'+tempCls(r)+(warn?' mwarn':'')+(iss.ok?'':' mfault')+(iss.off?' moff':'')+(String(st.id) === mapSelSt ? ' msel' : '')+'" data-st="'+st.id+'" tabindex="0" role="button">'+lead
       + '<rect x="'+(x-tw/2).toFixed(1)+'" y="'+(y-th/2).toFixed(1)+'" width="'+tw.toFixed(1)+'" height="'+th.toFixed(1)+'" rx="'+(th*0.46).toFixed(1)+'"/>'
       + '<text style="font-size:'+TFS.toFixed(2)+'px" x="'+x.toFixed(1)+'" y="'+(y+TFS*0.36).toFixed(2)+'">'+lbl+'</text>'
       + '<title>'+esc(st.name)+'\nTie '+n1(r)+' °C · ilma '+n1(svv(st,'ILMA'))+' °C · kastepiste '+n1(svv(st,'KASTEPISTE'))+' °C\n'+esc(svd(st,'KELI_1'))+(warn?' · '+esc(svd(st,'VAROITUS_1')):'')+(iss.off?'\nPois käytöstä: '+esc(offTxt(iss.off)):iss.ok?'':'\nTarkista: '+esc(iss.crit.join(', ')))+'</title></g>';
   }
   svg.innerHTML = s;
+  if(mapSelSt && !$('#map-card').hidden) openMapCard(mapSelSt);
 }
 (function mapGestures(){
-  const box = $('#map-box'), pts = new Map(); let start = null, moved = false, lastTap = 0, downCam = null, tapCam = null;
+  const box = $('#map-box'), pts = new Map(); let start = null, moved = false, lastTap = 0, downItem = null, tapItem = null;
   const toMap = (cx, cy) => { const r = box.getBoundingClientRect(); return [view.x + (cx - r.left)/r.width*view.w, view.y + (cy - r.top)/r.height*view.h]; };
   const snap = () => { const a = [...pts.values()]; const c = a.length > 1 ? [(a[0].x+a[1].x)/2, (a[0].y+a[1].y)/2] : [a[0].x, a[0].y];
     return {n:a.length, c, d: a.length > 1 ? Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y) : 0, view:{...view}, m: toMap(c[0], c[1])}; };
-  box.addEventListener('pointerdown', e=>{ if(e.target.closest('.map-zoom')) return; if(e.isPrimary) pts.clear(); pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
-    if(pts.size === 1){ moved = false; const g = e.target.closest('.mcam'), k = e.target.closest('.mcl'), m = e.target.closest('.mst'); downCam = g ? g.dataset.cam : k ? {x:Number(k.dataset.x), y:Number(k.dataset.y)} : m ? {st:m.dataset.st} : null; }
-    if(pts.size === 2 || box.classList.contains('zoomed')){ try{ box.setPointerCapture(e.pointerId); }catch(_){} }
-    start = snap(); });
-  box.addEventListener('pointermove', e=>{ if(!pts.has(e.pointerId) || !start) return; pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  const setActive = on => { mapActive = !!on; box.classList.toggle('map-active', mapActive); };
+  const hideHint = () => { const h = $('#map-hint'); if(h) h.hidden = true; };
+  if('ontouchstart' in window && $('#map-hint')) $('#map-hint').textContent = 'Kahden sormen nipistys zoomaa';
+  box.addEventListener('pointerdown', e=>{
+    if(e.target.closest('.map-zoom, .map-card')) return;
+    if(e.pointerType === 'mouse') setActive(true);
+    if(e.isPrimary) pts.clear();
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY, type:e.pointerType});
+    if(pts.size === 1){
+      moved = false;
+      const g = e.target.closest('.mcam'), k = e.target.closest('.mcl'), m = e.target.closest('.mst'), gu = e.target.closest('[data-go-urakka]');
+      downItem = g ? {cam:g.dataset.cam} : k ? {x:Number(k.dataset.x), y:Number(k.dataset.y)} : m ? {st:m.dataset.st} : gu ? {urakka:true} : null;
+    }
+    if(pts.size === 2 || e.pointerType === 'mouse' || isZoomedIn()){ try{ box.setPointerCapture(e.pointerId); }catch(_){} }
+    start = snap();
+  });
+  box.addEventListener('pointermove', e=>{
+    if(!pts.has(e.pointerId) || !start) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY, type:e.pointerType});
     const cur = snap(); if(cur.n !== start.n){ start = cur; return; }
     const r = box.getBoundingClientRect(), upp = start.view.w / r.width;
-    if(Math.hypot(cur.c[0]-start.c[0], cur.c[1]-start.c[1]) > 6 || (cur.n > 1 && Math.abs(cur.d - start.d) > 6)) moved = true;
-    if(cur.n > 1 && start.d > 0){ e.preventDefault();
-      const w = Math.max(MAP_W/8, Math.min(MAP_W, start.view.w * start.d / cur.d)), h = w*boxRatio();
+    if(Math.hypot(cur.c[0]-start.c[0], cur.c[1]-start.c[1]) > 5 || (cur.n > 1 && Math.abs(cur.d - start.d) > 5)) moved = true;
+    if(cur.n > 1 && start.d > 0){
+      e.preventDefault(); userMoved = true; hideHint();
+      const w = Math.max(MAP_W/8, Math.min(maxViewW(), start.view.w * start.d / cur.d)), h = w*boxRatio();
       const fx = (cur.c[0]-r.left)/r.width, fy = (cur.c[1]-r.top)/r.height;
       view.w = w; view.x = start.m[0]-fx*w; view.y = start.m[1]-fy*h; clampView();
       applyView();
-    } else if(box.classList.contains('zoomed') && moved){ e.preventDefault(); box.classList.add('dragging');
+    } else if((e.pointerType === 'mouse' || isZoomedIn()) && moved){
+      e.preventDefault(); userMoved = true; hideHint(); box.classList.add('dragging');
       view.x = start.view.x - (cur.c[0]-start.c[0])*upp; view.y = start.view.y - (cur.c[1]-start.c[1])*upp; clampView();
-      applyView(); }
+      applyView();
+    }
   });
   const end = e=>{ if(!pts.has(e.pointerId)) return; pts.delete(e.pointerId); box.classList.remove('dragging'); start = pts.size ? snap() : null; if(!pts.size && moved) scheduleMap(); };
   box.addEventListener('pointerup', e=>{
     const wasMoved = moved, single = pts.size === 1; end(e);
-    if(!single || wasMoved || e.target.closest('.map-zoom')) return;
-    if(downCam){ tapCam = downCam; downCam = null; setTimeout(()=>{ tapCam = null; }, 700); return; }
+    if(!single || wasMoved || e.target.closest('.map-zoom, .map-card')) return;
+    if(downItem){ tapItem = downItem; downItem = null; setTimeout(()=>{ tapItem = null; }, 700); return; }
+    if(mapSelSt) closeMapCard();
     const now = Date.now(); if(now - lastTap < 350){ const m = toMap(e.clientX, e.clientY); setView(view.w/2, m[0], m[1]); lastTap = 0; hideHint(); } else lastTap = now;
   });
   box.addEventListener('pointercancel', end);
-  box.addEventListener('click', e=>{ if(tapCam){ const id = tapCam; tapCam = null; if(typeof id === 'string') openLb(id); else if(id.st) openMg(id.st); else { setView(view.w/2.5, id.x, id.y); hideHint(); } } });
-  box.addEventListener('wheel', e=>{ if(!(e.ctrlKey || e.metaKey) && !box.classList.contains('zoomed')) return; e.preventDefault(); const m = toMap(e.clientX, e.clientY); setView(view.w * (e.deltaY > 0 ? 1.25 : 0.8), m[0], m[1]); }, {passive:false});
-  const hideHint = () => { const h = $('#map-hint'); if(h) h.hidden = true; };
+  box.addEventListener('click', e=>{
+    if(e.target.closest('.map-zoom, .map-card')) return;
+    if(tapItem){
+      const it = tapItem; tapItem = null;
+      if(it.cam) openLb(it.cam);
+      else if(it.st) openMapCard(it.st);
+      else if(it.urakka) setMapScope('urakka');
+      else { setView(view.w/2.4, it.x, it.y); hideHint(); }
+    }
+  });
+  box.addEventListener('wheel', e=>{
+    const fs = $('#map') && $('#map').classList.contains('map-fs');
+    if(!(e.ctrlKey || e.metaKey || mapActive || fs)) return;
+    e.preventDefault(); hideHint();
+    const m = toMap(e.clientX, e.clientY);
+    setView(view.w * (e.deltaY > 0 ? 1.22 : 0.82), m[0], m[1]);
+  }, {passive:false});
+  document.addEventListener('pointerdown', e=>{ if(mapActive && !e.target.closest('#map-box')) setActive(false); });
+  const setFs = on => {
+    const sec = $('#map'), btn = $('#mz-fs'); if(!sec) return;
+    sec.classList.toggle('map-fs', !!on);
+    document.body.style.overflow = on ? 'hidden' : '';
+    if(btn){ btn.setAttribute('aria-pressed', String(!!on)); btn.textContent = on ? '✕' : '⤢'; btn.title = on ? 'Poistu koko näytöstä (Esc)' : 'Koko näyttö'; }
+    if(!on) setActive(false);
+    requestAnimationFrame(()=>{ if(!userMoved) fitScope(mapScope); else { clampView(); applyView(); scheduleMap(); } });
+  };
+  if($('#mz-fs')) $('#mz-fs').addEventListener('click', ()=>setFs(!$('#map').classList.contains('map-fs')));
+  document.addEventListener('keydown', e=>{
+    if(e.key !== 'Escape') return;
+    if($('#map') && $('#map').classList.contains('map-fs')) setFs(false);
+    else if(mapSelSt) closeMapCard();
+    else if(mapActive) setActive(false);
+  });
   $('#mz-in').addEventListener('click', ()=>{ setView(view.w/1.6, view.x+view.w/2, view.y+view.h/2); hideHint(); });
-  $('#mz-out').addEventListener('click', ()=>{ setView(view.w*1.6, view.x+view.w/2, view.y+view.h/2); });
-  $('#mz-reset').addEventListener('click', ()=>{ view.x = 0; view.y = 0; view.w = MAP_W; clampView(); applyView(); scheduleMap(); });
-  let rw = 0, rh = 0; new ResizeObserver(()=>{ const w = box.clientWidth, h = box.clientHeight; if(w && (Math.abs(w-rw) > 20 || Math.abs(h-rh) > 20)){ rw = w; rh = h;
-    const cx = view.x + view.w/2, cy = view.y + view.h/2; view.h = view.w*boxRatio(); view.x = cx - view.w/2; view.y = cy - view.h/2; clampView(); applyView(); scheduleMap(); } }).observe(box);
+  $('#mz-out').addEventListener('click', ()=>{ setView(view.w*1.6, view.x+view.w/2, view.y+view.h/2); hideHint(); });
+  $('#mz-reset').addEventListener('click', ()=>{ fitScope(mapScope); });
+  let rw = 0, rh = 0; new ResizeObserver(()=>{ const w = box.clientWidth, h = box.clientHeight; if(w && h && (Math.abs(w-rw) > 12 || Math.abs(h-rh) > 12)){ rw = w; rh = h;
+    if(!viewInit || !userMoved){ viewInit = true; fitScope(mapScope); }
+    else { const cx = view.x + view.w/2, cy = view.y + view.h/2; view.h = view.w*boxRatio(); view.x = cx - view.w/2; view.y = cy - view.h/2; clampView(); applyView(); scheduleMap(); } } }).observe(box);
 })();
-$('#map-svg').addEventListener('keydown', e=>{ if(e.key!=='Enter' && e.key!==' ') return; const g = e.target.closest('.mcam'), k = e.target.closest('.mcl'); if(g){ e.preventDefault(); openLb(g.dataset.cam); } else if(k){ e.preventDefault(); setView(view.w/2.5, Number(k.dataset.x), Number(k.dataset.y)); } });
+$('#map-svg').addEventListener('keydown', e=>{ if(e.key!=='Enter' && e.key!==' ') return; const g = e.target.closest('.mcam'), k = e.target.closest('.mcl'), m = e.target.closest('.mst'), gu = e.target.closest('[data-go-urakka]'); if(g){ e.preventDefault(); openLb(g.dataset.cam); } else if(k){ e.preventDefault(); setView(view.w/2.4, Number(k.dataset.x), Number(k.dataset.y)); } else if(m){ e.preventDefault(); openMapCard(m.dataset.st); } else if(gu){ e.preventDefault(); setMapScope('urakka'); } });
 
-const radar = {frames:[], idx:12, timer:null};
-function radarUrl(t){
-  const L = RADAR_LAYERS[settings.radarMode] || RADAR_LAYERS.dbz;
+const RADAR_DISP = {
+  dbz: {layer:'Radar:radar_finland_cappi_dbzh', style:'radar_dbz_winter_-20_40', name:'Talvitutka'},
+  type: {layer: U.hclass || 'Radar:radar_fivih_ppi_hclass', style:'Radar hydroclass', name:'Sadetyyppi'}
+};
+const radar = {frames:[], idx:12, timer:null, box:null, key:'', cache:{}};
+function radarUrl(t, rb){
+  const L = RADAR_DISP[settings.radarMode] || RADAR_DISP.dbz;
+  const W = mapScope === 'sade' ? 900 : 960;
+  const H = Math.max(320, Math.min(960, Math.round(W * (rb.n - rb.s) / ((rb.e - rb.w) * Math.cos(60.31*Math.PI/180)))));
   const p = new URLSearchParams({service:'WMS',version:'1.3.0',request:'GetMap',layers:L.layer,styles:L.style,format:'image/png',transparent:'true',
-    crs:'EPSG:4326',bbox:[MAP.s,MAP.w,MAP.n,MAP.e].join(','),width:String(MAP_W),height:String(MAP_H),time:t});
+    crs:'EPSG:4326',bbox:[rb.s,rb.w,rb.n,rb.e].map(v=>v.toFixed(4)).join(','),width:String(W),height:String(H),time:t});
   return 'https://openwms.fmi.fi/geoserver/Radar/wms?'+p.toString();
 }
 const radarVisible = () => curTab === 'kartta' || document.body.classList.contains('wall');
-function loadRadar(){
-  const step = 5*60e3, last = Math.floor((Date.now()-10*60e3)/step)*step;
-  stopRadar(); radar.frames = [];
-  for(let k=12; k>=0; k--) radar.frames.push({t:new Date(last - k*step).toISOString().replace(/\.\d+Z$/,'Z'), img:null, ok:null});
-  radar.idx = 12; $('#radar-t').value = 12; radarLegend();
+function loadRadar(keepCache){
+  const step = 10*60e3, last = Math.floor((Date.now()-10*60e3)/step)*step;
+  const key = mapScope + '|' + (settings.radarMode || 'dbz');
+  stopRadar();
+  const hit = keepCache && radar.cache[key];
+  if(hit && hit.last === last){
+    radar.frames = hit.frames; radar.box = hit.box; radar.key = key;
+  } else {
+    const rb = radarBoxFor(mapScope);
+    const frames = [];
+    for(let k=12; k>=0; k--) frames.push({t:new Date(last - k*step).toISOString().replace(/\.\d+Z$/,'Z'), img:null, ok:null, box:rb});
+    radar.frames = frames; radar.box = rb; radar.key = key;
+    radar.cache[key] = {last, frames, box:rb};
+  }
+  radar.idx = 12; $('#radar-t').value = 12; radarLegend(); positionRadar();
   radar.pending = !radarVisible(); if(!radar.pending) showRadar(12);
 }
 function loadFrame(fr){
   if(fr.img) return; const img = new Image(); fr.img = img;
   img.onload = ()=>{ fr.ok = true; if(radar.frames[radar.idx] === fr) showRadar(radar.idx); };
   img.onerror = ()=>{ fr.ok = false; if(radar.frames[radar.idx] === fr) showRadar(radar.idx); };
-  img.src = radarUrl(fr.t);
+  img.src = radarUrl(fr.t, fr.box || radar.box || radarBoxFor(mapScope));
 }
 function showRadar(i){
   const fr = radar.frames[i]; if(!fr) return;
   radar.idx = i; loadFrame(fr);
-  if(fr.ok === null){ $('#radar-time').textContent = fmtT(fr.t)+' – ladataan…'; return; }
+  if(fr.ok === null){ $('#radar-time').textContent = fmtT(fr.t)+' · ladataan…'; return; }
   const img = $('#radar-img');
-  if(fr.ok === false){ $('#radar-time').textContent = fmtT(fr.t)+' – kuva ei saatavilla'; if(i===12){ setSrc('radar','Sadetutka','warn','uusin kuva puuttuu'); renderSrc(); } return; }
+  if(fr.ok === false){ $('#radar-time').textContent = fmtT(fr.t)+' · ei saatavilla'; if(i===12){ setSrc('radar','Sadetutka','warn','uusin kuva puuttuu'); renderSrc(); } return; }
+  radar.box = fr.box || radar.box;
+  positionRadar();
   img.hidden = !$('#radar-on').checked; img.src = fr.img.src;
-  $('#radar-time').textContent = (settings.radarMode==='type'?'Sadetyyppi ':'Tutka ')+fmtT(fr.t)+(i===12?' (viimeisin)':'');
+  $('#radar-time').innerHTML = '<span class="lg">'+(settings.radarMode==='type'?'Sadetyyppi ':'Talvitutka ')+'</span>'+fmtT(fr.t)+(i===12?' (nyt)':'');
 }
 $('#radar-t').addEventListener('input', e=>{ stopRadar(); showRadar(Number(e.target.value)); });
-function stopRadar(){ clearInterval(radar.timer); radar.timer = null; $('#radar-play').textContent = 'Toista 1 h'; }
+function stopRadar(){ clearInterval(radar.timer); radar.timer = null; $('#radar-play').textContent = '▶ Toista 2 h'; }
 $('#radar-play').addEventListener('click', ()=>{
   if(radar.timer){ stopRadar(); return; }
-  $('#radar-play').textContent = 'Pysäytä'; let i = 0; radar.frames.forEach(loadFrame);
-  radar.timer = setInterval(()=>{ showRadar(i); $('#radar-t').value = i; i = i>=12 ? 0 : i+1; }, 600);
+  $('#radar-play').textContent = '⏸ Pysäytä'; let i = 0; radar.frames.forEach(loadFrame);
+  radar.timer = setInterval(()=>{ showRadar(i); $('#radar-t').value = i; i = i>=12 ? 0 : i+1; }, 520);
 });
 $('#radar-on').addEventListener('change', e=>{ $('#radar-img').hidden = !e.target.checked; });
 $('#radar-mode').value = settings.radarMode || 'dbz';
-$('#radar-mode').addEventListener('change', e=>{ settings.radarMode = e.target.value; saveSettings(); stopRadar(); loadRadar(); });
-$('#road-mode').value = 'temp';
-$('#road-mode').addEventListener('change', e=>{ settings.roadMode = e.target.value; saveSettings(); renderMap(); });
+$('#radar-mode').addEventListener('change', e=>{ settings.radarMode = e.target.value; saveSettings(); stopRadar(); loadRadar(true); });
+if($('#road-mode')){ $('#road-mode').value = 'temp'; $('#road-mode').addEventListener('change', e=>{ settings.roadMode = e.target.value; saveSettings(); renderMap(); }); }
 $('#radar-img').addEventListener('error', ()=>{ $('#radar-img').hidden = true; $('#radar-time').textContent = 'Sadetutkaa ei saatu ladattua'; });
 
 const AREA_RE = U.areaRe;
@@ -3522,7 +3811,8 @@ const RADAR_LAYERS = {dbz:{layer:'Radar:suomi_dbz_eureffin', style:'', name:'Sad
                       name:'Sadetyyppi (Vihdin tutka)'}};
 function radarLegend(){
   const el = $('#radar-legend'); if(!el) return;
-  el.innerHTML = settings.radarMode==='type' ? HCLASS.map(c=>'<span><i class="sq" style="background:'+c[2]+'"></i>'+c[1]+'</span>').join('') : '<span>Sadeintensiteetti: sininen heikko → punainen voimakas</span>';
+  const hcName = U.id === 'salo' ? 'Korppoon tutka' : 'Vihdin tutka';
+  el.innerHTML = settings.radarMode==='type' ? '<b>Sadetyyppi ('+hcName+'):</b> '+HCLASS.map(c=>'<span><i class="sq" style="background:'+c[2]+'"></i>'+c[1]+'</span>').join('') : '<span><b>Talvitutka (−20…+40 dBZ):</b> heikko lumi sininen → kova sade punainen</span>';
 }
 async function analyzeRadarType(){
   const step = 5*60e3, base = Math.floor((Date.now()-10*60e3)/step)*step;
