@@ -2,6 +2,25 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 22.12.2026: Nopeampi keruu ja neljä vikakorjausta (nk1)
+Samulin pyyntö 22.12.2026 (koodin läpikäynti, "Tee kaikki korjaukset"). **Ei sääntömuutosta:** säännöt (v26), tasot, puhelinviestit, varjokomento ja aamuvertailu ovat ennallaan.
+
+**Nopeutukset**
+- **Tallennus:** keruu, suolamerkintä ja Päivystyskirja hakivat ennen tallennusta kaikki säilön haarat historioineen. Nyt haetaan vain päähaara. Täysissä keruuajoissa tallennusvaihe kesti 58–83 s; mitattuna pelkkä haku lyheni 65 sekunnista alle sekuntiin.
+- **Laskenta:** Suomen ajan päivä ja tunti lasketaan kerran tunnissa eikä joka riville. Oppiminen ja tuloskortti: 13,6 s → 1,0 s, tulos täsmälleen sama.
+
+**Korjaukset**
+- **Toimenpidekartat (koko Suomi ja Heinola):** Digitraffic säilyttää ajot enää noin vuorokauden, mutta päivän sai valita 60 (Heinola 30) päivän takaa ja kartta väitti, ettei kirjauksia ole. Nyt valinta ulottuu eiliseen, ja vanhemmasta jaksosta kerrotaan, ettei toteumia enää saa.
+- **Asemalista:** jos yhden aseman tietojen haku epäonnistui listan viikkouusinnassa, asema puuttui keruusta 7 vuorokautta. Nyt käytetään vanhaa tietoa ja yritetään uudelleen seuraavassa ajossa.
+- **Tiesää-arkisto:** Ilmatieteen laitoksen katkossa haku toistui tuhansia kertoja, ja ajo katkesi ennen tallennusta. Nyt haku jätetään seuraavaan ajoon, ja asemamittaukset tallentuvat.
+- **Testit:** `tm` ja `suola` ajetaan nyt automaattisesti. Uusi testi `asemalista` (9 tarkistusta).
+
+**Tarkistus**
+- Kaikki yksikkötestit ok (säännöt: 1 512 tapausta ennallaan), 34 näkymää ok, kartat selaimessa ilman virheitä, katkot simuloitu.
+
+**Palautus**
+- `git revert` nk1-yhdistämisestä säilössä, jonka muutos halutaan perua. Säilöt eivät riipu toisistaan.
+
 ## 21.12.2026: Asemat ilman tieennustetta (te1)
 Samulin pyyntö 21.12.2026. **Vantaalla muuttuu vain näkymä:** taso, puhelinviestit, varjokomento ja aamuvertailu ovat ennallaan. Salon indeksin muutos on Samulin hyväksymä.
 
