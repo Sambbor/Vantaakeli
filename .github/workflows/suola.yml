@@ -30,7 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
+      # rm1 (24.12.2026): aina uusin main. Ilman tätä haetaan ajon luontihetken commit, ja jonossa odottanut ajo laskisi vanhalla aineistolla.
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - name: Hae laskentakoodi (yksityinen säilö)
         uses: actions/checkout@v5
         with:
