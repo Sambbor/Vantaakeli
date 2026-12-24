@@ -52,7 +52,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
+      # rm1 (24.12.2026): aina uusin main. Ilman tätä haetaan ajon luontihetken commit, ja jonossa odottanut ajo laskisi vanhalla aineistolla.
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - name: Hae laskentakoodi (yksityinen säilö)
         uses: actions/checkout@v5
         with:
@@ -234,8 +237,11 @@ jobs:
           S.updated = new Date(now).toISOString(); S.v = 'pd1';
           fs.writeFileSync(f, JSON.stringify(S));
           EOF
+      # rm1 (24.12.2026): tallennuksen virhe ei estä julkaisua; ajo merkitään punaiseksi viimeisessä vaiheessa.
       - name: Tallenna aineisto säilöön (ilman pohdintaa)
+        id: tallenna
         if: inputs.tila != 'kevyt'
+        continue-on-error: true
         run: |
           git config user.name "keli-bot"
           git config user.email "keli-bot@users.noreply.github.com"
@@ -246,7 +252,9 @@ jobs:
           git add herttoniemi/data 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Keliaineisto $(date -u +%Y-%m-%dT%H:%MZ)"
           [ "$(git rev-list --count @{u}..HEAD)" = "0" ] && exit 0
+          oma=$(git rev-parse HEAD)
           for i in 1 2 3 4; do git pull --rebase --autostash origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+          git reset -q --hard "$oma"   # rm1: julkaistaan tämän ajon aineisto, ei koskaan ristiriitamerkintöjä
           exit 1
       - name: Kokoa julkaisu (säilön tiedostot + pohdinta; ei laskentakoodia)
         run: |
@@ -275,3 +283,9 @@ jobs:
         id: deploy2
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      # rm1: tallennuksen virhe näkyviin Actionsissa vasta julkaisun jälkeen (myös silloin, kun julkaisukin epäonnistui)
+      - name: Tallennus epäonnistui – ajo punaiseksi (rm1)
+        if: ${{ !cancelled() && steps.tallenna.outcome == 'failure' }}
+        run: |
+          echo "::error::Aineiston tallennus säilöön epäonnistui (ks. vaihe Tallenna aineisto säilöön). Julkaisun tulos näkyy vaiheessa Julkaise sivu."
+          exit 1

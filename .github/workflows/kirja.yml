@@ -21,8 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # rm1 (24.12.2026): aina uusin main, ei ajon luontihetken commitia
       - uses: actions/checkout@v5
         with:
+          ref: main
           fetch-depth: 1
       - name: Yö
         id: yo

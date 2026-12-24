@@ -2,6 +2,35 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 24.12.2026: Keruu käyttää aina uusinta aineistoa, ja sivu julkaistaan, vaikka tallennus epäonnistuu (rm1)
+Huoltopyyntö (Cowork 24.12.2026). **Ei sääntömuutosta:** säännöt, tasot, puhelinviestit, varjokomento ja aamuvertailu ovat ennallaan.
+
+**Miksi**
+- Keruuajo #7993 (21.12. klo 2.17 Suomen aikaa) kaatui tallennukseen, eikä sivua julkaistu siitä ajosta.
+- **Syy lokista:** ajo luotiin klo 2.17, mutta GitHub aloitti sen vasta klo 2.59. Ajo haki silti säilön klo 2.17 tilanteen. Sillä välin klo 2.47 ajo oli jo tallentanut uudemman aineiston, joten samat rivit olivat ristiriidassa lähes kaikissa päivittyvissä datatiedostoissa (Vantaa, Salo ja Herttoniemi).
+- Viive ei tullut omasta jonostamme: kolme myöhemmin käynnistettyä ajoa meni sen ohi. GitHub ei kerro viiveen syytä.
+- Sama viive osui kevyeen ajoon #7998. Se ei kaatunut, mutta laski ja julkaisi sivun noin tunnin vanhalla säilön aineistolla.
+
+**Mitä muuttui**
+- **Keruu, suolamerkintä ja Päivystyskirja** hakevat aina säilön uusimman tilanteen, vaikka ajo olisi odottanut jonossa.
+- **Keruu:** jos tallennus epäonnistuu, sivu julkaistaan silti tämän ajon aineistolla. Ajo merkitään punaiseksi vasta viimeisessä vaiheessa, joten vika näkyy Actionsissa.
+- Epäonnistuneen tallennuksen jälkeen tiedostot palautetaan ajon omaan aineistoon, jotta sivulle ei päädy ristiriitamerkintöjä.
+
+**Hyvä tietää**
+- Jos tallennus epäonnistuu, ajon rivit puuttuvat säilöstä. Seuraava kevyt ajo laskee sivun viimeksi tallennetulla aineistolla, kunnes täysi keruu onnistuu.
+- Punainen ajo ei estä varakeruuta, kuten ennenkin.
+
+**Tarkistus**
+- Tallennusvaihe ajettiin paikallisesti 21.12. oikealla aineistolla neljässä tapauksessa:
+  - vanha tilanne kuten ajossa #7993: sama ristiriita, tallennus epäonnistuu, julkaisupaketti on ehjä ja sisältää ajon aineiston;
+  - uusin tilanne: tallennus onnistuu;
+  - GitHub ei ota tallennusta vastaan: julkaisupaketti on ehjä;
+  - Päivystyskirja tallentaa samaan aikaan: molemmat tallentuvat.
+- Työnkulkutiedostojen rakenne on tarkistettu. Punaiseksi merkitsevää vaihetta ei voi ajaa ennen yhdistämistä.
+
+**Palautus**
+- Yksi `git revert` rm1-yhdistämisestä tässä säilössä.
+
 ## 22.12.2026: Nopeampi keruu ja neljä vikakorjausta (nk1)
 Samulin pyyntö 22.12.2026 (koodin läpikäynti, "Tee kaikki korjaukset"). **Ei sääntömuutosta:** säännöt (v26), tasot, puhelinviestit, varjokomento ja aamuvertailu ovat ennallaan.
 
