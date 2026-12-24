@@ -1,5 +1,5 @@
 {
- "t": "2026-12-24T15:48:56.105Z",
+ "t": "2026-12-24T16:18:36.282Z",
  "src": {
   "stations": {
    "name": "Asemat",
@@ -34,7 +34,7 @@
   "fmi": {
    "name": "FMI-ennuste",
    "status": "ok",
-   "detail": "haettu 17.48",
+   "detail": "haettu 18.18",
    "title": "Ilmatieteen laitoksen pisteennuste · haetaan 30 min välein"
   },
   "models": {
@@ -46,20 +46,20 @@
   "works": {
    "name": "Toteumat",
    "status": "ok",
-   "detail": "359 kpl · viim. 14.19",
+   "detail": "317 kpl · viim. 14.19",
    "title": "Harja-toteumat, talvihoidon tehtävät"
   },
   "radar": {
    "name": "Sadetutka",
    "status": "ok",
-   "detail": "17.35 · 14 min",
+   "detail": "18.05 · 14 min",
    "title": "Viimeisin tutkakuva; sadetyyppi analysoitu teiden kohdalta"
   },
   "keruu": {
    "name": "Keruu",
    "status": "ok",
    "detail": "0 min sitten",
-   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin to 24.12. klo 17.48."
+   "title": "Liukkausdatan keruu (GitHub Actions) 30 min välein, viimeisin to 24.12. klo 18.18."
   },
   "traffic": {
    "name": "Tiedotteet",
