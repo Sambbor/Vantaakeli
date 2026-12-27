@@ -2,6 +2,21 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 27.12.2026: Kaksi korjausta keruun laskentaan (ek1)
+Codexin katselmus 25.12.2026, Coworkin pyyntö. Kelisivun ulkoasu ja säännöt (v26) ovat ennallaan.
+
+**Mitä muuttui**
+- **Ennustekatko:** jos Digitrafficin tieennuste puuttuu, varjokomento ei antanut toimenpidettä, vaikka oma tienpintamalli oli tuore. Nyt oman mallin enintään 12 tunnin ennuste kelpaa, kun se on enintään 75 minuuttia vanha. Tämä muuttaa varjokomentoa ja puhelinviestiä vain ennustekatkossa.
+- **Seuraava aamu klo 8:** kesäaikaan siirtymistä edeltävänä iltana (27.3.2027 klo 23 jälkeen) laskenta olisi jatkunut päivän liian pitkälle. Nyt päivä lasketaan kalenterista. Sama virhe korjattiin illan vuorokaudesta (31.10.2027 klo 17–18), suolamerkinnän kellonajasta ja osuvuusnäkymän öistä.
+
+**Tarkistus**
+- Arkisto sellaisenaan 2.11.–27.12. (2 628 ajoa): ei yhtään muutosta. Ennuste on puuttunut kaikilta asemilta vain 17.11. klo 11.17 ja 9.12. klo 12.17.
+- Samat yöt ilman Digitrafficin ennustetta, klo 18 ja 22: toimenpide-ehdotuksia oli ennusteen kanssa 35. Ilman ennustetta niistä jäi ennen korjausta 0 ja korjauksen jälkeen 29.
+- Uusi testi `ek1` (kellonajat, kuun ja vuoden vaihde, katko). Muut testit ennallaan.
+
+**Palautus**
+- Yksi `git revert` ek1-yhdistämisestä laskentasäilössä.
+
 ## 24.12.2026: Keruu käyttää aina uusinta aineistoa, ja sivu julkaistaan, vaikka tallennus epäonnistuu (rm1)
 Huoltopyyntö (Cowork 24.12.2026). **Ei sääntömuutosta:** säännöt, tasot, puhelinviestit, varjokomento ja aamuvertailu ovat ennallaan.
 
