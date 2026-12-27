@@ -2,6 +2,23 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 27.12.2026: Koenäkymän kolme korjausta (kn1b)
+Coworkin tarkistus ja Samulin päätös. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
+
+**Mitä muuttui**
+- **Pilvivaroitus** voi alkaa vain klo 18–04. Jo alkanut varoitus pysyy klo 8:aan.
+- **Mitattu liukkaus** tarkoittaa vain kitkaa alle 0,6. Jää tai lumi anturilla ei yksin riitä.
+- **Tie jo pakkasella, mutta varjokomento "ei":** vastaus on EI TARVETTA ja sen alla "Tie pakkasella, liukkausriski pieni". Syylaatikko ei enää sano tällöin, että tie pysyy plussalla.
+
+**Tarkistus**
+- Coworkin 8 tarkistusyötä: vastaukset ja kellonajat edelleen samat.
+- Mitattu liukkaus: 0 poikkeavaa ajoa varjokomentoon verrattuna (1 598 ajoa).
+- Pilvivaroitusyöt: 4.11., 7.11., 8.11., 19.11., 30.11., 4.12., 5.12., 18.12. ja 23.12. Yönä 13.11. pilviehto täyttyi, mutta vastaus oli LÄHDE, joka syrjäyttää varoituksen.
+- 54 testiä kunnossa.
+
+**Palautus**
+- Yksi `git revert` kn1b-yhdistämisestä laskentasäilössä.
+
 ## 27.12.2026: Uuden Tilanne-näkymän koeversio (kn1)
 Samulin uudenvuodenkierros, Coworkin pyyntö. Koenäkymä on omassa osoitteessaan https://sambbor.github.io/Vantaakeli/kaari/, eikä sivulta ole sinne linkkiä. Nykyinen sivu, varjokomento, puhelinviestit, aamuvertailu ja Päivystyskirja eivät muutu.
 
