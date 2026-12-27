@@ -81,6 +81,7 @@ jobs:
           # os1: osuvuus (osuma.json) lasketaan vain täydessä ajossa eikä tallennu säilöön; kevyt ajo julkaisee edellisen
           curl -fsS -m 30 -o data/osuma.json https://sambbor.github.io/Vantaakeli/data/osuma.json || true
           curl -fsS -m 30 -o salo/data/osuma.json https://sambbor.github.io/Vantaakeli/salo/data/osuma.json || true
+          curl -fsS -m 30 -o data/vastaus.json https://sambbor.github.io/Vantaakeli/data/vastaus.json || true   # kn1: vanha vastaus varalle, näkymä kertoo iän
       - name: Keruu ja liukkausennuste
         if: inputs.tila != 'kevyt'
         run: node .laskenta/collector/collect.mjs
@@ -238,6 +239,13 @@ jobs:
           fs.writeFileSync(f, JSON.stringify(S));
           EOF
       # rm1 (24.12.2026): tallennuksen virhe ei estä julkaisua; ajo merkitään punaiseksi viimeisessä vaiheessa.
+      # kn1 (27.12.2026): koenäkymän vastaus ja loki joka ajossa. Vika ei estä tallennusta eikä julkaisua. Palautus: git revert.
+      - name: Koenäkymän vastaus (kn1)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          [ -f .laskenta/collector/vastaus.mjs ] || { echo 'vastausta ei vielä laskentasäilössä'; exit 0; }
+          node .laskenta/collector/vastaus.mjs
       - name: Tallenna aineisto säilöön (ilman pohdintaa)
         id: tallenna
         if: inputs.tila != 'kevyt'
@@ -261,6 +269,9 @@ jobs:
           rm -rf _site && mkdir _site
           git ls-files -z | grep -zv '^\.github/' | xargs -0 cp --parents -t _site
           for f in data/pohdinta.json salo/data/pohdinta.json herttoniemi/data/pohdinta.json data/osuma.json salo/data/osuma.json; do [ -s "$f" ] && cp --parents "$f" _site/ || echo "puuttuu: $f"; done
+          # kn1: koenäkymä omassa osoitteessa /kaari/ (ei linkkiä sivulta); puute ei estä julkaisua
+          if [ -s .laskenta/collector/kaari.html ]; then { mkdir -p _site/kaari _site/data && cp .laskenta/collector/kaari.html _site/kaari/index.html; } || echo 'koenäkymä jäi pois'; fi
+          for f in data/vastaus.json data/vastaukset/*.json; do if [ -s "$f" ]; then cp --parents "$f" _site/ || echo "puuttuu: $f"; fi; done
           test ! -e _site/.laskenta && test -s _site/index.html
           touch _site/.nojekyll
           du -sh _site
