@@ -2,6 +2,26 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 27.12.2026: Uuden Tilanne-näkymän koeversio (kn1)
+Samulin uudenvuodenkierros, Coworkin pyyntö. Koenäkymä on omassa osoitteessaan https://sambbor.github.io/Vantaakeli/kaari/, eikä sivulta ole sinne linkkiä. Nykyinen sivu, varjokomento, puhelinviestit, aamuvertailu ja Päivystyskirja eivät muutu.
+
+**Mitä näkymä tekee**
+- **Vastaus:** LÄHDE, SEURAA, EI TARVETTA tai EI TIETOA. Mukana on hetki, esimerkiksi "Ennen klo 19" tai "Katso klo 02".
+- **Hetki** lasketaan omasta tienpintamallista ja sen aiemmista virheistä: noin tunti ennen aikaa, jolloin jollakin asemalla on vähintään 25 %:n mahdollisuus pakkaseen.
+- **Pilvivaroitus:** jos pilvi voi rakoilla ja tie on lähellä nollaa, näkymä pyytää katsomaan uudelleen, vaikka ennuste pitää tien plussalla.
+- **EI TIETOA:** kun laskenta on yli tunnin vanha tai alle 8 asemalla on tuore mittaus. Selain tarkistaa iän minuutin välein.
+- **Syy ja suola** kerrotaan sanoin, ja kelikartta näyttää asemat. Klo 6–12 painike "Miten yö meni" näyttää mitatun yön.
+- **Vastausloki:** data/vastaukset, yksi tiedosto yötä kohti.
+
+**Tarkistus**
+- Coworkin tarkistusyöt (8 yötä, klo 18 ja 22): kaikki vastaukset ja kellonajat samat. 23.12. pilvivaroitus alkoi klo 22.47 ja LÄHDE klo 02.47.
+- Pilvivaroitus tuli kaikkina kahdeksana odotettuna yönä eikä yhtenäkään kielletyistä. Lisäksi se tuli 8.11., 13.11., 14.11., 3.12. ja 6.12.
+- Mitattu liukkaus olisi muuttanut vastauksen 15 ajossa 1 598:sta 24.11. alkaen (jää tai lumi anturilla; kitka ei yhdessäkään).
+- 47 testiä: säännöt, puuttuva malli, EI TIETOA, sivu auki yön yli, veto puhelimella, vaalea ja tumma, 390 px ja työpöytä. Oikealla iPhonella ei ole kokeiltu.
+
+**Palautus**
+- Yksi `git revert` tästä yhdistämisestä. Koenäkymä ja sen laskenta poistuvat, muu jatkuu ennallaan.
+
 ## 27.12.2026: Kaksi korjausta keruun laskentaan (ek1)
 Codexin katselmus 25.12.2026, Coworkin pyyntö. Kelisivun ulkoasu ja säännöt (v26) ovat ennallaan.
 
