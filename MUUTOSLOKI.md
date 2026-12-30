@@ -2,6 +2,24 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 30.12.2026: Koenäkymän kolme pientä korjausta (kn1e)
+Samulin pyyntö. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
+
+**Mitä muuttui**
+- **"Katso klo 22" ei jää voimaan klo 22 jälkeen.** Se on vain kehotus odottaa, ei varoitus. Klo 22 jälkeen vastaus lasketaan heti uudelleen ilman tunnin rauhoitusta. Muuten rauhoitus toimii kuten ennen.
+- **Mennyttä katso-aikaa ei näytetä.** Jos sivu on auki, kun katso-aika tulee täyteen, siinä lukee "Päivittyy hetken päästä" seuraavaan päivitykseen asti.
+- **Luku ja syy ovat samaa mieltä.** Jos vastaus on EI TARVETTA, mutta tie voi yli 12 tunnin päässä käydä pakkasella, syylaatikko ei enää sano "Tie pysyy plussalla". Siinä lukee esimerkiksi: "Aamuyöllä voi olla pakkasta (alin −0,3° noin klo 06). Ennuste tarkentuu illalla." Vastaus ei muutu.
+- **"Heti" vain, kun riski on jo käsillä:** mitattu liukkaus, lumisade alle tunnin päästä tai varjokomennon ensimmäinen riskitunti enintään tunnin päässä. Pelkkä pakkasella oleva asema ei enää riitä. Silloin näkyy esimerkiksi "Ennen klo 23", kuten varjokomennossa.
+
+**Tarkistus (58 yötä 2.11. alkaen)**
+- Vastaus vaihtui yössä keskimäärin 1,12 kertaa sekä ennen että jälkeen korjauksen.
+- Klo 22 vastaus on viitenä yönä ylempi kuin ennen rauhoitusta (oli 8). 19.12., 24.12. ja 29.12. vastaus on taas EI TARVETTA.
+- "Heti" vaihtui kellonaikaan 163 ajossa 2 775:stä. Yhdessä niistä mitattiin liukasta kahden tunnin sisällä: 8.12. klo 15.18 näkymä olisi sanonut "Ennen klo 17", ja liukkaus mitattiin klo 17.18. Lisäksi 15 ajossa "Heti" tulee aiemmin kuin ennen. LÄHDE pysyy kaikissa.
+- 128 testiä kunnossa, mukana sivu auki klo 22.00–22.20 ja iltapäivä, jolloin tie on aamuyöllä pakkasella.
+
+**Palautus**
+- Yksi `git revert` kn1e-yhdistämisestä laskentasäilössä.
+
 ## 30.12.2026: Koenäkymän rauhoitus ja "Tie lähellä nollaa" (kn1d)
 Samulin päätös. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
 
