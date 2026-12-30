@@ -2,6 +2,40 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 30.12.2026: Koenäkymän korjaukset koeöiden perusteella (kn1c)
+Samulin ja Coworkin havainnot kolmesta ensimmäisestä koeyöstä. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento, indeksi ja puhelinviestit eivät muutu.
+
+**Vastaus**
+- **Pelkkä Digitraffic ei riitä.** Jos vain Digitraffic varoittaa enintään 3 asemalla ja oma malli pitää tien niillä yli +1 asteessa aamuun asti, vastaus on SEURAA: "Digitraffic varoittaa, oma malli ei".
+- **Yhden ajon nousu ei riitä.** Pelkkä Digitrafficin varoitus nostaa vastauksen vasta, kun se toistuu kahdessa peräkkäisessä puolen tunnin ajossa. Mitattu liukkaus, pakkasella oleva asema ja muut syyt nostavat heti.
+- **LÄHDE-vastauksella on aina syy.** Jos selvää syytä ei löydy, siinä lukee "Ennuste muuttui" ja asemat.
+- **Lyhyt katko ei näy.** Jos oman mallin haku epäonnistuu kerran, käytetään edellistä ennustetta, kun se on enintään 75 minuuttia vanha.
+- **Vastausloki** vaihtuu uuteen yöhön klo 12, ei klo 18.
+
+**Näkymä**
+- Kaaren alla näkyvät aina "Tie alin nyt" ja "Tie alin aamuun asti". Kaaren keskellä lämpö näkyy vain, kun kaarta on vedetty.
+- Punainen rivi kertoo, jos tilanne on heikentynyt klo 18 tai 22 jälkeen.
+- Kaikki tien lämmöt tulevat mittauksista ja omasta mallista.
+- Klo 14–08 kaari päättyy aina klo 8:aan. Yli 12 tunnin päässä olevat tunnit ovat vaaleampia.
+- Valitun tunnin luku ei jää pallon alle, vaan sen ympärillä on kehys.
+- Kelikartta rajautuu asemien ympärille, ja nollaraja näkyy aina. Samassa kohdassa olevat asemat ovat yksi piste, jossa on lukumäärä. Napautus avaa nimilistan.
+- Violetti rengas näyttää kuuran määrän. Täysi rengas on sama raja kuin säännöissä.
+- Epävarmuusjana on nyt vinossa, koska piste liikkuu vinosti, kun tie jäähtyy.
+- "Miten yö meni": JÄÄTYI vain, kun liukkaus on mitattu. Muuten PAKKASELLA.
+
+**Tarkistus**
+- 58 yötä 2.11. alkaen: vastaus vaihtui yön aikana yhteensä 108 kertaa (ennen 115). Klo 18 vastaus muuttui kahtena yönä, 7.11. ja 19.11.: LÄHDE → SEURAA. Kumpanakaan tie ei käynyt pakkasella.
+- Ajoissa, joissa vastaus laski LÄHDE-vastauksesta, ei samana yönä mitattu liukkautta. Kun tie myöhemmin meni pakkaselle, LÄHDE oli palannut viimeistään silloin, paitsi 30.12. aamulla, kun varjokomentokin oli "ei".
+- Muilta osin vastaus on sama kuin ennen kaikissa 2 768 arkistoajossa.
+- Kuura 28.12. klo 4.17: Keimola 2,7, Vantaankoski 2,5, Sipoonlahti 2,1, kuten mitattu.
+- 110 testiä: säännöt, kaaren pituus, 390 px ja työpöytä, vaalea ja tumma, veto kosketuksella. Oikealla iPhonella ei ole kokeiltu.
+
+**Ei vielä mukana**
+- Vastauksen rauhoitus (60 min) ja "Tie lähellä nollaa" odottavat Samulin päätöstä.
+
+**Palautus**
+- Yksi `git revert` kn1c-yhdistämisestä laskentasäilössä.
+
 ## 27.12.2026: Koenäkymän kolme korjausta (kn1b)
 Coworkin tarkistus ja Samulin päätös. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
 
