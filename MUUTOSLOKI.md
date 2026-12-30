@@ -2,7 +2,7 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
-## Koenäkymän rauhoitus ja "Tie lähellä nollaa" (kn1d)
+## 30.12.2026: Koenäkymän rauhoitus ja "Tie lähellä nollaa" (kn1d)
 Samulin päätös. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
 
 **Mitä muuttui**
