@@ -2,6 +2,21 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 30.12.2026: Koenäkymän rauhoitus ja "Tie lähellä nollaa" (kn1d)
+Samulin päätös. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
+
+**Mitä muuttui**
+- **Rauhoitus:** vastaus nousee heti, mutta laskee vasta, kun tilanne on ollut tunnin ajan parempi. Odotuksen aikana näkyy edellinen vastaus ja teksti "Tilanne rauhoittumassa". EI TIETOA näkyy aina heti.
+- **Tie lähellä nollaa:** kun pilvivaroitus on voimassa ja kylmin mitattu tie on enintään +1 astetta, vastaus on SEURAA, "Tie lähellä nollaa, seuraa nyt". Kun jokin asema menee pakkaselle, teksti on "Tie jo pakkasella".
+
+**Tarkistus (58 yötä 2.11. alkaen, kohdat 1–3 yhdessä)**
+- Vastaus vaihtui yössä keskimäärin 1,1 kertaa (alun perin 2,0). Yli kolme vaihtoa oli 3 yönä (alun perin 15).
+- "Tie lähellä nollaa" tuli viitenä yönä. Kolmena tie meni pakkaselle 1,0–6,5 tuntia myöhemmin, kahtena se jäi plussalle.
+- Klo 22 vastaus on kahdeksana yönä ylempi kuin ennen.
+
+**Palautus**
+- Yksi `git revert` kn1d-yhdistämisestä laskentasäilössä.
+
 ## 30.12.2026: Koenäkymän korjaukset koeöiden perusteella (kn1c)
 Samulin ja Coworkin havainnot kolmesta ensimmäisestä koeyöstä. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento, indeksi ja puhelinviestit eivät muutu.
 
