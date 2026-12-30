@@ -15,7 +15,7 @@ Samulin pyyntö. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varj
 - Öisin (klo 18–08) LÄHDE näkyi 616 ajossa. Aika aikaistui 58 ajossa, tavallisesti tunnin ja enimmillään 8 tuntia.
 - Aika siirtyi 24 ajossa enintään tunnin myöhemmäksi. Aiemmin niissä näkyi aika, jossa oli mukana tunnin varoaika. Nyt näkyy riskin alku.
 - 16 ajossa kellonajan tilalle tuli "Heti". Niissä ei mitattu liukasta kahden tunnin sisällä.
-- Yhtenä yönä liukasta mitattiin ennen näytettyä aikaa: 20.11. illalla näkymä olisi sanonut viimeksi "Ennen klo 02", ja liukkaus mitattiin klo 00.17. Vanha versio sanoi silloin "Hetki epävarma".
+- Yhtenäkään yönä ei mitattu liukasta ennen näytettyä aikaa. Yöllä 20.–21.11. Brobölentie näytti liukkaalta klo 00.17, mutta lukema oli lainattu Sipoonlahden vialliselta anturilta, joten sitä ei lasketa.
 - Vastaus ja kaari tai syylaatikko eivät ole eri mieltä ajasta yhdessäkään ajossa.
 - 30.12. illalla: "Ennen klo 21" kaikissa kolmessa paikassa.
 - 142 testiä kunnossa.
