@@ -2,6 +2,27 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 31.12.2026: Koenäkymässä vain yksi aika, ja sade pakkaselle tielle (kn1f)
+Samulin pyyntö. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
+
+**Mitä muuttui**
+- **Vain yksi aika.** 30.12. vastaus sanoi "Ennen klo 22", mutta kaari ja syylaatikko näyttivät riskin alkavan klo 21. Nyt aika on aina riskin aikaisin alku, ja se on sama vastauksessa, syylaatikossa ja kaaren merkissä. Jos riski alkaa enintään tunnin päästä, vastaus on "Heti". LÄHDE, SEURAA ja EI TARVETTA eivät muutu.
+- **Sade pakkaselle tielle on oma tekstinsä.** Kun tie on nyt kuiva, mutta sen pinta on pakkasella sateen alkaessa, syylaatikossa lukee esimerkiksi: "Vettä sataa pakkaselle tielle noin klo 21. Ensin Sipoonlahti, yhteensä 4 asemaa." Määrä kertoo, monellako asemalla sataa pakkaselle tielle.
+- **"Tiellä on vettä, ja pinta painuu pakkaselle"** näkyy vain, kun tie on jo märkä. Jos sade kastelee tien ennen pakkasta, teksti kertoo sen.
+- **Nimi ja aika ovat samalta asemalta.** Ennen teksti saattoi sanoa "Ensin Jakomäki", vaikka riski alkoi Sipoonlahdelta.
+
+**Tarkistus (58 yötä 2.11. alkaen ja 30.12. ilta)**
+- Öisin (klo 18–08) LÄHDE näkyi 616 ajossa. Aika aikaistui 58 ajossa, tavallisesti tunnin ja enimmillään 8 tuntia.
+- Aika siirtyi 24 ajossa enintään tunnin myöhemmäksi. Aiemmin niissä näkyi aika, jossa oli mukana tunnin varoaika. Nyt näkyy riskin alku.
+- 16 ajossa kellonajan tilalle tuli "Heti". Niissä ei mitattu liukasta kahden tunnin sisällä.
+- Yhtenäkään yönä ei mitattu liukasta ennen näytettyä aikaa. Yöllä 20.–21.11. Brobölentie näytti liukkaalta klo 00.17, mutta lukema oli lainattu Sipoonlahden vialliselta anturilta, joten sitä ei lasketa.
+- Vastaus ja kaari tai syylaatikko eivät ole eri mieltä ajasta yhdessäkään ajossa.
+- 30.12. illalla: "Ennen klo 21" kaikissa kolmessa paikassa.
+- 142 testiä kunnossa.
+
+**Palautus**
+- Yksi `git revert` kn1f-yhdistämisestä laskentasäilössä.
+
 ## 30.12.2026: Koenäkymän kolme pientä korjausta (kn1e)
 Samulin pyyntö. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
 
