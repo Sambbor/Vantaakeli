@@ -10,6 +10,9 @@ Samulin päätös 1.1.2027. Koskee Vantaan Tilanne-välilehden yhtä riviä.
 - Rivi näkyy, kun vastaus vaihtui, riskin alku siirtyi vähintään puoli tuntia tai alin tie muuttui vähintään 0,5 °C. Vertailu on klo 18:n ja klo 22:n jälkeen näytettyyn vastaukseen.
 - Jos vastaus on sama ja yksikin asia huononi, rivi on punainen.
 
+**Milloin punaista riviä ei näy**
+- Kun vastaus on EI TARVETTA ja alin tie on yli +2 °C. Pelkkä viileneminen ei ole varoitus.
+
 **Milloin harmaata riviä ei näy**
 - Kun "Tilanne rauhoittumassa" näkyy.
 - Kun riskitunti on jo ohi ja asemat mittasivat liukasta tai pakkasta. Kylmän tunnin ohimeno ei ole helpottumista.
@@ -18,7 +21,7 @@ Samulin päätös 1.1.2027. Koskee Vantaan Tilanne-välilehden yhtä riviä.
 - Vastaus, varjokomento, säännöt v28 ja puhelinviestit.
 
 **Tarkistus (58 yötä, ajot 30 min välein)**
-- Rivi näkyi 49 yönä: punainen 44 yönä ja harmaa 20 yönä. Yhtäjaksoisia rivejä oli yötä kohden keskimäärin 2. Väri vaihtui saman yön aikana 15 yönä.
+- Rivi näkyi 44 yönä: punainen 38 yönä ja harmaa 20 yönä. Yhtäjaksoisia rivejä oli yötä kohden keskimäärin 2. Väri vaihtui saman yön aikana 14 yönä.
 
 **Palautus**
 - Yksi `git revert` mr1-yhdistämisestä laskentasäilössä.
