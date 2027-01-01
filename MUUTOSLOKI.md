@@ -2,7 +2,7 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
-## 4.1.2027: Uusi Tilanne-näkymä Vantaalle (tv2)
+## 1.1.2027: Uusi Tilanne-näkymä Vantaalle (tv2)
 Samulin päätös uudenvuodenkierroksella. Koskee vain Vantaan Tilanne-välilehteä.
 
 **Mitä muuttui**
@@ -14,7 +14,7 @@ Samulin päätös uudenvuodenkierroksella. Koskee vain Vantaan Tilanne-välileht
 - Muut välilehdet, Salo, Herttoniemi, seinänäyttö ja puhelinviestit.
 - Vanha laskenta jatkuu taustalla, ja sen päätökset tallentuvat entiseen tapaan. Tallennukseen tulee merkintä päälogiikan vaihdosta.
 
-**Jos näkymä ei lataudu**, vanha Tilanne tulee takaisin itsestään.
+**Jos näkymä ei lataudu tai vastaus puuttuu tai on yli tunnin vanha**, vanha Tilanne tulee takaisin itsestään.
 
 **Palautus**
 - Yksi `git revert` tv2-yhdistämisestä laskentasäilössä.
