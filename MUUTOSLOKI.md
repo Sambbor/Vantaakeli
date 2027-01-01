@@ -2,6 +2,23 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.1.2027: Koenäkymä sanoo "Heti", kun pakkastielle sataa vettä (hs1)
+Samulin päätös uudenvuodenkierroksella. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
+
+**Miksi**
+- 30.12. illalla näkymä sanoi "Ennen klo 07", vaikka Sipoonlahdella satoi vettä ja tie oli pakkasella.
+
+**Mitä muuttui**
+- Jos asema mittaa juuri nyt vesisadetta (vähintään 0,05 mm tunnissa) ja saman aseman tie on enintään 0,0 °C, LÄHDE-vastauksen aika on "Heti". LÄHDE, SEURAA ja EI TARVETTA eivät muutu.
+
+**Tarkistus (58 yötä 2.11. alkaen ja yö 30.–31.12.)**
+- Vastaus ei muuttunut yhdessäkään 2 819 ajosta.
+- Uusi "Heti" tuli 4 ajoon: 8.12. klo 4.18 ja 4.47 sekä 30.12. klo 20.18 ja 20.48. Niissä ei mitattu liukasta kahden tunnin sisällä.
+- 30.12. klo 20.19 ja 21.19 vastaus on nyt "Heti".
+
+**Palautus**
+- Yksi `git revert` hs1-yhdistämisestä laskentasäilössä.
+
 ## 1.1.2027: Varavahti valvoo keruuta omalla palvelimella (va1)
 Samulin päätös uudenvuodenkierroksella. Sivun laskenta, säännöt ja liukkausilmoitukset eivät muutu.
 
