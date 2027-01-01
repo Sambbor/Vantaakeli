@@ -338,6 +338,8 @@ td.fresh{color:var(--ok);font-weight:600}
 .sec-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
 body.wall .hide-wall{display:none!important}
 body.wall .wrap{max-width:none}
+body.kaari-tl:not(.wall) :is(#status-line,#night-line,#summary,#night,#top-stations,#actions>.sec-h,#actions>.act-top,#salt-strip>:not(.salt-btn)){display:none!important}
+#kaari-tilanne iframe{display:block;width:100%;height:900px;border:0;background:transparent}
 body.wall .cams{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
 body.wall .act h3{font-size:24px}
 @media (max-width:960px){ .act-top{grid-template-columns:1fr} }
@@ -710,6 +712,7 @@ ol.rules{margin:6px 0 4px;padding-left:22px} ol.rules li{margin:2px 0} ol.rules 
     <button type="button" class="tab" role="tab" id="tab-selvitys" data-tab="selvitys" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><span class="l">Jälkiselvitys</span><span class="s">Selvitys</span></button>
   </nav>
 
+  <section id="kaari-tilanne" class="hide-wall" data-tab="tilanne" data-off="1" hidden></section>
   <div class="status-line" id="status-line" data-tab="tilanne" hidden><div class="sl-main"></div><div class="sl-facts" id="sl-facts"></div></div>
   <div class="night-line" id="night-line" data-tab="tilanne" hidden></div>
   <div class="summary" id="summary" data-tab="tilanne"></div>
@@ -938,7 +941,7 @@ const URAKAT = {
       ['Pakila',24.94,60.245],['Keimola',24.86,60.335],['Länsisalmi',25.16,60.28],['Jakomäki',25.08,60.26],['Hämeenkylä',24.87,60.25],
       ['Konala',24.84,60.235],['Hyrylä',25.03,60.40],['Kuninkaanmäki',25.09,60.30]],
     areaRe:/uusimaa|vantaa|helsinki|espoo|kerava|sipoo|tuusula|pääkaupunkiseu|nyland/i,
-    saltForm:'https://github.com/Sambbor/Vantaakeli/actions/workflows/suola.yml', data:'data/', key:'vantaa-keli', tm:true, sivupaatos:true},
+    saltForm:'https://github.com/Sambbor/Vantaakeli/actions/workflows/suola.yml', data:'data/', key:'vantaa-keli', tm:true, sivupaatos:true, kaariTilanne:true},
   salo: {id:'salo', name:'Salo', gen:'Salon', ade:'Salossa', code:333,
     bbox:{xMin:22.75, yMin:60.05, xMax:23.85, yMax:60.62}, fcBbox:'xMin=22.8&yMin=60.08&xMax=23.82&yMax=60.6',
     fcSections:['00001_022_000_0'], fineRoads:[1,52,110,183,186,224], stSegNear:true,
@@ -2211,8 +2214,22 @@ function renderActions(){
   try{ renderNightLine(); }catch(e){ console.error(e); }
   try{ renderTopStations(); }catch(e){ console.error(e); }
   const lv = SEV[top.sev][1];
+  if(kaariNyt() && kaariTl.v) return kaariMerkki();
   document.title = (lv>=3 ? '(!) ' : '') + U.gen+' urakan keli';
   tabDot('tilanne', lv>=3 ? 'bad' : lv>=2 ? 'warn' : null);
+}
+const kaariTl = {el: null, v: null, valmis: false};
+function kaariNyt(){ return document.body.classList.contains('kaari-tl') && !document.body.classList.contains('wall'); }
+function kaariMerkki(){ const v = kaariTl.v, bad = v === 'LÄHDE'; document.title = (bad ? '(!) ' : '') + U.gen+' urakan keli'; tabDot('tilanne', bad ? 'bad' : v === 'SEURAA' ? 'warn' : null); }
+function kaariAlku(){
+  const sec = $('#kaari-tilanne'); if(!sec || !U.kaariTilanne || new URLSearchParams(location.search).has('export')) return;
+  const f = kaariTl.el = document.createElement('iframe'); f.title = 'Vantaan tilanne'; f.src = 'kaari/?upotus=1'; sec.appendChild(f);
+  const nayta = on => { document.body.classList.toggle('kaari-tl', on); setSec(sec, on); if(!on) kaariTl.v = null; if(state.actions) renderActions(); };
+  document.body.classList.add('kaari-tl'); setSec(sec, true);
+  addEventListener('message', e=>{ if(e.source !== f.contentWindow || e.origin !== location.origin || !e.data || !e.data.kaari) return; const d = e.data.kaari;
+    kaariTl.valmis = true; if(d.puuttuu) return nayta(false); if(!document.body.classList.contains('kaari-tl')) nayta(true);
+    if(d.korkeus > 100) f.style.height = Math.ceil(d.korkeus)+'px'; kaariTl.v = d.vastaus || null; if(kaariNyt()) kaariMerkki(); });
+  setTimeout(()=>{ if(!kaariTl.valmis) nayta(false); }, 15000);
 }
 function phoneLine(acts){
   const K = typeof nightS !== 'undefined' && nightS.k, N = K && K.notify;
@@ -2514,6 +2531,7 @@ const TAB_IDS = [...document.querySelectorAll('#tabs .tab')].map(b=>b.dataset.ta
 const TAB_ALIAS = {tyot:'kartta', ennuste:'asemat', kokeilut:'tilanne', seuranta:'tilanne'};
 let curTab = (location.hash||'').slice(1); curTab = TAB_ALIAS[curTab] || curTab; if(!TAB_IDS.includes(curTab)){ try{ const v = localStorage.getItem(U.key+'-tab') || ''; curTab = TAB_ALIAS[v] || v; }catch(e){} } if(!TAB_IDS.includes(curTab)) curTab = 'tilanne';
 if(TAB_ALIAS[(location.hash||'').slice(1)]) history.replaceState(null, '', '#'+curTab);
+kaariAlku();
 function applyTabs(){
   const wall = document.body.classList.contains('wall');
   document.querySelectorAll('main [data-tab], .wrap > [data-tab]').forEach(el=>{ el.hidden = (!wall && el.dataset.tab !== curTab) || el.dataset.off === '1'; });
@@ -2552,7 +2570,7 @@ applyTheme((()=>{ try{ return localStorage.getItem(THEME_KEY) || ''; }catch(e){ 
 if($('#themebtn')) $('#themebtn').addEventListener('click', ()=>{ const nxt = isDarkNow() ? 'light' : 'dark'; try{ localStorage.setItem(THEME_KEY, nxt); }catch(e){} applyTheme(nxt); });
 if(themeMql.addEventListener) themeMql.addEventListener('change', ()=>{ const p = (()=>{ try{ return localStorage.getItem(THEME_KEY) || ''; }catch(e){ return ''; } })(); if(!p) applyTheme(''); });
 const applyWall = () => { document.body.classList.toggle('wall', settings.wall); if(settings.wall) document.querySelectorAll('.act-why-d').forEach(d=>{ d.open = true; }); /* tl1: seinällä perusteet auki */ applyTabs(); $('#wallbtn').setAttribute('aria-pressed', settings.wall); $('#wallbtn').textContent = settings.wall ? 'Normaalinäkymä' : 'Seinänäyttö'; };
-$('#wallbtn').addEventListener('click', ()=>{ settings.wall = !settings.wall; saveSettings(); applyWall(); });
+$('#wallbtn').addEventListener('click', ()=>{ settings.wall = !settings.wall; saveSettings(); applyWall(); if(state.actions) renderActions(); });
 applyWall();
 
 const tempCls = v => v==null ? 'na' : v<=-2 ? 'c2' : v<=0 ? 'c1' : v<=2 ? 'c0' : 'w';
