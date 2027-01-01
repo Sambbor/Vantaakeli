@@ -2,6 +2,25 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.1.2027: Naapurin kitka lainataan vain kylmältä tieltä ja ehjältä anturilta (la1, säännöt v28)
+Samulin päätös uudenvuodenkierroksella. Koskee Vantaata ja Saloa.
+
+**Miksi**
+- Asemalla ilman omaa kitka-anturia käytetään lähimmän aseman kitkaa. 21.11. klo 0.17 Sipoonlahden anturi näytti virheellisesti 0,17, vaikka sen tie oli +1,1 °C. Lukema lainautui Brobölentielle, joka näytti siksi liukkaalta.
+
+**Mitä muuttui**
+- Kitka lainataan vain, jos naapuriaseman oma tie on enintään +1 °C eikä sen kitka-anturia ole merkitty vialliseksi.
+- Anturi merkitään vialliseksi, kun se näyttää liukasta vähintään neljä kertaa lämpimällä tiellä tai kun aseman kaksi anturia ovat eri mieltä yli kaksi tuntia. Merkintä poistuu, kun anturi toimii taas.
+- Veden, lumen ja jään tiedot lainataan kuten ennen. Aseman omalla anturilla mitattu liukkaus ei muutu.
+
+**Tarkistus (Vantaa 2.11. alkaen ja Salo 20.10. alkaen, 6 164 ajoa)**
+- Omalla anturilla mitattuja liukkaita lukemia on 4 297 ennen ja jälkeen. Yksikään ei kadonnut.
+- Lainattuja liukkaita lukemia poistui 42, kaikki Brobölentieltä (21.11. ja 14.–15.12.).
+- Ehdotus muuttui kahdessa ajossa: 21.11. klo 5.21 ja 6.21 "toimenpide" → "ei". Yksi aiheeton puhelinviesti olisi jäänyt tulematta.
+
+**Palautus**
+- Yksi `git revert` la1-yhdistämisestä laskentasäilössä.
+
 ## 1.1.2027: Vantaalla vain oman urakan suolaus lasketaan suolan kestoon (ou1)
 Samulin pyyntö 31.12.2026 ja päätös uudenvuodenkierroksella. Uusi sääntöversio v27. Uudenvuodenkierroksen ohjeessa nimi oli os1.
 
