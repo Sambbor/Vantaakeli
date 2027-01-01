@@ -2,6 +2,23 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.1.2027: Uusi Tilanne-näkymä Vantaalle (tv2)
+Samulin päätös uudenvuodenkierroksella. Koskee vain Vantaan Tilanne-välilehteä.
+
+**Mitä muuttui**
+- Koenäkymä (/kaari/) on nyt Tilanne-välilehdellä. Vastaus LÄHDE, SEURAA tai EI TARVETTA tulee varjokomennon tasosta.
+- Pois jäivät päätöslaatikko ja sen ruudut, yön aikajana, tilapillerit, kortit, Kriittisimmät asemat ja Viime yö.
+- Merkitse suola -painike ja Varjokomento jäivät näkymän alle.
+
+**Mikä ei muuttunut**
+- Muut välilehdet, Salo, Herttoniemi, seinänäyttö ja puhelinviestit.
+- Vanha laskenta jatkuu taustalla, ja sen päätökset tallentuvat entiseen tapaan. Tallennukseen tulee merkintä päälogiikan vaihdosta.
+
+**Jos näkymä ei lataudu tai vastaus puuttuu tai on yli tunnin vanha**, vanha Tilanne tulee takaisin itsestään.
+
+**Palautus**
+- Yksi `git revert` tv2-yhdistämisestä laskentasäilössä.
+
 ## 1.1.2027: Naapurin kitka lainataan vain kylmältä tieltä ja ehjältä anturilta (la1, säännöt v28)
 Samulin päätös uudenvuodenkierroksella. Koskee Vantaata ja Saloa.
 
