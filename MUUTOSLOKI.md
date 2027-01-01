@@ -2,6 +2,25 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.1.2027: Varavahti valvoo keruuta omalla palvelimella (va1)
+Samulin päätös uudenvuodenkierroksella. Sivun laskenta, säännöt ja liukkausilmoitukset eivät muutu.
+
+**Miksi**
+- 31.12. klo 19 keruun ajastimen palvelin kaatui. GitHub huomasi sen vasta noin tunnin päästä, ja keruu oli poikki iltayöhön asti. Katkosta kertova vahti oli samalla palvelimella, joten puhelimeen ei tullut ilmoitusta.
+
+**Mitä muuttui**
+- **Uusi varavahti omalla palvelimella.** Se tarkistaa 10 minuutin välein, että ajastin käynnistää keruita. Jos ajastin on pysähtynyt tai jumissa, varavahti lopettaa vanhan, käynnistää uuden ja lähettää puhelimeen ilmoituksen "Keruun ajastin käynnistettiin uudelleen".
+- **Katkoilmoitus siirtyi varavahdille.** Rajat ovat samat kuin ennen: laskenta yli 35 min tai keruu yli 45 min vanha. Samasta katkosta tulee yksi ilmoitus ja toinen, kun keruu toimii taas.
+- **Ajastin valvoo varavahtia.** Jos varavahti puuttuu, ajastin käynnistää sen 10 minuutin sisällä.
+- **Ajastimen pysäyttäminen tarkoituksella:** pelkkä ajon peruminen ei enää riitä, koska varavahti käynnistää uuden. Poista työnkulku käytöstä: Actions → Keruun ajastin → Disable workflow.
+
+**Tarkistus (simuloitu kello ja GitHub, `vahti/testi.py`)**
+- Kaatunut tai jumiin jäänyt ajastin korvautui uudella enintään 15 minuutissa. Keruiden väliin jäi enintään 20 minuuttia.
+- Kahta ajastinta ei ollut käynnissä yhtä aikaa yhdessäkään kokeessa.
+
+**Palautus**
+- Yksi `git revert` tästä yhdistämisestä. Peru sen jälkeen käynnissä oleva varavahdin ajo Actionsissa.
+
 ## 31.12.2026: Koenäkymässä vain yksi aika, ja sade pakkaselle tielle (kn1f)
 Samulin pyyntö. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
 

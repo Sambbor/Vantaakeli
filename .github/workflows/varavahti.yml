@@ -1,0 +1,35 @@
+name: Varavahti
+# va1 (1.1.2027, Samuli): 31.12.2026 Keruun ajastimen palvelin kaatui, ja vahti kaatui sen mukana, joten ilmoitusta ei tullut. Varavahti on oma
+# työnkulkunsa omalla palvelimella: se käynnistää pysähtyneen ajastimen ja ilmoittaa katkosta puhelimeen. Toiminta: vahti/varavahti.sh.
+# Ajastin.yml tarkistaa vastavuoroisesti 10 min välein, että varavahti on käynnissä. Cron on varalla; ketjun ollessa käynnissä
+# varakäynnistys jää jonoon ja peruuntuu (näkyy "cancelled" – normaalia). Palautus: git revert, ja peru käynnissä oleva varavahdin ajo.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '33 1-23/3 * * *'
+permissions:
+  actions: write
+  contents: read
+concurrency: varavahti
+jobs:
+  varavahti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: vahti
+      - name: Tarkista ajastin ja tietojen ikä 10 min välein
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: bash +e vahti/varavahti.sh
+      - name: Käynnistä varavahti uudelleen
+        if: success() || failure()   # ei peruttaessa
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for i in 1 2 3; do gh workflow run varavahti.yml --ref main && exit 0; sleep 20; done
+          exit 1
