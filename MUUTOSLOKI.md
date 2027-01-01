@@ -2,6 +2,27 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 4.1.2027: Muutosrivi kertoo myös helpottumisen (mr1)
+Samulin päätös 1.1.2027. Koskee Vantaan Tilanne-välilehden yhtä riviä.
+
+**Mitä muuttui**
+- Punainen "Heikentynyt"-rivi korvautui rivillä, joka kertoo muutoksen molempiin suuntiin ja aina sen, mikä oli ennen. Esimerkiksi punaisella "Klo 18 jälkeen huonontunut: SEURAA → LÄHDE, alin tie 1,2 → −0,3" ja harmaalla "Klo 18 jälkeen helpottanut: LÄHDE → SEURAA, alin tie −0,4 → 0,9".
+- Rivi näkyy, kun vastaus vaihtui, riskin alku siirtyi vähintään puoli tuntia tai alin tie muuttui vähintään 0,5 °C. Vertailu on klo 18:n ja klo 22:n jälkeen näytettyyn vastaukseen.
+- Jos vastaus on sama ja yksikin asia huononi, rivi on punainen.
+
+**Milloin harmaata riviä ei näy**
+- Kun "Tilanne rauhoittumassa" näkyy.
+- Kun riskitunti on jo ohi ja asemat mittasivat liukasta tai pakkasta. Kylmän tunnin ohimeno ei ole helpottumista.
+
+**Mikä ei muuttunut**
+- Vastaus, varjokomento, säännöt v28 ja puhelinviestit.
+
+**Tarkistus (58 yötä, ajot 30 min välein)**
+- Rivi näkyi 49 yönä: punainen 44 yönä ja harmaa 20 yönä. Yhtäjaksoisia rivejä oli yötä kohden keskimäärin 2. Väri vaihtui saman yön aikana 15 yönä.
+
+**Palautus**
+- Yksi `git revert` mr1-yhdistämisestä laskentasäilössä.
+
 ## 1.1.2027: Uusi Tilanne-näkymä Vantaalle (tv2)
 Samulin päätös uudenvuodenkierroksella. Koskee vain Vantaan Tilanne-välilehteä.
 
