@@ -2,6 +2,25 @@
 
 Kelikeskuksen (tämä sivu) ja Päivystyskirjan muutokset selkokielellä, uusin ensin.
 
+## 1.1.2027: Vantaalla vain oman urakan suolaus lasketaan suolan kestoon (ou1)
+Samulin pyyntö 31.12.2026 ja päätös uudenvuodenkierroksella. Uusi sääntöversio v27. Uudenvuodenkierroksen ohjeessa nimi oli os1.
+
+**Mitä muuttui**
+- **Naapuriurakan suola-auto ei enää käynnistä suolan kestoa.** 31.12. klo 7.29 Porvoon urakan auto ajoi Brobölentien aseman ohi suolaus päällä, ja sivu näytti tien suolatuksi. Nyt suolaus lasketaan vain, kun auton suolaamasta reitistä vähintään 30 % tai vähintään 30 km on Vantaan urakan teillä.
+- Sama koskee aseman viimeisintä suolausta, suolan kestoa indeksissä, suolatekstiä ja yön jäännössuolaa. Tieto "urakka suolasi" karsi naapurit jo ennestään.
+- Digitraffic ei kerro urakkaa, joten se päätellään auton reitistä ja Väyläviraston urakkakartasta.
+- **Salo ei muutu**, koska siellä sama auto voi suolata kahta urakkaa.
+- Päivystäjän käsin tekemät suolamerkinnät toimivat kuten ennen. Vanhoja rivejä ei muuteta.
+
+**Tarkistus**
+- 71 yötä: ei uusia ohi-, myöhässä- tai turhia öitä. Toimenpideajoja on 773 ennen ja jälkeen.
+- 31.12.: Porvoon läpiajo jää pois eikä palaa seuraavan vuorokauden ajoissa.
+- **Avoin ehto:** ei voitu osoittaa, ettei yksikään oma suolaus poistu, koska Digitraffic säilyttää autojen reitit vain vuorokauden. Kahden joulukuun yön 441 omasta ohiajosta 300 lasketaan varmasti, lopuista ei ole koko reittiä. Samuli päätti ottaa säännön käyttöön silti. Ehto tarkistetaan seuraavasta omasta suolausyöstä.
+- Jos naapurin auton reitti katkeaa juuri Vantaan puolella, lyhyt pätkä lasketaan yhä suolaukseksi.
+
+**Palautus**
+- Yksi `git revert` ou1-yhdistämisestä laskentasäilössä.
+
 ## 1.1.2027: Koenäkymä sanoo "Heti", kun pakkastielle sataa vettä (hs1)
 Samulin päätös uudenvuodenkierroksella. Muutos koskee vain koenäkymää (/kaari/). Nykyinen sivu, varjokomento ja puhelinviestit eivät muutu.
 
